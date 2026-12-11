@@ -1,0 +1,107 @@
+// SPDX-FileCopyrightText: 2026 Artefactual Systems Limited
+// SPDX-License-Identifier: Apache-2.0
+
+package informationpackage
+
+import (
+	"context"
+	"testing"
+
+	"github.com/go-logr/logr"
+	"github.com/google/uuid"
+	"gocloud.dev/blob/memblob"
+
+	api "github.com/jraddaoui/provenant/internal/api/gen/information_packages"
+	"github.com/jraddaoui/provenant/internal/enums"
+	"github.com/jraddaoui/provenant/internal/ocfl"
+	"github.com/jraddaoui/provenant/internal/ocfl/ocflgo"
+	"github.com/jraddaoui/provenant/internal/persistence"
+	"github.com/jraddaoui/provenant/internal/storage"
+	"github.com/jraddaoui/provenant/internal/testfixture"
+)
+
+func (s *testPersistence) ReserveUpdate(
+	ctx context.Context,
+	id uuid.UUID,
+	r *persistence.ObjectUpdate,
+) (*persistence.InformationPackage, error) {
+	a, err := s.Read(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if a.Status != enums.StatusCompleted || a.Version != r.BaseVersion || a.InventoryDigest != r.BaseDigest {
+		return nil, persistence.ErrConflict
+	}
+	a.UpdateRequest = r
+	a.Status = enums.StatusQueued
+	a.ExpectedDigest = ""
+	return a, nil
+}
+
+func TestUpdateUploadPassesAllInputsToOneWorkflow(t *testing.T) {
+	for _, kind := range []ocfl.ChangeKind{ocfl.AddObject, ocfl.AddMetadata, ocfl.EditMetadata, ocfl.ModifyObject} {
+		t.Run(string(kind), func(t *testing.T) {
+			s, b, p, w, _ := setupUpload()
+			s.Logger = logr.Discard()
+			bucket := memblob.OpenBucket(nil)
+			defer bucket.Close()
+			s.Storage, _ = storage.New(bucket, "app/")
+			s.OCFL = ocflgo.Engine{}
+			files, digest := testfixture.TwoVersions()
+			for name, data := range files {
+				if err := bucket.WriteAll(t.Context(), "app/ocfl/object/"+name, data, nil); err != nil {
+					t.Fatal(err)
+				}
+			}
+			id := uuid.MustParse("52ae77ad-9ac9-4450-a28d-d6044d01f7f0")
+			p.rows[id] = &persistence.InformationPackage{
+				UUID:            id,
+				Name:            "original.zip",
+				SourceSize:      123,
+				Status:          enums.StatusCompleted,
+				Version:         "v2",
+				InventoryDigest: digest,
+				ObjectID:        testfixture.ObjectID,
+				ObjectPath:      "object",
+			}
+			names, target := []string{"new.unknown"}, ""
+			if !kind.Addition() {
+				names, target = []string{"changed.txt"}, "changed.txt"
+			}
+			content, body := uploadBody(t, names, []byte("new data"))
+			res, err := s.Update(
+				t.Context(),
+				&api.UpdatePayload{
+					UUID:        id.String(),
+					Kind:        string(kind),
+					Path:        target,
+					Version:     "v2",
+					ContentType: content.ContentType,
+				},
+				body,
+			)
+			if err != nil {
+				t.Fatal(err)
+			}
+			r := w.request.Update
+			if res.UUID != id.String() || r == nil || r.Change.Kind != kind || r.Change.Path != target ||
+				r.BaseDigest != digest ||
+				r.BaseVersion != "v2" ||
+				len(r.Files) != len(names) {
+				t.Fatalf("lost update inputs: %+v", r)
+			}
+			if len(b.data) != len(names) || len(p.rows) != 1 || p.rows[id].Name != "original.zip" ||
+				p.rows[id].SourceSize != 123 {
+				t.Fatal("update changed original identity or lost uploads")
+			}
+			for _, f := range r.Files {
+				if string(b.data[f.Key]) != "new data" || f.Size != 8 || len(f.SHA256) != 64 {
+					t.Fatalf("bad source evidence: %+v", f)
+				}
+			}
+			if w.request.WorkflowID() == "create-ocfl-"+id.String() {
+				t.Fatal("update reused creation workflow")
+			}
+		})
+	}
+}

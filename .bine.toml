@@ -1,0 +1,37 @@
+# See https://github.com/artefactual-labs/bine for config details.
+project = "provenant"
+
+[[bins]]
+name = "atlas"
+version = "1.3.0"
+url = "https://release.ariga.io/atlas"
+
+[[bins]]
+name = "go-enum"
+url = "https://github.com/abice/go-enum"
+version = "0.9.5"
+
+[[bins]]
+name = "golangci-lint"
+url = "https://github.com/golangci/golangci-lint"
+version = "2.14.0"
+
+[[bins]]
+name = "gotestsum"
+url = "https://github.com/gotestyourself/gotestsum"
+version = "1.13.0"
+
+[[bins]]
+name = "mockgen"
+go_package = "go.uber.org/mock/mockgen"
+version = "0.6.0"
+
+[[bins]]
+name = "shfmt"
+url = "https://github.com/mvdan/sh"
+version = "3.12.0"
+
+[[bins]]
+name = "workflowcheck"
+go_package = "go.temporal.io/sdk/contrib/tools/workflowcheck"
+version = "0.4.0"

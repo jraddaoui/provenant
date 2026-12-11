@@ -1,0 +1,21 @@
+Provenant
+Copyright 2026 Artefactual Systems Limited
+
+Includes code and UI components adapted from Enduro.
+Copyright Artefactual Systems Inc. and Enduro contributors.
+Licensed under Apache-2.0. Source hashes and adaptations are recorded in
+docs/enduro-reuse.json and docs/enduro-reuse.md. Selected Provenant Passage
+scaffolding and fixes were adapted as an intermediate reference.
+
+Includes Tilt dotenv/uibutton extensions, Apache-2.0, Tilt contributors.
+UI icons: Clarity (VMware), Bootstrap Icons (The Bootstrap Authors),
+and Akar Icons (Arturo Wibawa), each MIT-licensed. Original license notices
+accompany the UI distribution. The Provenant layered-object mark is original
+SVG, Copyright 2026 Artefactual Systems Limited, Apache-2.0. It is not the
+OCFL project's logo.
+
+Runtime dependency license notices accompany each container. UI notices
+include build dependencies as well as dependencies present in the bundle.
+
+Prepared with OpenAI Codex assistance. Human review and DCO sign-off remain
+the responsibility of the human developer; no human sign-off is claimed.

@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: 2026 Artefactual Systems Limited
+# SPDX-License-Identifier: Apache-2.0
+name: Publish container images
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event.created && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check release contracts
+        run: PYTHONDONTWRITEBYTECODE=1 python3 hack/test_release.py
+
+      - name: Prepare exact image versions
+        run: python3 hack/release.py prepare
+
+      - name: Refuse existing image versions before building
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 hack/release.py check
+
+      - name: Build both runtime images
+        shell: bash
+        run: |
+          EXPECTED_REF="$SERVER_IMAGE" bash hack/build_docker.sh provenant-server
+          EXPECTED_REF="$UI_IMAGE" UI_BUILD_TARGET=provenant-ui bash hack/build_docker.sh provenant-ui
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish both runtime images
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Recheck after the build; registry failures also prevent publication.
+          python3 hack/release.py check
+          docker push "$SERVER_IMAGE"
+          docker push "$UI_IMAGE"
+
+      - name: Record published image digests
+        shell: bash
+        run: |
+          for image_ref in "$SERVER_IMAGE" "$UI_IMAGE"; do
+            digest_ref=$(docker image inspect "$image_ref" --format '{{index .RepoDigests 0}}')
+            printf -- '- `%s`: `%s`\n' "$image_ref" "$digest_ref" >> "$GITHUB_STEP_SUMMARY"
+          done

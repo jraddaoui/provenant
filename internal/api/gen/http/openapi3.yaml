@@ -1,0 +1,954 @@
+openapi: 3.0.3
+info:
+    title: Provenant API
+    version: 0.0.1
+servers:
+    - url: http://localhost:9000
+paths:
+    /information-packages:
+        get:
+            tags:
+                - information_packages
+            summary: list information_packages
+            operationId: information_packages#list
+            parameters:
+                - name: limit
+                  in: query
+                  allowEmptyValue: true
+                  schema:
+                    type: integer
+                    example: 1
+                    format: int64
+                  example: 1
+                - name: offset
+                  in: query
+                  allowEmptyValue: true
+                  schema:
+                    type: integer
+                    example: 1
+                    format: int64
+                  example: 1
+            responses:
+                "200":
+                    description: OK response.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ListResponseBody'
+                            example:
+                                items:
+                                    - cleanup_warning: abc123
+                                      created_at: "1970-01-01T00:00:01Z"
+                                      failure: abc123
+                                      name: abc123
+                                      object_id: abc123
+                                      source_size: 1
+                                      status: processing
+                                      update_kind: abc123
+                                      updated_at: "1970-01-01T00:00:01Z"
+                                      uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                                      version: abc123
+                                page:
+                                    limit: 1
+                                    offset: 1
+                                    total: 1
+                "400":
+                    description: 'not_valid: Bad Request response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "404":
+                    description: 'not_found: Not Found response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "409":
+                    description: 'not_ready: Conflict response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "500":
+                    description: 'internal_error: Internal Server Error response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "503":
+                    description: 'unavailable: Service Unavailable response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+    /information-packages/{uuid}:
+        get:
+            tags:
+                - information_packages
+            summary: show information_packages
+            operationId: information_packages#show
+            parameters:
+                - name: uuid
+                  in: path
+                  description: Information package UUID
+                  required: true
+                  schema:
+                    type: string
+                    description: Information package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+                  example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+            responses:
+                "200":
+                    description: OK response.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ProvenantInformationPackage'
+                            example:
+                                cleanup_warning: abc123
+                                created_at: "1970-01-01T00:00:01Z"
+                                failure: abc123
+                                name: abc123
+                                object_id: abc123
+                                source_size: 1
+                                status: processing
+                                update_kind: abc123
+                                updated_at: "1970-01-01T00:00:01Z"
+                                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                                version: abc123
+                "400":
+                    description: 'not_valid: Bad Request response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "404":
+                    description: 'not_found: Not Found response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "409":
+                    description: 'not_ready: Conflict response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "500":
+                    description: 'internal_error: Internal Server Error response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "503":
+                    description: 'unavailable: Service Unavailable response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+    /information-packages/{uuid}/download:
+        get:
+            tags:
+                - information_packages
+            summary: download information_packages
+            description: Download a ZIP, or one file when path is supplied. Paths are relative to the selected logical version or full OCFL object, without the ZIP root directory.
+            operationId: information_packages#download
+            parameters:
+                - name: version
+                  in: query
+                  allowEmptyValue: true
+                  schema:
+                    type: string
+                    example: abc123
+                  example: abc123
+                - name: path
+                  in: query
+                  description: Relative file path; omit to download the whole view
+                  allowEmptyValue: true
+                  schema:
+                    type: string
+                    description: Relative file path; omit to download the whole view
+                    example: abc123
+                  example: abc123
+                - name: uuid
+                  in: path
+                  description: Information package UUID
+                  required: true
+                  schema:
+                    type: string
+                    description: Information package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+                  example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+            responses:
+                "200":
+                    description: OK response.
+                    headers:
+                        Content-Disposition:
+                            schema:
+                                type: string
+                                example: abc123
+                            example: abc123
+                        Content-Type:
+                            schema:
+                                type: string
+                                example: abc123
+                            example: abc123
+                    content:
+                        application/json:
+                            schema:
+                                type: string
+                                format: binary
+                "400":
+                    description: 'not_valid: Bad Request response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "404":
+                    description: 'not_found: Not Found response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "409":
+                    description: 'not_ready: Conflict response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "500":
+                    description: 'internal_error: Internal Server Error response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "503":
+                    description: 'unavailable: Service Unavailable response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+    /information-packages/{uuid}/files:
+        get:
+            tags:
+                - information_packages
+            summary: files information_packages
+            description: List file paths relative to the download root. Omit version for the full stored OCFL object; select vN for its logical files. This is a structure listing, not content fixity verification.
+            operationId: information_packages#files
+            parameters:
+                - name: version
+                  in: query
+                  description: Concrete OCFL version, such as v1
+                  allowEmptyValue: true
+                  schema:
+                    type: string
+                    description: Concrete OCFL version, such as v1
+                    example: abc123
+                  example: abc123
+                - name: uuid
+                  in: path
+                  description: Information package UUID
+                  required: true
+                  schema:
+                    type: string
+                    description: Information package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+                  example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+            responses:
+                "200":
+                    description: OK response.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/FilesResponseBody'
+                            example:
+                                files:
+                                    - abc123
+                                root: files
+                                size: 1
+                "400":
+                    description: 'not_valid: Bad Request response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "404":
+                    description: 'not_found: Not Found response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "409":
+                    description: 'not_ready: Conflict response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "500":
+                    description: 'internal_error: Internal Server Error response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "503":
+                    description: 'unavailable: Service Unavailable response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+    /information-packages/{uuid}/update:
+        post:
+            tags:
+                - information_packages
+            summary: update information_packages
+            description: Upload exactly one file to update an information package. Additions select an existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current.
+            operationId: information_packages#update
+            parameters:
+                - name: kind
+                  in: query
+                  description: Update type
+                  allowEmptyValue: true
+                  required: true
+                  schema:
+                    type: string
+                    description: Update type
+                    example: add-metadata
+                    enum:
+                        - add-object
+                        - add-metadata
+                        - edit-metadata
+                        - modify-object
+                  example: add-metadata
+                - name: path
+                  in: query
+                  description: Existing logical directory or file; empty for the logical root
+                  allowEmptyValue: true
+                  schema:
+                    type: string
+                    description: Existing logical directory or file; empty for the logical root
+                    default: ""
+                    example: abc123
+                  example: abc123
+                - name: version
+                  in: query
+                  description: Current OCFL version
+                  allowEmptyValue: true
+                  required: true
+                  schema:
+                    type: string
+                    description: Current OCFL version
+                    example: abc123
+                  example: abc123
+                - name: uuid
+                  in: path
+                  description: Information package UUID
+                  required: true
+                  schema:
+                    type: string
+                    description: Information package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+                  example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                - name: Content-Type
+                  in: header
+                  description: Multipart content type with boundary
+                  required: true
+                  schema:
+                    type: string
+                    description: Multipart content type with boundary
+                    example: abc123
+                  example: abc123
+            responses:
+                "202":
+                    description: Accepted response.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/UploadResponseBody'
+                            example:
+                                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                "400":
+                    description: 'not_valid: Bad Request response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "404":
+                    description: 'not_found: Not Found response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "409":
+                    description: 'not_ready: Conflict response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "500":
+                    description: 'internal_error: Internal Server Error response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "503":
+                    description: 'unavailable: Service Unavailable response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+    /information-packages/{uuid}/versions:
+        get:
+            tags:
+                - information_packages
+            summary: versions information_packages
+            operationId: information_packages#versions
+            parameters:
+                - name: uuid
+                  in: path
+                  description: Information package UUID
+                  required: true
+                  schema:
+                    type: string
+                    description: Information package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+                  example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+            responses:
+                "200":
+                    description: OK response.
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: '#/components/schemas/OCFLVersion'
+                                example:
+                                    - created: "1970-01-01T00:00:01Z"
+                                      id: abc123
+                            example:
+                                - created: "1970-01-01T00:00:01Z"
+                                  id: abc123
+                "400":
+                    description: 'not_valid: Bad Request response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "404":
+                    description: 'not_found: Not Found response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "409":
+                    description: 'not_ready: Conflict response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "500":
+                    description: 'internal_error: Internal Server Error response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "503":
+                    description: 'unavailable: Service Unavailable response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+    /information-packages/monitor:
+        get:
+            tags:
+                - information_packages
+            summary: monitor information_packages
+            operationId: information_packages#monitor
+            responses:
+                "200":
+                    description: OK response.
+                    content:
+                        text/event-stream:
+                            schema:
+                                $ref: '#/components/schemas/InformationPackageEvent'
+                            example:
+                                value:
+                                    type: information_package_created_event
+                                    value:
+                                        item:
+                                            cleanup_warning: abc123
+                                            created_at: "1970-01-01T00:00:01Z"
+                                            failure: abc123
+                                            name: abc123
+                                            object_id: abc123
+                                            source_size: 1
+                                            status: processing
+                                            update_kind: abc123
+                                            updated_at: "1970-01-01T00:00:01Z"
+                                            uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                                            version: abc123
+                                        uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                "400":
+                    description: 'not_valid: Bad Request response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "404":
+                    description: 'not_found: Not Found response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "409":
+                    description: 'not_ready: Conflict response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "500":
+                    description: 'internal_error: Internal Server Error response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "503":
+                    description: 'unavailable: Service Unavailable response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+    /information-packages/upload:
+        post:
+            tags:
+                - information_packages
+            summary: upload information_packages
+            operationId: information_packages#upload
+            parameters:
+                - name: Content-Type
+                  in: header
+                  required: true
+                  schema:
+                    type: string
+                    example: abc123
+                  example: abc123
+            responses:
+                "202":
+                    description: Accepted response.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/UploadResponseBody'
+                            example:
+                                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                "400":
+                    description: 'not_valid: Bad Request response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "404":
+                    description: 'not_found: Not Found response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "409":
+                    description: 'not_ready: Conflict response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "500":
+                    description: 'internal_error: Internal Server Error response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                "503":
+                    description: 'unavailable: Service Unavailable response.'
+                    content:
+                        application/vnd.goa.error:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+components:
+    schemas:
+        Error:
+            type: object
+            properties:
+                fault:
+                    type: boolean
+                    description: Is the error a server-side fault?
+                    example: false
+                id:
+                    type: string
+                    description: ID is a unique identifier for this particular occurrence of the problem.
+                    example: 123abc
+                message:
+                    type: string
+                    description: Message is a human-readable explanation specific to this occurrence of the problem.
+                    example: parameter 'p' must be an integer
+                name:
+                    type: string
+                    description: Name is the name of this class of errors.
+                    example: bad_request
+                temporary:
+                    type: boolean
+                    description: Is the error temporary?
+                    example: false
+                timeout:
+                    type: boolean
+                    description: Is the error a timeout?
+                    example: false
+            description: Error response result type
+            example:
+                fault: false
+                id: 123abc
+                message: parameter 'p' must be an integer
+                name: bad_request
+                temporary: false
+                timeout: false
+            required:
+                - name
+                - id
+                - message
+                - temporary
+                - timeout
+                - fault
+        FilesResponseBody:
+            type: object
+            properties:
+                files:
+                    type: array
+                    items:
+                        type: string
+                        example: abc123
+                    description: Sorted relative file paths; directories are implicit
+                    example:
+                        - abc123
+                root:
+                    type: string
+                    description: Top-level directory in the matching ZIP
+                    example: files
+                    enum:
+                        - object
+                        - files
+                size:
+                    type: integer
+                    description: 'Sum of file bytes in this view: each logical path for a version, or all physical files for the full OCFL object. Excludes ZIP packaging overhead.'
+                    example: 1
+                    format: int64
+                    minimum: 0
+            example:
+                files:
+                    - abc123
+                root: files
+                size: 1
+            required:
+                - root
+                - files
+                - size
+        InformationPackageCreatedEvent:
+            type: object
+            properties:
+                item:
+                    $ref: '#/components/schemas/ProvenantInformationPackage'
+                uuid:
+                    type: string
+                    description: Information package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+            example:
+                item:
+                    cleanup_warning: abc123
+                    created_at: "1970-01-01T00:00:01Z"
+                    failure: abc123
+                    name: abc123
+                    object_id: abc123
+                    source_size: 1
+                    status: processing
+                    update_kind: abc123
+                    updated_at: "1970-01-01T00:00:01Z"
+                    uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    version: abc123
+                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+            required:
+                - uuid
+                - item
+        InformationPackageEvent:
+            type: object
+            properties:
+                value:
+                    type: object
+                    example:
+                        type: information_package_created_event
+                        value:
+                            item:
+                                cleanup_warning: abc123
+                                created_at: "1970-01-01T00:00:01Z"
+                                failure: abc123
+                                name: abc123
+                                object_id: abc123
+                                source_size: 1
+                                status: processing
+                                update_kind: abc123
+                                updated_at: "1970-01-01T00:00:01Z"
+                                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                                version: abc123
+                            uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    anyOf:
+                        - type: object
+                          properties:
+                            type:
+                                type: string
+                                enum:
+                                    - ping_event
+                            value:
+                                $ref: '#/components/schemas/PingEvent'
+                          required:
+                            - type
+                            - value
+                        - type: object
+                          properties:
+                            type:
+                                type: string
+                                enum:
+                                    - information_package_created_event
+                            value:
+                                $ref: '#/components/schemas/InformationPackageCreatedEvent'
+                          required:
+                            - type
+                            - value
+                        - type: object
+                          properties:
+                            type:
+                                type: string
+                                enum:
+                                    - information_package_updated_event
+                            value:
+                                $ref: '#/components/schemas/InformationPackageUpdatedEvent'
+                          required:
+                            - type
+                            - value
+            example:
+                value:
+                    type: information_package_created_event
+                    value:
+                        item:
+                            cleanup_warning: abc123
+                            created_at: "1970-01-01T00:00:01Z"
+                            failure: abc123
+                            name: abc123
+                            object_id: abc123
+                            source_size: 1
+                            status: processing
+                            update_kind: abc123
+                            updated_at: "1970-01-01T00:00:01Z"
+                            uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                            version: abc123
+                        uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+        InformationPackageUpdatedEvent:
+            type: object
+            properties:
+                item:
+                    $ref: '#/components/schemas/ProvenantInformationPackage'
+                uuid:
+                    type: string
+                    description: Information package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+            example:
+                item:
+                    cleanup_warning: abc123
+                    created_at: "1970-01-01T00:00:01Z"
+                    failure: abc123
+                    name: abc123
+                    object_id: abc123
+                    source_size: 1
+                    status: processing
+                    update_kind: abc123
+                    updated_at: "1970-01-01T00:00:01Z"
+                    uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    version: abc123
+                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+            required:
+                - uuid
+                - item
+        ListResponseBody:
+            type: object
+            properties:
+                items:
+                    $ref: '#/components/schemas/ProvenantInformationPackageCollection'
+                page:
+                    $ref: '#/components/schemas/ProvenantPage'
+            example:
+                items:
+                    - cleanup_warning: abc123
+                      created_at: "1970-01-01T00:00:01Z"
+                      failure: abc123
+                      name: abc123
+                      object_id: abc123
+                      source_size: 1
+                      status: processing
+                      update_kind: abc123
+                      updated_at: "1970-01-01T00:00:01Z"
+                      uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                      version: abc123
+                page:
+                    limit: 1
+                    offset: 1
+                    total: 1
+            required:
+                - items
+                - page
+        OCFLVersion:
+            type: object
+            properties:
+                created:
+                    type: string
+                    example: "1970-01-01T00:00:01Z"
+                    format: date-time
+                id:
+                    type: string
+                    example: abc123
+            example:
+                created: "1970-01-01T00:00:01Z"
+                id: abc123
+            required:
+                - id
+                - created
+        PingEvent:
+            type: object
+            properties:
+                message:
+                    type: string
+                    example: abc123
+            example:
+                message: abc123
+        ProvenantInformationPackage:
+            type: object
+            properties:
+                cleanup_warning:
+                    type: string
+                    example: abc123
+                created_at:
+                    type: string
+                    example: "1970-01-01T00:00:01Z"
+                    format: date-time
+                failure:
+                    type: string
+                    example: abc123
+                name:
+                    type: string
+                    example: abc123
+                object_id:
+                    type: string
+                    example: abc123
+                source_size:
+                    type: integer
+                    description: Original uploaded archive size in bytes
+                    example: 1
+                    format: int64
+                status:
+                    type: string
+                    example: processing
+                    enum:
+                        - queued
+                        - processing
+                        - completed
+                        - error
+                        - canceled
+                update_kind:
+                    type: string
+                    description: Most recently submitted OCFL update type
+                    example: abc123
+                updated_at:
+                    type: string
+                    description: Creation time of the latest successfully published version; initially the package creation time
+                    example: "1970-01-01T00:00:01Z"
+                    format: date-time
+                uuid:
+                    type: string
+                    description: Information package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+                version:
+                    type: string
+                    example: abc123
+            example:
+                cleanup_warning: abc123
+                created_at: "1970-01-01T00:00:01Z"
+                failure: abc123
+                name: abc123
+                object_id: abc123
+                source_size: 1
+                status: processing
+                update_kind: abc123
+                updated_at: "1970-01-01T00:00:01Z"
+                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                version: abc123
+            required:
+                - uuid
+                - name
+                - status
+                - created_at
+                - updated_at
+                - source_size
+        ProvenantInformationPackageCollection:
+            type: array
+            items:
+                $ref: '#/components/schemas/ProvenantInformationPackage'
+            example:
+                - cleanup_warning: abc123
+                  created_at: "1970-01-01T00:00:01Z"
+                  failure: abc123
+                  name: abc123
+                  object_id: abc123
+                  source_size: 1
+                  status: processing
+                  update_kind: abc123
+                  updated_at: "1970-01-01T00:00:01Z"
+                  uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                  version: abc123
+        ProvenantPage:
+            type: object
+            properties:
+                limit:
+                    type: integer
+                    example: 1
+                    format: int64
+                offset:
+                    type: integer
+                    example: 1
+                    format: int64
+                total:
+                    type: integer
+                    example: 1
+                    format: int64
+            example:
+                limit: 1
+                offset: 1
+                total: 1
+            required:
+                - limit
+                - offset
+                - total
+        UploadResponseBody:
+            type: object
+            properties:
+                uuid:
+                    type: string
+                    description: Information package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+            example:
+                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+            required:
+                - uuid
+tags:
+    - name: information_packages

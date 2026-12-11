@@ -1,0 +1,1514 @@
+[
+  {
+    "source": null,
+    "destination": ".bine.toml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": ".bine.toml",
+      "sha256": "8eae8d39acf86d1440c5298f9705549aec99a0edeb0b5c7fae2b03d1b34a2eb9"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": ".dockerignore",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": ".dockerignore",
+      "sha256": "de0e128b4792f9817246c90818400b6b19e9257a8cc511dc9dd2b9f5873151d3"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": ".gitignore",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": ".gitignore",
+      "sha256": "5938b4f016f390750e3ce2b69a5c16bb6b78f582517936e9c331111e5f90de3c"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": ".golangci.yml",
+    "sha256": "d21d4a88329dbf4abeb8522cd6c0f188f7e9b50b1ba92be7429ec700d8d86384",
+    "destination": ".golangci.yml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": ".golangci.yml",
+      "sha256": "dbc6bbb697cb59cee740a93751380cfc0e0d43c075b65afdc9a9b70ffda376bb"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "DCO",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "DCO",
+      "sha256": "f7ac75b443f4ca16b503241344b41aeff9503b0c30bedc2b119551d83cb0fa90"
+    },
+    "adaptations": "Canonical license/DCO text copied verbatim.",
+    "license": "LicenseRef-DCO-1.1"
+  },
+  {
+    "source": "Dockerfile",
+    "sha256": "6e4d1b4666d4db624afcc1f925f314c77f043be0be7ce0e9614b22b463798c62",
+    "destination": "Dockerfile",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "Dockerfile",
+      "sha256": "83be740c691fd6ee9fe076fbf72f05e9c4750148479b25bc3872ccc7155dc03c"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "LICENSES/Apache-2.0.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "LICENSES/Apache-2.0.txt",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    "adaptations": "Canonical license/DCO text copied verbatim.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "LICENSES/CC-BY-4.0.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "LICENSES/CC-BY-4.0.txt",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    "adaptations": "Canonical license/DCO text copied verbatim.",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "source": null,
+    "destination": "LICENSES/LicenseRef-DCO-1.1.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "LICENSES/LicenseRef-DCO-1.1.txt",
+      "sha256": "6938815fa3035e49505093d2ef15fe15ad2a04d5b6acb26ff93cdeff8c76116b"
+    },
+    "adaptations": "Canonical license/DCO text copied verbatim.",
+    "license": "LicenseRef-DCO-1.1"
+  },
+  {
+    "source": null,
+    "destination": "LICENSES/MIT.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "LICENSES/MIT.txt",
+      "sha256": "4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51"
+    },
+    "adaptations": "Canonical license/DCO text copied verbatim.",
+    "license": "MIT"
+  },
+  {
+    "source": null,
+    "destination": "Makefile",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "Makefile",
+      "sha256": "9ab5486baf7bd9f643a36838503ec8f28e5053c858c6033ee536265c505a3e0a"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "NOTICE",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "NOTICE",
+      "sha256": "2c92d26c99c22704b0a40431526adc4b7be9ece8a514797bfe517a91b8b49678"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "Tiltfile",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "Tiltfile",
+      "sha256": "e744c5b350975fc597713d77f76c84e748243869a890ecbcd6230e13f5ba68c8"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "cmd/migrate/main.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "cmd/migrate/main.go",
+      "sha256": "d62304d297dccc875ff1f4f61fbe21f89acd779a9daacef0f04645ba07830019"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "cmd/provenant-reset/main.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "cmd/provenant-reset/main.go",
+      "sha256": "5788787060f86c8d3cd4e496359164e23d85b36018a302cbacb41a5b9a0e4e33"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "cmd/provenant-server/main.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "cmd/provenant-server/main.go",
+      "sha256": "9be429ea30fa10fb6df9bb23dfa112dea801934dca58a70cb2ea0c5dec05cf46"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "go.mod",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "go.mod",
+      "sha256": "cd64252226277176f851fa2060ee8d4bef766af66554b281636ffdc8a7bf60d7"
+    },
+    "adaptations": "Independent github.com/jraddaoui/provenant module; pinned native OCFL and extraction dependencies, tidied against implemented packages.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "go.sum",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "go.sum",
+      "sha256": "eab38530c4e23e429eac1dc5f9eff64239b779ca3247d9c17992ccf03dbe0c93"
+    },
+    "adaptations": "Independent github.com/jraddaoui/provenant module; pinned native OCFL and extraction dependencies, tidied against implemented packages.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "hack/build_dist.sh",
+    "sha256": "517a41f9a2b609414b18c1747d904fd68d56a807ec076ff6867c0ade4e60a6c3",
+    "destination": "hack/build_dist.sh",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/build_dist.sh",
+      "sha256": "9050e3b3f0a1275b6e2a71b11229142c76c46d36d46a6e9d4ee5cda0d4b59571"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "hack/build_docker.sh",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/build_docker.sh",
+      "sha256": "6898d38c2fb635496ba3105cdfda32e8eb1edadafe44851d9d653b5a8584cec4"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/check-generated.py",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/check-generated.py",
+      "sha256": "2c75bedac8c0660f3ae040ef0122ac7d0df60a490041f7875a929d6ac6c186f1"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/collect-go-notices.sh",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/collect-go-notices.sh",
+      "sha256": "3c1be71aae89b5ec61493fc09fa8c32b85c45522475242ff62e56cabe771c605"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/dco-check.py",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/dco-check.py",
+      "sha256": "01657cfa3a3d9d8f0413f8cd315ab0cbce23645888d4cfa2b7273163b1b6125a"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/kube/base/kustomization.yaml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/kube/base/kustomization.yaml",
+      "sha256": "2492afcad2cc93f406c5eb5bc235a4a0cde4cc7c0a1a455e8591a59dc872051e"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "hack/kube/base/mysql.yaml",
+    "sha256": "6f36689aa976b3de2e0f3ad44b472e92cd7a66886368887973da829b7ee26a03",
+    "destination": "hack/kube/base/infrastructure/mysql.yaml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/kube/base/mysql.yaml",
+      "sha256": "3c0b3eba53038ead57aa463e656c673418d55ecffafcada193ff3690b1e00b80"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "hack/kube/base/namespace.yaml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/kube/base/namespace.yaml",
+      "sha256": "8360d31033af72b017e1883211fe47f306ee9dabd1ddc06ee43c39eb18d4e283"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/kube/base/application/provenant-server.yaml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/kube/base/provenant-server.yaml",
+      "sha256": "a8e35402e155cc6b423d2404efe0fb5cdc85806e9766c5eed7ccda21be8d4023"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/kube/base/application/provenant-ui.yaml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/kube/base/provenant-ui.yaml",
+      "sha256": "20901ec2016fffed9bb406bd682090b1760fdc5b41f76223506da2888fe7d173"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "hack/kube/base/redis.yaml",
+    "sha256": "1ae5afa180e19df12e8cc47e82daf97440d7f2cd071a004b912d1636b1496982",
+    "destination": "hack/kube/base/infrastructure/redis.yaml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/kube/base/redis.yaml",
+      "sha256": "cf0bc0f0e41a775ac52115022395468eeb60b8d71ab42cf6775ad31e88ddce29"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "hack/kube/components/seaweedfs/seaweedfs.yaml",
+    "sha256": "11a99925b1311a29c68818372962398457a6222fee2a49e00634190287b29a89",
+    "destination": "hack/kube/base/infrastructure/seaweedfs.yaml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/kube/base/seaweedfs.yaml",
+      "sha256": "e38c34aa273bc22508e4a46fa4a97a7267351c4462a7fa8543e34f2d643d5066"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "hack/kube/base/temporal.yaml",
+    "sha256": "b8c0166bd9b375ccaf3d344cb42aa012bf3fe4bcce8d4ea2979999d051f6a8bb",
+    "destination": "hack/kube/base/infrastructure/temporal.yaml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/kube/base/temporal.yaml",
+      "sha256": "39ebabde121af2fe9a8abed65ba31881612f106631489baeb6c6ae8ba1418602"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "hack/kube/overlays/local/development-secrets.yaml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/kube/overlays/local/development-secrets.yaml",
+      "sha256": "6fe3fb9e76480b6fb7cdeb355627c7a88d2d8b207e01c556b7a555baa7348b50"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/kube/overlays/local/kustomization.yaml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/kube/overlays/local/kustomization.yaml",
+      "sha256": "90f362e14f7b285ab8fd7b54beb0e3ba892d40cb916a3c2f20998c809dc2822c"
+    },
+    "adaptations": "Scoped to k3d-provenant/provenant; independent infrastructure/application manifests, local placeholder credentials, one bucket, separate Temporal DBs and manual application rebuild/reset.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "hack/make/enums.tmpl",
+    "sha256": "68db54d3c676b0c8a850298473c26822bc88cb9eaf3b58b88789d418fb89a9d8",
+    "destination": "hack/make/enums.tmpl",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/make/enums.tmpl",
+      "sha256": "68db54d3c676b0c8a850298473c26822bc88cb9eaf3b58b88789d418fb89a9d8"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "hack/reset.sh",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/reset.sh",
+      "sha256": "5581f00a8500398c8430916f289145715d48d2c646c522575fa078e4d423f2eb"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/tilt/dotenv/Tiltfile",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/tilt/dotenv/Tiltfile",
+      "sha256": "083ca7eeb295d6af471078d0c4f4e36a2f9cc229362c961cb4fc5d5bb824d7ef"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/tilt/uibutton/Tiltfile",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/tilt/uibutton/Tiltfile",
+      "sha256": "26b29f0af166fe79e6314c0481611c1ec15d714ea7510cb27f543eb2ec93a8e4"
+    },
+    "adaptations": "Native Go builds, pinned code generation and dependency notices; importer tooling removed. Local builds do not stamp or publish Git revisions.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/informationpackage/event.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/aips/event.go",
+      "sha256": "fc40d26e8b46cdcaf8540692cead2b7b10f76a8a8c50c6f3f44c39301c9150a3"
+    },
+    "adaptations": "Adapted upload compensation and ambiguous-start/reconciliation tests to immutable source evidence, one bucket and native OCFL finalization.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/informationpackage/reconcile.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/aips/reconcile.go",
+      "sha256": "a1f52d94b59942eed43a14a01b9f5bde0a39d734e5cb870afec3f19a2b04c965"
+    },
+    "adaptations": "Adapted upload compensation and ambiguous-start/reconciliation tests to immutable source evidence, one bucket and native OCFL finalization.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/informationpackage/service.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/aips/service.go",
+      "sha256": "b168e99d2c29279cab3055f1579426c058138f67ecbd1545a3007742707f3a05"
+    },
+    "adaptations": "Adapted upload compensation and ambiguous-start/reconciliation tests to immutable source evidence, one bucket and native OCFL finalization.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/informationpackage/storage.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/aips/storage.go",
+      "sha256": "5f228ed29d3c9a59fb46855cd7e5db54ce058bc178b39bb9b8326c988b51771e"
+    },
+    "adaptations": "Adapted upload compensation and ambiguous-start/reconciliation tests to immutable source evidence, one bucket and native OCFL finalization.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/informationpackage/upload.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/aips/upload.go",
+      "sha256": "f232a1d7c5f485d5f65f258a2fe3b078cfaa9a088b23208ab39816fa232df93f"
+    },
+    "adaptations": "Adapted upload compensation and ambiguous-start/reconciliation tests to immutable source evidence, one bucket and native OCFL finalization.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/informationpackage/workflow.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/aips/workflow.go",
+      "sha256": "d25ce5bc1acbf784411f291692715a12b4babd354089d2d26ee0b22271c3a31b"
+    },
+    "adaptations": "Adapted upload compensation and ambiguous-start/reconciliation tests to immutable source evidence, one bucket and native OCFL finalization.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "internal/api/design/uuid.go",
+    "sha256": "734ce0a2a3651f2ec9a0b04a85a8e51a0a993a1e822eec5d4ed2ed27cebe467b",
+    "destination": "internal/api/design/uuid.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/api/design/uuid.go",
+      "sha256": "734ce0a2a3651f2ec9a0b04a85a8e51a0a993a1e822eec5d4ed2ed27cebe467b"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "internal/api/server.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/api/server.go",
+      "sha256": "5168376710c63ce5c2e408bebefc1163f89cf58325f6aa184fcda5ef90b86c4a"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/config/config.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/config/config.go",
+      "sha256": "b33a934329eccead18f634c38488dd5ba3d9932734dcb3fd4cca5b377b1d10bc"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/db/db.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/db/db.go",
+      "sha256": "afdd47e4fe2e8b771802b2bf8b7c65bbf527586f9403d539a48ce2654223890c"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/enums/status.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/enums/status.go",
+      "sha256": "9d25ff96aaf25c705a217ab6dd18ff358ed91c59a6a1bcd159002be6e32ca7cf"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/enums/status_enum.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/enums/status_enum.go",
+      "sha256": "eff7ea74f8b6d33f6c59c37c8d1a33fe1805d337dbb751033838a41322b23aa7"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "internal/event/config.go",
+    "sha256": "bcd1ecec4f4b7388a60b6ece55b7b8483e45b35d044f18dee5d6f2be842900dd",
+    "destination": "internal/event/config.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/event/config.go",
+      "sha256": "bcd1ecec4f4b7388a60b6ece55b7b8483e45b35d044f18dee5d6f2be842900dd"
+    },
+    "adaptations": "Retained Redis event transport and bounded subscriptions; information-package invalidation messages replace upstream domains.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "internal/event/event.go",
+    "sha256": "fcd0601c72cc8ec39e464f63f95a9bf4dfe48ed6cb6edd20f3d48647530469a5",
+    "destination": "internal/event/event.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/event/event.go",
+      "sha256": "fcd0601c72cc8ec39e464f63f95a9bf4dfe48ed6cb6edd20f3d48647530469a5"
+    },
+    "adaptations": "Retained Redis event transport and bounded subscriptions; information-package invalidation messages replace upstream domains.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "internal/event/redis.go",
+    "sha256": "9d17046a3091fc65b2c4090e41eecf2d7e83b7ff16caf1063ec4a403b3d9fd36",
+    "destination": "internal/event/redis.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/event/redis.go",
+      "sha256": "9d17046a3091fc65b2c4090e41eecf2d7e83b7ff16caf1063ec4a403b3d9fd36"
+    },
+    "adaptations": "Retained Redis event transport and bounded subscriptions; information-package invalidation messages replace upstream domains.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "internal/event/redis_test.go",
+    "sha256": "4349def230cc5a4c6e820ac74891d0dc131f7604c1185f2fec90e0acdd708852",
+    "destination": "internal/event/redis_test.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/event/redis_test.go",
+      "sha256": "93a3af0c2c7a09eab41145c6dc710733274742971cbeffdb64dd13f426b09ae9"
+    },
+    "adaptations": "Retained Redis event transport and bounded subscriptions; information-package invalidation messages replace upstream domains.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "internal/persistence/ent/client/client.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/persistence/ent/client/client.go",
+      "sha256": "a4642a98f39166d04aae6d814c59f09ed76b64d5c834881801af230991c7d2cf"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical. Extended for single-file information package updates, persisted update inputs and guarded next-version publication.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/persistence/ent/schema/informationpackage.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/persistence/ent/schema/aip.go",
+      "sha256": "53ca9822e89754505e84746bbd7d3c8fe18d8beb7d2cca516dc8730a4f373739"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical. Extended for single-file information package updates, persisted update inputs and guarded next-version publication.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/persistence/page.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/persistence/page.go",
+      "sha256": "febcaadbaf290678d1233dd014ff06e78de41740cb5543dc1fe3b9a8c3e781fe"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/persistence/page_test.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/persistence/page_test.go",
+      "sha256": "fbc4c3c5a7916be1ef776bf0e39262eeaf898a26b453c659bd424dec12e61949"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/temporal/client.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/temporal/client.go",
+      "sha256": "5fd1d53dbe42bd38d30687e95f525e80e2d5a89a4c3b10433b8f5740ca6e6a2e"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "internal/version/VERSION.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/version/VERSION.txt",
+      "sha256": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "internal/version/version.go",
+    "sha256": "39d7e6b99a23e93efbc4edadc90d0c63e6c151a5d1fd4fe6664de8136831881d",
+    "destination": "internal/version/version.go",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "internal/version/version.go",
+      "sha256": "2df19de4a0e72876bb9471ce13f7759bd16ee814126d0f974b8e0bdb219b5a3c"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "provenant.toml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "provenant.toml",
+      "sha256": "c7e2d3694d9610322a9ec20c7b98a14355ee974f791f98513161669c1f4b63f3"
+    },
+    "adaptations": "Selected scaffold adapted for the Provenant information-package domain. Compare source hashes for the exact upstream baseline; destination is not claimed byte-identical.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/.dockerignore",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/.dockerignore",
+      "sha256": "c3468fb5c45b5b7c45052c5efcb9ecbe5f5fde29f0827c467e829d4b06b19545"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/.prettierignore",
+    "sha256": "68bdcdd192085da93c42b8638a9daf28e68e1e4ee2bdf6ecfc48adb7e402c083",
+    "destination": "ui/.prettierignore",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/.prettierignore",
+      "sha256": "68bdcdd192085da93c42b8638a9daf28e68e1e4ee2bdf6ecfc48adb7e402c083"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/.prettierrc.json",
+    "sha256": "576eb66ab3c4ce78a565956ac6fd07ac7a8c23738c4178d4ea273845d9633f8a",
+    "destination": "ui/.prettierrc.json",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/.prettierrc.json",
+      "sha256": "576eb66ab3c4ce78a565956ac6fd07ac7a8c23738c4178d4ea273845d9633f8a"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/Dockerfile",
+    "sha256": "754cd3a22072c7a1a56cd45059b7c375b6bbcd21501b013321288d05eadd6728",
+    "destination": "ui/Dockerfile",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/Dockerfile",
+      "sha256": "ddc5942b9c64d2f8f1fd3846da1d11664e93c45168f359977f2b1ed4a578e791"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "ui/env.d.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/env.d.ts",
+      "sha256": "def173ebc363c16777635b800d0b377b83187ff29a1475478dcf30098ae982b8"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/eslint.config.mjs",
+    "sha256": "8dfa0e795ab942e4ee55928b6eceb692a77ea5a8764adba1d3eb2aefd37bfa6c",
+    "destination": "ui/eslint.config.mjs",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/eslint.config.mjs",
+      "sha256": "8dfa0e795ab942e4ee55928b6eceb692a77ea5a8764adba1d3eb2aefd37bfa6c"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "ui/hack/collect-notices.mjs",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/hack/collect-notices.mjs",
+      "sha256": "c0a51435d107b6bff89f28398f9ef7a8a18b0a53ae3c106d18305a69505d1c52"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/hack/default.conf.template",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/hack/default.conf.template",
+      "sha256": "a171c0a9ad0e3e642c9f732b9fc4741bc358f38afc25d3dd57b33093f49928af"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/hack/inject-vite-envs.sh",
+    "sha256": "02d92931d7a2512a8e077305a2ed0a9ab0dd420acfcb4f3899897e30a93e88c9",
+    "destination": "ui/hack/inject-vite-envs.sh",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/hack/inject-vite-envs.sh",
+      "sha256": "4bef397777011fa8f121251724bd90518c7f93574bd6b34b44bfeb2e0a50798f"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "ui/index.html",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/index.html",
+      "sha256": "8d2b283cb864dc5234239f1b5171f6127c77b374024c995a26db499fb8328fb7"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/licenses/Apache-2.0.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/licenses/Apache-2.0.txt",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/licenses/CC-BY-4.0.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/licenses/CC-BY-4.0.txt",
+      "sha256": "d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/licenses/NOTICE",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/licenses/NOTICE",
+      "sha256": "2c92d26c99c22704b0a40431526adc4b7be9ece8a514797bfe517a91b8b49678"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/licenses/icons/akar-icons.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/licenses/icons/akar-icons.txt",
+      "sha256": "87500dbc60dd758dc91c72927a647ed4fdb162effc6dbc2073a2c9f51ba695c0"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/licenses/icons/bootstrap-icons.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/licenses/icons/bootstrap-icons.txt",
+      "sha256": "0fb3e11bd57e896c5a512afd64864d28a37de45d19835016c87ca1ad19ead969"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/licenses/icons/clarity-NOTICE.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/licenses/icons/clarity-NOTICE.txt",
+      "sha256": "5c2c5d0db250703d75d90f0246dd475e54e777d660be25cd61ad8313c971502a"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/licenses/icons/clarity.txt",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/licenses/icons/clarity.txt",
+      "sha256": "144757b53192e700f7fd7d7de1ef2d2e97f968556d4fbd3e7ca9bfce90a4482e"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/package-lock.json",
+    "sha256": "570b5b7e2d3925f6f87a7dd84600c96fe9c72b70e9b565a890e482aeb238da78",
+    "destination": "ui/package-lock.json",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/package-lock.json",
+      "sha256": "e6bb12c6ac910a610d7d7c924827accc26c0dfebbe72eba0cb21eea42bc738e1"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Reka UI added for the OCFL file browser tree.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/package.json",
+    "sha256": "f1d06e5d758f04547b46e0954234d74c84b3c4dac1d6801750057bc8d8085c09",
+    "destination": "ui/package.json",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/package.json",
+      "sha256": "79157b4e25fe2af9809b924e9a99493014f704c8e9f46263b68787d31fcf7033"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Reka UI added for the OCFL file browser tree.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/App.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/App.vue",
+      "sha256": "94c7caf7db77028fdb5eb112f487a07200e798286b50d74eda0f04ec40d94a2e"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/src/client.ts",
+    "sha256": "91d5c4b18589eb94554afd9d7b5e0d2e38d337aca50445f3d5725596de30c7d3",
+    "destination": "ui/src/client.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/client.ts",
+      "sha256": "fd7377a5c562db4bcd1955332be270fcc1884477846ba13dd6391c50035cccf2"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/components/SIPUploadLocal.vue",
+    "sha256": "b897ba3339938fa950e58561a50cfed40f403ea8e19105c6381361475bfe070c",
+    "destination": "ui/src/components/InformationPackageUploadLocal.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/AIPUploadLocal.vue",
+      "sha256": "3cfe674101cc860640f1aedf36e72f55a9fe5ba7b4ccb6b1e95322a8bccd2c58"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/components/Breadcrumb.vue",
+    "sha256": "1b2f52c12b0bb14d889ae15a368ed9d4bf5a9543207e27bf0de60e132e0ca11e",
+    "destination": "ui/src/components/Breadcrumb.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/Breadcrumb.vue",
+      "sha256": "1b2f52c12b0bb14d889ae15a368ed9d4bf5a9543207e27bf0de60e132e0ca11e"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/components/Header.vue",
+    "sha256": "31c31659bf39b2a4d06f4af167a447c041e8eec24a27d9484e18e4266b777304",
+    "destination": "ui/src/components/Header.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/Header.vue",
+      "sha256": "3ff6ac56864feaebcc6e48cb7a72be0a78110e144117836b1009265e2765710a"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/components/Logo.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/Logo.vue",
+      "sha256": "266ad43872f63fe1fd5c0f17ff7a6663e35852e187b04373c77746a5dc3956f0"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/src/components/Pager.spec.ts",
+    "sha256": "ac394ee543ffe5a9c472b833766254ee4a9ff15b8079eab9a18731bea457e9bb",
+    "destination": "ui/src/components/Pager.spec.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/Pager.spec.ts",
+      "sha256": "f866d27cf4a005df1d0b17ba99202151dfc5dddbe58c0beae9d4c2c09aa88bf1"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/components/Pager.vue",
+    "sha256": "62a1ca5bc57c062eed992d761e573200b0731ae641582b41ccb97625cf2f1465",
+    "destination": "ui/src/components/Pager.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/Pager.vue",
+      "sha256": "aea49cb17140ae930f021b3c98217be211f9ad8dbb7c64b21595832323261544"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/components/ResultCounter.spec.ts",
+    "sha256": "1b85d4fe8af004ba23acdf23602327bcdb7eeb88132d417100b3f9e6d7b66cfb",
+    "destination": "ui/src/components/ResultCounter.spec.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/ResultCounter.spec.ts",
+      "sha256": "1b85d4fe8af004ba23acdf23602327bcdb7eeb88132d417100b3f9e6d7b66cfb"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/components/ResultCounter.vue",
+    "sha256": "55913ab9ac48a20ff2dfcc212171e6e9ece51a9b53086ceae0e9c9604fcd312e",
+    "destination": "ui/src/components/ResultCounter.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/ResultCounter.vue",
+      "sha256": "55913ab9ac48a20ff2dfcc212171e6e9ece51a9b53086ceae0e9c9604fcd312e"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/components/Sidebar.vue",
+    "sha256": "3ab1584aac8a94f213235bb8564a5a5870c510be75c78c6634da5292b96a166c",
+    "destination": "ui/src/components/Sidebar.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/Sidebar.vue",
+      "sha256": "765bc24f48892b9162b529fc2ad71e03fd26204f7d651ea1b70b9e4f6df81517"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/components/StatusBadge.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/StatusBadge.vue",
+      "sha256": "3270fe3dda247a6c21a7485dc02385b83f3dc88a01b0ec422223306264c55eac"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/src/components/ThemeToggle.spec.ts",
+    "sha256": "d893ec33159af9d8c390e83086635a563549b6dde5fb7ab1c3c4bdcff2cf11f2",
+    "destination": "ui/src/components/ThemeToggle.spec.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/ThemeToggle.spec.ts",
+      "sha256": "9ea48519891a34b2b9fd0a01c983f80f7fc7493b45c418fd01e71aea59ebf125"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/components/ThemeToggle.vue",
+    "sha256": "cba31fb827c1798b2e5865b40e10719e71e18995446f19da5d91bf92f4b1096f",
+    "destination": "ui/src/components/ThemeToggle.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/ThemeToggle.vue",
+      "sha256": "cba31fb827c1798b2e5865b40e10719e71e18995446f19da5d91bf92f4b1096f"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/components/UUID.spec.ts",
+    "sha256": "bfd494f806840c77baf3d6eec39a063a301476dc60052a34856ff880f8815cd6",
+    "destination": "ui/src/components/UUID.spec.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/UUID.spec.ts",
+      "sha256": "bfd494f806840c77baf3d6eec39a063a301476dc60052a34856ff880f8815cd6"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/components/UUID.vue",
+    "sha256": "abf394308210d24b09895f9891b60d28442ebb19715e30d5d2030787fd6c6834",
+    "destination": "ui/src/components/UUID.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/components/UUID.vue",
+      "sha256": "abf394308210d24b09895f9891b60d28442ebb19715e30d5d2030787fd6c6834"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/composables/useTheme.spec.ts",
+    "sha256": "4b2067aaff0ce6b1abb305bed74b6cdf036fe5a619c3203df85b7600db856390",
+    "destination": "ui/src/composables/useTheme.spec.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/composables/useTheme.spec.ts",
+      "sha256": "78cd2d786cb47e5b0a9fbce743c2ada79a5d83f195e21ce274b22747ae2d3fb3"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/composables/useTheme.ts",
+    "sha256": "cbffd5a7e3c8a839aa315a3bad746602e7282c1b0295650ee4e693af7796730a",
+    "destination": "ui/src/composables/useTheme.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/composables/useTheme.ts",
+      "sha256": "aaa8cc909a807d9afe67572d513e5e51dbc62fdf734b28089b7d4e31bd4d9dba"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/main.ts",
+    "sha256": "4ea8a7d1a2588b9067c9d8641ad4c5431e906ab922525f503ac4351fa82ba7c2",
+    "destination": "ui/src/main.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/main.ts",
+      "sha256": "aaf1ff6207f2fc053d6ae49155940ae8de527c77d068b97019ef07b12194fd5c"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/monitor.spec.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/monitor.spec.ts",
+      "sha256": "45f7f33f144e9b2628b14584be327bddbed6d692262c9fb8d64b16660982785a"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/src/monitor.ts",
+    "sha256": "a5ba85e2ce411626d53199d551ada6ef631c66eeee6d85ec486a9ce287b46f3c",
+    "destination": "ui/src/monitor.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/monitor.ts",
+      "sha256": "c111f552fd796bec87a04639a3f5ecec43f76639a9cb235025bba0b60d158451"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/pages/information-packages/[id]/index.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/pages/aips/[id].vue",
+      "sha256": "fce24ed9a582d7c4cde5aac96f91ac7774ef5614fedaaf1d8c8a96cc82b7abb1"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Detail-only update entry point and update-aware processing status; moved to an index route to support the sibling update wizard.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/pages/information-packages/index.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/pages/aips/index.vue",
+      "sha256": "6e1463ac092f2f0f1af7dfc20dbc399238d0ed4dd860d4609f9981818207c5c3"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/pages/index.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/pages/index.vue",
+      "sha256": "d525233ab8b170d277f24ef84cc3260b49504615b083d4db6dd6187571564c55"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/pages/upload.vue",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/pages/upload.vue",
+      "sha256": "e4e9700b339de3b3f1c95cf06428e95c4939a9536fb0c1663b0fc4d776140e4c"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/route-map.d.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/route-map.d.ts",
+      "sha256": "595ace8ae9e98d6a8c71e5229106660dbdccb4ed5e57ce636126c5a797b51b86"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/src/router.ts",
+    "sha256": "0e3108e3b6c1bc9774ebd197f5e1d3f7931b9ba222f0d20c5c9c67f3aecde738",
+    "destination": "ui/src/router.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/router.ts",
+      "sha256": "25d8e85ae546b2b6ea54cb10899c68287f24ea49c2d46524a30dd3aa82f25d3c"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/stores/informationPackages.spec.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/stores/aips.spec.ts",
+      "sha256": "f744914b224f5f9c84cbe0a0dfb4350c3253771e454c9ae6b1d440d5b12695b3"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/src/stores/sip.ts",
+    "sha256": "f8e22992f6a75d743eb74aed5c9f89fe3ffda67710185eedbb728978dc8a3986",
+    "destination": "ui/src/stores/informationPackages.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/stores/aips.ts",
+      "sha256": "112a374c5c0384c4a26be6d38595c54346458ef5cb4604246c490134aefa4e19"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/stores/layout.ts",
+    "sha256": "1fac0d70eaf3747605e3bb9eb06b80b5f94d6129c2088c715cb828e76059d68c",
+    "destination": "ui/src/stores/layout.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/stores/layout.ts",
+      "sha256": "1fac0d70eaf3747605e3bb9eb06b80b5f94d6129c2088c715cb828e76059d68c"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/styles/bootstrap-base.scss",
+    "sha256": "406b2061acb01b32143c657d706499c12cf8a190b73435c59864bf26cf61e7cf",
+    "destination": "ui/src/styles/bootstrap-base.scss",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/styles/bootstrap-base.scss",
+      "sha256": "f148b8f3c8c16beb75d55ba022077529496a42d25bd8bbb21d9f5315bfb2deaa"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/styles/bootstrap.scss",
+    "sha256": "578182788b608c9e31466abd5473e87aaea0886bb3bbcbe40b174e5ed28d3998",
+    "destination": "ui/src/styles/bootstrap.scss",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/styles/bootstrap.scss",
+      "sha256": "578182788b608c9e31466abd5473e87aaea0886bb3bbcbe40b174e5ed28d3998"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/styles/main.scss",
+    "sha256": "f1fea8be0ec978db5f67e2de0e122876e7cf576ce932801d636de580bf42fd8d",
+    "destination": "ui/src/styles/main.scss",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/styles/main.scss",
+      "sha256": "b66897b207c2ae197e3b2ef6ec74440427a694c454855e99d98e41884cff09a0"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/src/test/theme.ts",
+    "sha256": "d25358fc393549c44c5ff939668fb2a3e5d8f3ac800eb247dcb9af9e2b96220c",
+    "destination": "ui/src/test/theme.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/test/theme.ts",
+      "sha256": "d25358fc393549c44c5ff939668fb2a3e5d8f3ac800eb247dcb9af9e2b96220c"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/upload.spec.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/upload.spec.ts",
+      "sha256": "3298b14020f709be4989fa59e1bc9852672dc2e4af8907940c12028c959b233b"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Cover API validation messages, fallback errors and single-request rejection behavior.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "ui/src/upload.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/src/upload.ts",
+      "sha256": "e3e62d433f35a7af9c0fc42e6fad2fb1ed247877a7bc1856bc06f3536aa61f68"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Extended for single-file information package updates, persisted update inputs and guarded next-version publication. Read rejected upload responses before Uppy discards API errors.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": "dashboard/tsconfig.app.json",
+    "sha256": "88a3a7d96d4666c9c2e6475d8fbd740bb4b9cb9a87be43e0fa5b9544b539c3bc",
+    "destination": "ui/tsconfig.app.json",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/tsconfig.app.json",
+      "sha256": "88a3a7d96d4666c9c2e6475d8fbd740bb4b9cb9a87be43e0fa5b9544b539c3bc"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/tsconfig.json",
+    "sha256": "9c4d36d79809ab9835a9e674b60dd208f3c15958eb9f2dea1afb218f6d0e483b",
+    "destination": "ui/tsconfig.json",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/tsconfig.json",
+      "sha256": "9c4d36d79809ab9835a9e674b60dd208f3c15958eb9f2dea1afb218f6d0e483b"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/tsconfig.node.json",
+    "sha256": "fb26bffc2bd204c4abcc945711cbdaa277e46d66dba35667c5f9c2cfe3695553",
+    "destination": "ui/tsconfig.node.json",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/tsconfig.node.json",
+      "sha256": "fb26bffc2bd204c4abcc945711cbdaa277e46d66dba35667c5f9c2cfe3695553"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/tsconfig.vitest.json",
+    "sha256": "ef816bc5b0273e108316f453363fb84f5e2ddd021e8132baf7166793d26a15b8",
+    "destination": "ui/tsconfig.vitest.json",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/tsconfig.vitest.json",
+      "sha256": "ef816bc5b0273e108316f453363fb84f5e2ddd021e8132baf7166793d26a15b8"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/vite.config.ts",
+    "sha256": "194d33dd7f64106c6d4381f78a07d1a7b4de26ba2439b92e9453255a006ffc46",
+    "destination": "ui/vite.config.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/vite.config.ts",
+      "sha256": "9f115f49fa18738b8a47476eac54c4d0c394d8c896d1297d0329361b87efa857"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/vitest.config.ts",
+    "sha256": "7f8bbd6595b97d0e363143875c6df85fffeeac3e5fda8aedf2acaeb8f7df9d42",
+    "destination": "ui/vitest.config.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/vitest.config.ts",
+      "sha256": "7f8bbd6595b97d0e363143875c6df85fffeeac3e5fda8aedf2acaeb8f7df9d42"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": "dashboard/vitest.setup.ts",
+    "sha256": "5b8e44ca4821eae90056d4cae5d5791b8687a7824f96ca6f34f929f00b0d0c25",
+    "destination": "ui/vitest.setup.ts",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "ui/vitest.setup.ts",
+      "sha256": "5b8e44ca4821eae90056d4cae5d5791b8687a7824f96ca6f34f929f00b0d0c25"
+    },
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "license": "Apache-2.0",
+    "source_repository": "https://github.com/artefactual-sdps/enduro"
+  },
+  {
+    "source": null,
+    "destination": ".github/workflows/ci.yml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": ".github/workflows/ci.yml",
+      "sha256": "f841761283dcee2ae97986289ac74d602657c3db0faa8c6675953ae5fd6c334c"
+    },
+    "adaptations": "Adapted local check/generation/license coverage; no importer or hosted deployment. Added source-only REUSE check, human DCO gate and offline release checks.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "REUSE.toml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "REUSE.toml",
+      "sha256": "cd4705d2d49659526afdfd28d97664943a142727d5611a7570c7ab0596bea452"
+    },
+    "adaptations": "Adapted local check/generation/license coverage; no importer, release publication or hosted deployment. Added source-only REUSE check and human DCO gate.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": ".github/workflows/publish.yml",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": ".github/workflows/publish.yml",
+      "sha256": "648832d5e692a5a46ea045e3524dd7ed8e25614e959ee6941c542a072cc7fb6e"
+    },
+    "adaptations": "Retained exact-version GHCR publication, permissions, build-before-push ordering, no-overwrite checks and digest summary. Removed importer pin preparation; image names derive from this repository.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/release.py",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/release.py",
+      "sha256": "905ecbddfe27551d8b57f7c37d09ef4988b74cb0720c285a3a5e1748d6a57187"
+    },
+    "adaptations": "Retained SemVer validation and fail-closed GHCR manifest checks. Removed importer configuration; exports only release version and server/UI image references.",
+    "license": "Apache-2.0"
+  },
+  {
+    "source": null,
+    "destination": "hack/test_release.py",
+    "intermediate": {
+      "project": "Provenant Passage",
+      "path": "hack/test_release.py",
+      "sha256": "528780f43c497534d295e56191ab58343de633a1cc4029cc9c029cc3977bba17"
+    },
+    "adaptations": "Retained version validation and registry failure tests. Removed importer tests; added CLI environment export and rejection checks for either published image.",
+    "license": "Apache-2.0"
+  }
+]

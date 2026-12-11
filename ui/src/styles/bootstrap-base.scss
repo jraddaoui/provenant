@@ -1,0 +1,79 @@
+@import "bootstrap/scss/functions";
+
+// Custom variables.
+$header-height: 64px;
+$sidebar-width: 208px;
+$sidebar-collapsed-width: 90px;
+
+// Bootstrap variable overrides.
+$primary: #246b63;
+$link-color: #0d6efd;
+$link-color-dark: #6ea8fe;
+$code-color: rgb(243, 111, 42);
+$code-color-dark: $code-color;
+$offcanvas-horizontal-width: $sidebar-width;
+$headings-color: $primary;
+$headings-font-weight: 600;
+$border-radius: 0.375rem;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$badge-border-radius: 0.5em;
+$accordion-icon-color-dark: #fff;
+$accordion-icon-active-color-dark: #fff;
+
+// Bootstrap required.
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+
+// Register custom theme colors before Bootstrap derives its maps.
+$theme-colors: map-merge(
+  $theme-colors,
+  (
+    "blue": $blue,
+  )
+);
+
+// Build Bootstrap's derived theme and utility maps.
+@import "bootstrap/scss/maps";
+
+// Add light and dark variants for custom theme colors.
+$theme-colors-text: map-merge(
+  $theme-colors-text,
+  (
+    "blue": shade-color($blue, 60%),
+  )
+);
+$theme-colors-text-dark: map-merge(
+  $theme-colors-text-dark,
+  (
+    "blue": tint-color($blue, 40%),
+  )
+);
+$theme-colors-bg-subtle: map-merge(
+  $theme-colors-bg-subtle,
+  (
+    "blue": tint-color($blue, 80%),
+  )
+);
+$theme-colors-bg-subtle-dark: map-merge(
+  $theme-colors-bg-subtle-dark,
+  (
+    "blue": shade-color($blue, 80%),
+  )
+);
+
+// Expose the custom variants through Bootstrap utilities.
+$utilities-text-emphasis-colors: map-merge(
+  $utilities-text-emphasis-colors,
+  (
+    "blue-emphasis": var(--#{$prefix}blue-text-emphasis),
+  )
+);
+$utilities-bg-subtle: map-merge(
+  $utilities-bg-subtle,
+  (
+    "blue-subtle": var(--#{$prefix}blue-bg-subtle),
+  )
+);
+
+@import "bootstrap/scss/mixins";
