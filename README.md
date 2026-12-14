@@ -125,7 +125,8 @@ support S3 conditional writes. Interrupted publication retains its expected
 inventory reference for reconciliation; unresolved failures need operator review.
 See [architecture](docs/architecture.md) for retry and publication boundaries.
 
-Package details show Created, Last updated and Current version in that order.
+Package details show Current version directly below the heading, with Created
+and Last updated in the details panel.
 Last updated starts at creation and records the latest successfully published
 version's date. Current version uses the OCFL identifier, such as `v1` or `v2`,
 and displays `-` before the first version is available.

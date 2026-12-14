@@ -51,7 +51,7 @@ it("shows the persisted no-change warning and clears it for the next update", as
     true,
   );
   expect(screen.queryByText(/update completed/)).toBeNull();
-  expect(screen.getByText("v2")).toBeTruthy();
+  expect(screen.getByText("Current version: v2")).toBeTruthy();
   const store = usePackagesStore();
   store.detail!.status = "processing";
   await nextTick();

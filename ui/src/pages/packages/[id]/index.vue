@@ -47,9 +47,14 @@ onBeforeUnmount(() => {
   <div
     class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4"
   >
-    <h1 class="mb-0 text-break">
-      {{ store.detail?.name ?? "Package details" }}
-    </h1>
+    <div class="mw-100">
+      <h1 class="mb-0 text-break">
+        {{ store.detail?.name ?? "Package details" }}
+      </h1>
+      <p v-if="store.detail" class="text-body-secondary mt-2 mb-0">
+        Current version: {{ store.detail.version || "-" }}
+      </p>
+    </div>
     <RouterLink
       v-if="store.detail?.status === 'completed'"
       :to="`/packages/${store.detail.uuid}/update`"
@@ -152,8 +157,6 @@ onBeforeUnmount(() => {
           store.detail.updatedAt.toLocaleString()
         }}</time>
       </dd>
-      <dt class="col-sm-3 mb-2">Current version</dt>
-      <dd class="col-sm-9">{{ store.detail.version || "-" }}</dd>
       <dt class="col-sm-3 mb-0">Download</dt>
       <dd class="col-sm-9 mb-0">
         <Download :uuid="store.detail.uuid" :status="store.detail.status" />

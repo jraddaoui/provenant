@@ -1194,7 +1194,7 @@
       "path": "ui/src/pages/aips/[id].vue",
       "sha256": "fce24ed9a582d7c4cde5aac96f91ac7774ef5614fedaaf1d8c8a96cc82b7abb1"
     },
-    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Detail-only update entry point and update-aware processing status; moved to an index route to support the sibling update wizard. Completed identical replacements show a warning instead of a new-version success message.",
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Detail-only update entry point and update-aware processing status; moved to an index route to support the sibling update wizard. Completed identical replacements show a warning instead of a new-version success message. The current version appears directly below the package heading.",
     "license": "Apache-2.0"
   },
   {
