@@ -73,6 +73,9 @@ it.each([
       expect(
         screen.queryByRole("link", { name: "Download current file" }),
       ).toBeNull();
+    expect((screen.getByRole("textbox") as HTMLInputElement).value).toBe(
+      addition ? "content/folder" : "content/folder/data.txt",
+    );
     await fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(
       screen.getByRole("heading", { name: "Make your updates" }),
@@ -81,9 +84,104 @@ it.each([
       addition ? ":folder" : ":folder/data.txt",
     );
     expect(
+      screen.getByText(
+        addition ? "content/folder/your-file" : "content/folder/data.txt",
+        { selector: "dd" },
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(
+        addition ? "content/folder" : "content/folder/data.txt",
+        { selector: "code" },
+      ),
+    ).toBeTruthy();
+    expect(
       screen.queryByRole("link", { name: "Download current file" }),
     ).toBeNull();
     expect(screen.queryByText(/preservation event/i)).toBeNull();
     expect(screen.queryByText(/temporary update/i)).toBeNull();
   },
 );
+
+it.each(["Add a new preservation object", "Add a new metadata file"])(
+  "creates nested directories from an editable content path for %s",
+  async (label) => {
+    render(UpdateWizard, {
+      props: { uuid: "one", name: "source.zip", version: "v2" },
+      global: {
+        stubs: {
+          UpdateUpload: {
+            props: ["path"],
+            emits: ["selected"],
+            template:
+              "<button @click=\"$emit('selected', 'new.txt')\">Upload to {{ path }}</button>",
+          },
+        },
+      },
+    });
+    await fireEvent.click(
+      screen.getByRole("radio", { name: new RegExp(label) }),
+    );
+    await fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    await screen.findByRole("tree");
+    await fireEvent.click(screen.getByRole("treeitem", { name: "content" }));
+    const input = screen.getByLabelText(
+      "Selected upload path",
+    ) as HTMLInputElement;
+    expect(input.value).toBe("content");
+    expect(input.readOnly).toBe(false);
+    await fireEvent.update(input, "content/new/nested");
+    await fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    await fireEvent.click(
+      screen.getByRole("button", { name: "Upload to new/nested" }),
+    );
+    expect(
+      screen.getByText("content/new/nested", { selector: "code" }),
+    ).toBeTruthy();
+    expect(screen.getByText("content/new/nested/new.txt")).toBeTruthy();
+    await fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(
+      (screen.getByLabelText("Selected upload path") as HTMLInputElement).value,
+    ).toBe("content/new/nested");
+    await fireEvent.click(screen.getByRole("treeitem", { name: "folder" }));
+    expect(
+      (screen.getByLabelText("Selected upload path") as HTMLInputElement).value,
+    ).toBe("content/folder");
+  },
+);
+
+it("blocks unsafe directories and file ancestors before uploading", async () => {
+  render(UpdateWizard, {
+    props: { uuid: "one", name: "source.zip", version: "v2" },
+  });
+  await fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  await screen.findByRole("tree");
+  const input = screen.getByLabelText(
+    "Selected upload path",
+  ) as HTMLInputElement;
+  const next = screen.getByRole("button", {
+    name: "Next",
+  }) as HTMLButtonElement;
+  expect(next.disabled).toBe(true);
+  for (const path of [
+    "../..",
+    "/content/new",
+    "content/../..",
+    "content/a/../b",
+    "content/a/./b",
+    "content//new",
+    "content/new/",
+    "content/new\\dir",
+    "content/C:/new",
+    "content/" + "a".repeat(256),
+    "content/folder/data.txt",
+    "content/folder/data.txt/new",
+  ]) {
+    await fireEvent.update(input, path);
+    expect(next.disabled, path).toBe(true);
+    expect(screen.getByRole("alert").textContent, path).toBeTruthy();
+  }
+  await fireEvent.update(input, "content/new/nested");
+  expect(next.disabled).toBe(false);
+  expect(screen.queryByRole("alert")).toBeNull();
+});

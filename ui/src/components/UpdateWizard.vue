@@ -65,6 +65,23 @@ const addition = computed(() => isAddition(kind.value));
 const currentVersion = computed(() => props.version.slice(1));
 const nextVersion = computed(() => Number(currentVersion.value) + 1);
 const selected = ref<FileTreeNode>();
+const uploadPath = ref("");
+const contentPath = (path: string) =>
+  ["content", path].filter(Boolean).join("/");
+const displayPath = computed(() =>
+  addition.value
+    ? uploadPath.value
+    : selected.value
+      ? contentPath(selected.value.path)
+      : "",
+);
+const logicalPath = computed(() =>
+  addition.value
+    ? uploadPath.value === "content"
+      ? ""
+      : uploadPath.value.slice("content/".length)
+    : (selected.value?.path ?? ""),
+);
 const listing = ref<FilesResponseBody>();
 const loading = ref(false);
 const error = ref("");
@@ -73,15 +90,52 @@ const fileName = ref("");
 const uploader = ref<InstanceType<typeof UpdateUpload>>();
 let request = 0;
 let controller: AbortController | undefined;
-const validSelection = computed(
-  () => selected.value?.kind === (addition.value ? "directory" : "file"),
+const pathError = computed(() => {
+  if (!addition.value || !uploadPath.value) return "";
+  if (
+    uploadPath.value !== "content" &&
+    !uploadPath.value.startsWith("content/")
+  ) {
+    return "Start the path with content, for example content/new-directory.";
+  }
+  if (
+    uploadPath.value !== "content" &&
+    logicalPath.value.split("/").some(
+      (part) =>
+        !part ||
+        part === "." ||
+        part === ".." ||
+        /[\\:]/.test(part) ||
+        new TextEncoder().encode(part).length > 255 ||
+        Array.from(part).some((char) => {
+          const code = char.charCodeAt(0);
+          return code < 32 || (code >= 127 && code <= 159);
+        }),
+    )
+  ) {
+    return "Use directory names separated by /, without empty, . or .. components, backslashes, colons or control characters. Each name must fit in 255 bytes.";
+  }
+  if (
+    listing.value?.files.some(
+      (file) =>
+        logicalPath.value === file || logicalPath.value.startsWith(`${file}/`),
+    )
+  ) {
+    return "The directory path conflicts with an existing file.";
+  }
+  return "";
+});
+const validSelection = computed(() =>
+  addition.value
+    ? !!uploadPath.value && !pathError.value
+    : selected.value?.kind === "file",
 );
 const destination = computed(() =>
   addition.value
-    ? [selected.value?.path, fileName.value || "your-file"]
+    ? [displayPath.value, fileName.value || "your-file"]
         .filter(Boolean)
         .join("/")
-    : selected.value?.path,
+    : displayPath.value,
 );
 const downloadURL = computed(
   () =>
@@ -103,6 +157,7 @@ async function loadFiles() {
   controller = new AbortController();
   listing.value = undefined;
   selected.value = undefined;
+  uploadPath.value = "";
   error.value = "";
   loading.value = true;
   try {
@@ -128,7 +183,12 @@ watch(
 );
 watch(kind, () => {
   selected.value = undefined;
+  uploadPath.value = "";
   fileName.value = "";
+});
+watch(selected, (node) => {
+  if (addition.value && node?.kind === "directory")
+    uploadPath.value = contentPath(node.path);
 });
 watch(step, () => {
   fileName.value = "";
@@ -139,6 +199,11 @@ onBeforeUnmount(() => {
 });
 function navigate(to: number) {
   if (!busy.value && to < step.value) step.value = to;
+}
+function editPath(event: Event) {
+  if (!addition.value) return;
+  selected.value = undefined;
+  uploadPath.value = (event.target as HTMLInputElement).value;
 }
 </script>
 <template>
@@ -172,8 +237,8 @@ function navigate(to: number) {
             object or metadata file.
           </li>
           <li>
-            <strong>Find its location.</strong> Select an existing destination
-            directory or file in the information package tree.
+            <strong>Find its location.</strong> Select a directory or file in
+            the tree. For additions, you can enter a new directory path.
           </li>
           <li>
             <strong>Upload and apply.</strong> Upload one local file to create a
@@ -239,8 +304,8 @@ function navigate(to: number) {
       <p class="text-body-secondary">{{ choice.label }}</p>
       <h3 class="h5">{{ locationQuestion }}</h3>
       <p v-if="addition">
-        Choose an existing directory within the latest version of the
-        information package. Your new file will be included in version
+        Choose a directory or enter a new directory path under content. Missing
+        directories will be created when you upload the file in version
         {{ nextVersion }}.
       </p>
       <p v-else>
@@ -257,15 +322,31 @@ function navigate(to: number) {
       <input
         :id="`${id}-path`"
         class="form-control font-monospace mb-2"
-        readonly
-        :value="selected ? selected.path || '/' : ''"
+        :readonly="!addition"
+        :value="displayPath"
+        :aria-invalid="!!pathError"
+        :aria-describedby="`${id}-path-help${pathError ? ` ${id}-path-error` : ''}`"
         :placeholder="
-          addition ? 'Select a directory below' : 'Select a file below'
+          addition ? 'content/new-directory' : 'Select a file below'
         "
+        @input="editPath"
       />
-      <p class="small text-body-secondary">
-        {{ addition ? "Directory" : "File" }} selected in current version
-        {{ currentVersion }}
+      <p
+        v-if="pathError"
+        :id="`${id}-path-error`"
+        class="text-danger small"
+        role="alert"
+      >
+        {{ pathError }}
+      </p>
+      <p :id="`${id}-path-help`" class="small text-body-secondary">
+        <template v-if="addition"
+          >Use / between directory names, for example
+          <code>content/metadata/descriptive</code>.</template
+        >
+        <template v-else
+          >File selected in current version {{ currentVersion }}</template
+        >
       </p>
       <h3 class="h6 mt-4">Information package contents</h3>
       <p v-if="loading" role="status">Loading files...</p>
@@ -297,20 +378,20 @@ function navigate(to: number) {
       <h2 class="h4">Make your updates</h2>
       <p class="text-body-secondary">{{ choice.label }}</p>
       <p v-if="addition" class="text-break">
-        Selected directory: <code>{{ selected?.path || "/" }}</code
+        Selected directory: <code>{{ displayPath }}</code
         >. Choose the file you want to include in this update.
       </p>
       <p v-else class="small text-body-secondary text-break">
-        Selected file: <code>{{ selected?.name }}</code
+        Selected file: <code>{{ displayPath }}</code
         >. Edit locally, then upload below.
       </p>
       <UpdateUpload
-        v-if="selected"
+        v-if="validSelection"
         ref="uploader"
         :uuid="uuid"
         :version="version"
         :kind="kind"
-        :path="selected.path"
+        :path="logicalPath"
         @accepted="emit('accepted', $event)"
         @busy="busy = $event"
         @selected="fileName = $event"

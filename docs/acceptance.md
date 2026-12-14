@@ -45,7 +45,8 @@ human-controlled gate and has not run for this uncommitted implementation.
 | Information package updates | `TestLiveOCFLUpdates`: all four intents use one workflow, creating v2-v5 on the same package. All v1-v5 logical exports match expected bytes. Two simultaneous submissions produce one accepted v6 and one conflict; an older operation cannot acquire the package's publication guard. The complete v6 export passes rocfl 1.7.0. Multiple files, new directories, wrong target kinds, replacement names and stale versions are rejected. |
 | Original content paths (2026-12-11) | Adapter tests verify original physical paths, identical basenames in different directories, hidden/empty/Unicode files, deterministic retries and one stored copy per digest with every logical alias retained. Updates reuse earlier content and store changed bytes at the new version's original path. The live update test verifies physical v1-v5 paths and bytes, including a Unicode/punctuation filename and its individual download; the full v6 export passes rocfl 1.7.0 with fixity. The rebuilt browser shows original filenames under `object/vN/content/`. |
 | Update recovery and publication | Adapter tests preserve v1 and reproduce the same v2 from stable inputs, including identical-byte replacements. Workflow tests exercise session/publication retries. Storage tests recover an interrupted inventory switch and reject conflicts. `TestS3UpdateRejectsDelayedRootWrite` confirms SeaweedFS accepts a matching If-Match and rejects an older ETag without overwriting newer bytes. Reconciliation tests require the expected inventory, unchanged base and complete content; missing/conflicting evidence is unavailable, and cancellation stays canceled. |
-| Update browser | Update appears only on package details. The three-step wizard uses existing styling, directory-only additions, file-only replacements and one unrestricted file. Browser checks cover both selection restrictions, arbitrary-extension upload, metadata replacement, automatic status navigation, light/dark themes and a 375px layout without horizontal overflow. No directory creation or event-file generation is exposed. |
+| Update browser | Update appears only on package details. The three-step wizard uses existing styling, directory-only additions, file-only replacements and one unrestricted file. Browser checks cover both selection restrictions, arbitrary-extension upload, metadata replacement, automatic status navigation, light/dark themes and a 375px layout without horizontal overflow. Additions now also accept typed directory paths; no event-file generation is exposed. |
+| Addition directories (2026-12-14) | Both addition types accept new nested directories. UI/domain/service/adapter regressions and the live update test cover safe creation, traversal/absolute/malformed path rejection and file-ancestor conflicts. Live v1-v6 history exports and rocfl validation passed. Browser checks verified a nested addition through v7, `content/...` in input/selection/confirmation, relative API paths, readonly replacement paths and a 375px layout without horizontal overflow. Go/race/lint/vet/workflow/build, generation, REUSE and UI checks passed locally. |
 | Package dates and current version (2026-12-11) | `TestLiveOCFLUpdates` checks persisted `updated_at` against the latest version's date from v1 through v6, fixed `created_at`, unchanged dates after rejected requests and an idempotent database retry. Recovery tests date only verified completion. Browser checks confirm Created, Last updated and Current version in order, the `v6` identifier, dates retained after reload and a 375px layout without horizontal overflow. Go/race/lint/vet/workflow/build/generation/REUSE and UI checks passed; the local migration and both Tilt rebuilds succeeded. |
 | Detail object size (2026-12-11) | Four component tests cover full-object selection, exact/human-readable totals, completion/version refresh, stale-response rejection, zero values and failure/retry behavior. Browser checks confirm Total size below Original size, matching the API and full-browser total (36,959 bytes), independent of the selected browser version, and a 375px layout without overflow. UI checks/build, REUSE and the local Tilt rebuild passed. |
 | Build/tooling | Go tests/race, lint, vet, deterministic workflow checks, native builds, repeatable generation/module tidy, REUSE source coverage, UI checks/build, both Docker images and healthy local Tilt resources passed. |
@@ -179,14 +180,18 @@ Version options in Browse and Download say "Version N content". Display-root
 labels do not change relative file download paths or ZIP roots.
 
 Open Update from a completed package's detail page; the list has no update
-control. Check all three steps and Help. For both additions only existing
-directories, including the logical root, can be selected. For both replacements
+control. Check all three steps and Help. For both additions select an existing
+directory, including the logical root, or type a new nested directory path.
+Verify `content` prefixes the input, selected path and upload summary; only the
+relative path is sent to the API. Reject `../..`, absolute paths, empty path
+components, backslashes and file ancestors before allowing Next. For both replacements
 only existing files can be selected. Download current file appears in the
 step-two file-browser toolbar after selecting a replacement file; the upload
 step has no duplicate download action. Upload one file of any type, using the original filename for replacements;
 verify rejection of a second file. Apply the update and follow automatic status
 changes back to completed. Check the new version and unchanged earlier exports.
-No new-directory option or preservation event-file output is part of this flow.
+New directories appear with their uploaded file in the next version. No
+preservation event-file output is part of this flow.
 
 Attempt an addition with an existing destination filename. The server must return
 400 without creating a version, and the uploader must display the API reason

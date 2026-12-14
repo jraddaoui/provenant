@@ -64,7 +64,23 @@ func TestUpdateUploadPassesAllInputsToOneWorkflow(t *testing.T) {
 				ObjectID:        testfixture.ObjectID,
 				ObjectPath:      "object",
 			}
-			names, target := []string{"new.unknown"}, ""
+			if kind.Addition() {
+				for _, target := range []string{"../..", "new/../../outside", "/absolute", "new//nested", `new\nested`, "changed.txt/nested"} {
+					content, body := uploadBody(t, []string{"new.bin"}, []byte("rejected"))
+					_, err := s.Update(t.Context(), &api.UpdatePayload{
+						UUID:        id.String(),
+						Kind:        string(kind),
+						Path:        target,
+						Version:     "v2",
+						ContentType: content.ContentType,
+					}, body)
+					if err == nil || len(b.data) != 0 || p.rows[id].Status != enums.StatusCompleted ||
+						w.request.Update != nil {
+						t.Fatalf("unsafe directory %q accepted or changed state: %v", target, err)
+					}
+				}
+			}
+			names, target := []string{"new.unknown"}, "new/nested"
 			if !kind.Addition() {
 				names, target = []string{"changed.txt"}, "changed.txt"
 			}

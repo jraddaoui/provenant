@@ -6,6 +6,7 @@ package ocflgo
 import (
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"testing"
 	"time"
@@ -42,7 +43,7 @@ func TestUpdateAllChangesPreserveHistoryAndStableInventory(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			name, target := "new.bin", "folder"
+			name, target := "new.bin", "folder/new/nested"
 			if !kind.Addition() {
 				name, target = "old.txt", "folder/old.txt"
 			}
@@ -84,11 +85,17 @@ func TestUpdateAllChangesPreserveHistoryAndStableInventory(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			got, err := fs.ReadFile(v2, "folder/"+name)
+			destination := target
+			if kind.Addition() {
+				destination = path.Join(target, name)
+			}
+			got, err := fs.ReadFile(v2, destination)
 			if err != nil || string(got) != "new" {
 				t.Fatalf("wrong new bytes: %q %v", got, err)
 			}
-			physical, err := os.ReadFile(filepath.Join(first.Directory, "v2", "content", "folder", name))
+			physical, err := os.ReadFile(
+				filepath.Join(first.Directory, "v2", "content", filepath.FromSlash(destination)),
+			)
 			if err != nil || string(physical) != "new" {
 				t.Fatalf("new content did not preserve its original path: %q %v", physical, err)
 			}

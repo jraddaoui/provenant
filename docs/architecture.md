@@ -62,10 +62,17 @@ processing row for retry/operator diagnosis. Canceled executions remain canceled
 All four update intents use one `update-ocfl` workflow and the same activity
 pipeline. Exactly one multipart file is streamed to a unique upload prefix with
 its size and SHA-256. The selected path is relative to the latest logical state,
-not a physical content path. Additions require an existing directory and a new
-basename; replacements require an existing file and its original basename. No
-archive extraction, new logical directories, file-type filtering, metadata-directory
-classification or preservation event generation occurs during an update.
+not a physical content path. The UI prefixes displayed paths with `content`;
+this display root is excluded from API paths. Additions accept new or existing
+directories and a new basename; replacements require an existing file and its
+original basename. Addition paths are validated component by component before
+joining: empty, dot, dot-dot, absolute, backslash, colon, control-character,
+invalid UTF-8 and overlong components are rejected. Existing files cannot be
+used as directory ancestors, and additions cannot overwrite files or directories.
+The API and adapter both enforce this validation. New logical directories are
+created with their file; empty directories are not stored. No archive extraction,
+file-type filtering, metadata-directory classification or preservation event
+generation occurs during an update.
 
 The API verifies the current inventory, streams and validates the complete upload,
 then atomically reserves the package by its completed status, version and inventory

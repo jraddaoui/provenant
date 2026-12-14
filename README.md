@@ -97,16 +97,21 @@ The Update button is available only on an individual completed package's detail
 page. The three-step wizard defines the update type, selects its location in the
 latest logical file tree, and uploads one file. It supports adding a preservation
 object or metadata file, and replacing either kind of existing file. Both additions
-select an existing directory (including the root); both replacements select an
+select a directory (including the root) or enter a new nested directory path;
+missing directories are created with the uploaded file. Displayed paths start
+at `content`, including the editable addition path. Both replacements select an
 existing file and require its original filename. All file types are accepted.
-New directories and preservation event files are not created. Update type labels
+Preservation event files are not created. Update type labels
 describe the user's intent; the application does not infer a metadata directory
 or classify file contents.
 
 `POST /information-packages/{uuid}/update?kind=<type>&path=<logical-path>&version=vN`
 accepts exactly one multipart `file`. Types are `add-object`, `add-metadata`,
 `edit-metadata` and `modify-object`; an empty path selects the logical root for
-additions. Existing destinations cannot be overwritten by an addition. A stale
+additions. Existing destinations cannot be overwritten by an addition. A
+directory path with empty, `.` or `..` components, backslashes, colons, control
+characters or a component over 255 bytes is rejected, as is a directory path
+that conflicts with an existing file. Absolute paths are rejected. A stale
 version or concurrent update returns HTTP 409. All types run the same
 `update-ocfl` Temporal workflow and create the next OCFL version, retaining earlier
 versions and the original package identity. The update source is retained in S3.

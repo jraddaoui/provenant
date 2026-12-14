@@ -125,7 +125,10 @@ func TestLiveOCFLUpdates(t *testing.T) {
 		request(ctx, t, "POST", endpoint+"/update?"+query.Encode(), content, bytes.NewReader(body), status)
 	}
 	post("add-object", "", "v1", []string{"first.bin", "second.bin"}, "two", 400)
-	post("add-object", "new-directory", "v1", []string{"new.bin"}, "new", 400)
+	for _, target := range []string{"../..", "new/../../outside", "/absolute", "new//nested", `new\nested`, "plain.bin/nested"} {
+		post("add-object", target, "v1", []string{"new.bin"}, "new", 400)
+		post("add-metadata", target, "v1", []string{"new.json"}, "new", 400)
+	}
 	post("add-metadata", "plain.bin", "v1", []string{"new.md"}, "new", 400)
 	post("edit-metadata", "metadata", "v1", []string{"metadata"}, "new", 400)
 	post("modify-object", "chapters/one.txt", "v1", []string{"wrong.txt"}, "new", 400)
@@ -133,8 +136,8 @@ func TestLiveOCFLUpdates(t *testing.T) {
 	checkDates()
 	versions := []map[string]string{initial}
 	steps := []struct{ kind, target, name, value string }{
-		{"add-object", "chapters", "new.unknown", "arbitrary file type"},
-		{"add-metadata", "metadata", "more.json", "{\"title\":\"test\"}"},
+		{"add-object", "chapters/new/nested", "new.unknown", "arbitrary file type"},
+		{"add-metadata", "new-metadata/descriptive", "more.json", "{\"title\":\"test\"}"},
 		{"edit-metadata", "metadata/description.md", "description.md", "edited metadata"},
 		{"modify-object", "chapters/one.txt", "one.txt", "updated chapter"},
 	}
@@ -250,14 +253,14 @@ func TestLiveOCFLUpdates(t *testing.T) {
 		t.Fatalf("individual download changed bytes at %q", specialPath)
 	}
 	for name, want := range map[string]string{
-		"object/v1/content/" + specialPath:          initial[specialPath],
-		"object/v1/content/chapters/one.txt":        initial["chapters/one.txt"],
-		"object/v1/content/metadata/description.md": initial["metadata/description.md"],
-		"object/v1/content/plain.bin":               initial["plain.bin"],
-		"object/v2/content/chapters/new.unknown":    steps[0].value,
-		"object/v3/content/metadata/more.json":      steps[1].value,
-		"object/v4/content/metadata/description.md": steps[2].value,
-		"object/v5/content/chapters/one.txt":        steps[3].value,
+		"object/v1/content/" + specialPath:                     initial[specialPath],
+		"object/v1/content/chapters/one.txt":                   initial["chapters/one.txt"],
+		"object/v1/content/metadata/description.md":            initial["metadata/description.md"],
+		"object/v1/content/plain.bin":                          initial["plain.bin"],
+		"object/v2/content/chapters/new/nested/new.unknown":    steps[0].value,
+		"object/v3/content/new-metadata/descriptive/more.json": steps[1].value,
+		"object/v4/content/metadata/description.md":            steps[2].value,
+		"object/v5/content/chapters/one.txt":                   steps[3].value,
 	} {
 		if got := string(full[name]); got != want {
 			t.Errorf("wrong physical content at %q: got %q, want %q", name, got, want)

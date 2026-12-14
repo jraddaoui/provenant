@@ -56,8 +56,8 @@ func ValidName(name string) bool {
 	return !strings.ContainsFunc(name, unicode.IsControl)
 }
 
-// Validate allows existing logical directories for additions and existing files
-// for replacements. It never creates a directory or silently overwrites a file.
+// Validate allows new or existing logical directories for additions and existing
+// files for replacements. Reject unsafe paths before any joining or cleaning.
 func (c Change) Validate(files []File) error {
 	if !c.Kind.Valid() || len(c.Names) != 1 {
 		return fmt.Errorf("choose an update type and exactly one file")
@@ -70,8 +70,19 @@ func (c Change) Validate(files []File) error {
 		}
 	}
 	if c.Kind.Addition() {
-		if !dirs[c.Path] {
-			return fmt.Errorf("choose an existing directory")
+		if c.Path != "" {
+			for part := range strings.SplitSeq(c.Path, "/") {
+				if !ValidName(part) {
+					return fmt.Errorf(
+						"directory path must contain ordinary names separated by /, without empty, . or .. components",
+					)
+				}
+			}
+			for p := c.Path; p != "."; p = path.Dir(p) {
+				if paths[p] {
+					return fmt.Errorf("directory path %q conflicts with existing file %q", c.Path, p)
+				}
+			}
 		}
 	} else if !paths[c.Path] || len(c.Names) != 1 || c.Names[0] != path.Base(c.Path) {
 		return fmt.Errorf("choose an existing file and upload one replacement using its original filename")
