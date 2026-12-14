@@ -28,7 +28,7 @@ beforeEach(() => {
     .mockImplementation(async ({ version }) =>
       version
         ? {
-            root: "files",
+            root: "content",
             size: version === "v2" ? 16 : 21,
             files: [
               "same.txt",
@@ -175,7 +175,7 @@ it("clears the previous size while a new view loads and when it fails", async ()
 
 it("shows a zero-byte version size", async () => {
   vi.mocked(client.informationPackagesFiles).mockResolvedValue({
-    root: "files",
+    root: "content",
     files: ["empty.txt"],
     size: 0,
   });
@@ -229,7 +229,7 @@ it("downloads only the selected file using its relative path and current scope",
 
 it("encodes nested filenames without including the synthetic download root", async () => {
   vi.mocked(client.informationPackagesFiles).mockResolvedValue({
-    root: "files",
+    root: "content",
     size: 0,
     files: ["folder/a +%#?\u00e9.txt"],
   });

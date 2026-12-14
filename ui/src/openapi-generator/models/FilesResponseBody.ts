@@ -45,7 +45,7 @@ export interface FilesResponseBody {
  */
 export const FilesResponseBodyRootEnum = {
     Object: 'object',
-    Files: 'files'
+    Content: 'content'
 } as const;
 export type FilesResponseBodyRootEnum = typeof FilesResponseBodyRootEnum[keyof typeof FilesResponseBodyRootEnum];
 

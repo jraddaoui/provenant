@@ -268,7 +268,7 @@ paths:
                             example:
                                 files:
                                     - abc123
-                                root: files
+                                root: content
                                 size: 1
                 "400":
                     description: 'not_valid: Bad Request response.'
@@ -634,10 +634,10 @@ components:
                 root:
                     type: string
                     description: Top-level directory in the matching ZIP
-                    example: files
+                    example: content
                     enum:
                         - object
-                        - files
+                        - content
                 size:
                     type: integer
                     description: 'Sum of file bytes in this view: each logical path for a version, or all physical files for the full OCFL object. Excludes ZIP packaging overhead.'
@@ -647,7 +647,7 @@ components:
             example:
                 files:
                     - abc123
-                root: files
+                root: content
                 size: 1
             required:
                 - root

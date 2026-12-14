@@ -186,7 +186,7 @@ var _ = Service("information_packages", func() {
 			Required("uuid")
 		})
 		Result(func() {
-			Attribute("root", String, "Top-level directory in the matching ZIP", func() { Enum("object", "files") })
+			Attribute("root", String, "Top-level directory in the matching ZIP", func() { Enum("object", "content") })
 			Attribute("files", ArrayOf(String), "Sorted relative file paths; directories are implicit")
 			Attribute(
 				"size",

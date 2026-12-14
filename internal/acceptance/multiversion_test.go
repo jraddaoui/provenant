@@ -105,7 +105,7 @@ func TestLiveMultiVersion(t *testing.T) {
 			t.Fatalf("wrong %s state", version)
 		}
 		for name, value := range want {
-			if string(got["files/"+name]) != value {
+			if string(got["content/"+name]) != value {
 				t.Fatalf("wrong %s bytes for %s", version, name)
 			}
 		}

@@ -1841,8 +1841,8 @@ func ValidateFilesResponseBody(body *FilesResponseBody) (err error) {
 		err = goa.MergeErrors(err, goa.MissingFieldError("size", "body"))
 	}
 	if body.Root != nil {
-		if !(*body.Root == "object" || *body.Root == "files") {
-			err = goa.MergeErrors(err, goa.InvalidEnumValueError("body.root", *body.Root, []any{"object", "files"}))
+		if !(*body.Root == "object" || *body.Root == "content") {
+			err = goa.MergeErrors(err, goa.InvalidEnumValueError("body.root", *body.Root, []any{"object", "content"}))
 		}
 	}
 	if body.Size != nil {

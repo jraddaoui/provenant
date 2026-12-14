@@ -183,7 +183,7 @@ func TestLiveOCFLUpdates(t *testing.T) {
 			t.Fatalf("v%d file count changed", i+1)
 		}
 		for name, value := range snapshot {
-			if string(got["files/"+name]) != value {
+			if string(got["content/"+name]) != value {
 				t.Fatalf("v%d changed bytes: %s", i+1, name)
 			}
 		}

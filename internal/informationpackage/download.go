@@ -79,7 +79,7 @@ func (s *Service) Download(ctx context.Context, p *api.DownloadPayload) (*api.Do
 	}
 	base, suffix := "object/", "ocfl"
 	if version != "" {
-		base, suffix = "files/", version+"-files"
+		base, suffix = "content/", version+"-content"
 	}
 	for i := range files {
 		if err = s.pinFile(ctx, src, &files[i], a.InventoryDigest); err != nil {

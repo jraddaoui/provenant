@@ -218,7 +218,7 @@ func TestLiveFormatsStorageAndDownloads(t *testing.T) {
 				t.Fatalf("logical file count %d", len(snapshot))
 			}
 			for n, want := range payload {
-				if string(snapshot["files/"+n]) != want {
+				if string(snapshot["content/"+n]) != want {
 					t.Fatalf("changed logical bytes %s", n)
 				}
 			}

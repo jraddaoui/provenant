@@ -100,7 +100,7 @@ func TestS3DownloadReadFailureAndDisconnect(t *testing.T) {
 	files := []ocfl.File{{Name: "payload", Path: "payload", SHA512: fmt.Sprintf("%x", sha512.Sum512(data))}}
 	broken.Store(true)
 	var out bytes.Buffer
-	if err = streamZIP(ctx, &out, src, "files/", files, func() error { return nil }); err == nil {
+	if err = streamZIP(ctx, &out, src, "content/", files, func() error { return nil }); err == nil {
 		t.Fatal("S3 read failure hidden")
 	}
 	if !closed.Load() {
@@ -110,7 +110,7 @@ func TestS3DownloadReadFailureAndDisconnect(t *testing.T) {
 		t.Fatal("failed S3 read finalized ZIP")
 	}
 	broken.Store(false)
-	if err = streamZIP(ctx, disconnectedWriter{}, src, "files/", files, func() error { return nil }); err == nil {
+	if err = streamZIP(ctx, disconnectedWriter{}, src, "content/", files, func() error { return nil }); err == nil {
 		t.Fatal("disconnect hidden")
 	}
 	t.Log("S3 read failure closes body and aborts ZIP; disconnected writer fails")

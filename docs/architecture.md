@@ -123,6 +123,8 @@ The committed inventory digest pins object reads. The adapter verifies the ID,
 SHA-512 policy, declaration, root sidecar and each version inventory/sidecar.
 Versions are newest first. Version exports resolve logical state through the
 content manifest, so reused content is independent of its physical version path.
+Their ZIP root and files-listing root are `content`; download filenames end in
+`-vN-content.zip`. Full-object exports use `object/` and `-ocfl.zip`.
 
 The file browser and exports share file selection. The existing OCFL adapter's
 `Files(version)` resolves logical state; object-scoped bucket listing supplies

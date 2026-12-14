@@ -46,10 +46,14 @@ func TestVersionAndFullDownloads(t *testing.T) {
 		Storage:     store,
 		OCFL:        ocflgo.Engine{},
 	}
-	for version, want := range map[string]map[string]string{"v1": {"files/same.txt": "same", "files/changed.txt": "before", "files/oldname.txt": "renamed", "files/deleted.txt": "gone"}, "v2": {"files/same.txt": "same", "files/changed.txt": "after", "files/newname.txt": "renamed"}} {
-		_, body, err := svc.Download(ctx, &api.DownloadPayload{UUID: id.String(), Version: &version})
+	for version, want := range map[string]map[string]string{"v1": {"content/same.txt": "same", "content/changed.txt": "before", "content/oldname.txt": "renamed", "content/deleted.txt": "gone"}, "v2": {"content/same.txt": "same", "content/changed.txt": "after", "content/newname.txt": "renamed"}} {
+		result, body, err := svc.Download(ctx, &api.DownloadPayload{UUID: id.String(), Version: &version})
 		if err != nil {
 			t.Fatal(err)
+		}
+		wantName := `attachment; filename="` + id.String() + "-" + version + `-content.zip"`
+		if result.ContentType != "application/zip" || result.ContentDisposition != wantName {
+			t.Fatalf("unexpected version download headers: %+v", result)
 		}
 		data, err := io.ReadAll(body)
 		body.Close()

@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
         </p>
         <FileTree
           v-model="selected"
-          :root="version ? 'content' : listing.root"
+          :root="listing.root"
           :files="listing.files"
         >
           <template #actions>

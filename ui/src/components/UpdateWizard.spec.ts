@@ -15,7 +15,11 @@ vi.mock("@/client", () => ({
 beforeEach(() => {
   vi.mocked(client.informationPackagesFiles)
     .mockReset()
-    .mockResolvedValue({ root: "files", size: 3, files: ["folder/data.txt"] });
+    .mockResolvedValue({
+      root: "content",
+      size: 3,
+      files: ["folder/data.txt"],
+    });
 });
 
 it.each([

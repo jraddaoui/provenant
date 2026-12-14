@@ -114,7 +114,7 @@ func (s *Service) Files(ctx context.Context, p *api.FilesPayload) (*api.FilesRes
 	}
 	result := &api.FilesResult{Root: "object", Files: make([]string, 0, len(listing.files)), Size: listing.size}
 	if version != "" {
-		result.Root = "files"
+		result.Root = "content"
 	}
 	for _, file := range listing.files {
 		result.Files = append(result.Files, file.Name)

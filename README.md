@@ -134,7 +134,7 @@ latest version's logical files and can switch to any stored version or the full
 OCFL object. Expand all and Collapse all control every directory; arrow keys
 navigate the tree. Version trees display a top-level `content` folder; the full
 OCFL tree starts at `object`. Download this view exports the relative file paths,
-rooted at `files/` for a version or `object/` for the full object. The tree lists paths;
+rooted at `content/` for a version or `object/` for the full object. The tree lists paths;
 it does not preview file contents or perform payload fixity verification.
 
 New content keeps its original filename and directory path under `vN/content/`.
@@ -155,7 +155,7 @@ Directory selection does not download anything. The download uses the selected
 version's logical name or the full object's physical name, as appropriate.
 `GET /information-packages/{uuid}/download?path=<relative-file>` selects one
 physical file; add `version=vN` for a logical version file. The path excludes
-the display roots `object` and `content` (ZIP roots `object/` and `files/`).
+the display and ZIP roots `object/` and `content/`.
 Omitting `path` retains ZIP export.
 Individual downloads use attachment filenames, stream without buffering the
 whole file and fail on digest/reference changes or interrupted reads.
@@ -170,7 +170,7 @@ errors, not empty successful listings.
 
 Only a completed detail page has the Download dropdown. Full information package (OCFL) exports
 `object/` with the exact stored hierarchy and all history. Version N content
-exports `files/` with logical paths resolved from that version's inventory state,
+exports `content/` with logical paths resolved from that version's inventory state,
 including content reused from earlier physical versions. Neither includes the
 original source archive, other objects or Storage Root configuration. Downloads
 stream through the browser; interrupted or changed content aborts the ZIP.

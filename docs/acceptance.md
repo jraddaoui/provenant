@@ -32,6 +32,7 @@ human-controlled gate and has not run for this uncommitted implementation.
 | Rejection | Extraction tests reject traversal, absolute/backslash paths, duplicate entries, file/directory conflicts, symlinks, hardlinks, devices/FIFOs and bare compressed files. Corrupt/unsupported, encrypted 7z/RAR and missing multipart RAR volumes failed visibly. |
 | Independent OCFL validation | rocfl validated stored and full-export objects for every live format, both versions of the independent fixture, and rehydrated Storage Root/layout metadata. Content checks were enabled. |
 | Version semantics | `TestVersionAndFullDownloads` and `TestLiveMultiVersion`: v2 reuses unchanged v1 bytes, renames content, replaces changed bytes and excludes deleted names. Versions are newest first; malformed/missing selectors fail. |
+| Version ZIP roots (2026-12-14) | Version ZIPs and listing roots use `content`; attachment names end in `-vN-content.zip`. Download/listing regressions and live v1-v7 ZIP/listing/byte parity passed. A native browser Version 2 download saved five entries under `content/`, including the expected nested file. Full exports retain `object/`; individual downloads keep their paths and bytes. Go/race/lint/vet/workflow/build, generation, REUSE, UI checks and the local Tilt rebuild passed. |
 | Publication failures | Memory/S3 tests cover partial transfer, writer-close failure, cancellation, resume/repeat, unexpected keys, conflicting bytes and a delayed earlier write completing after the later attempt. |
 | Export failures | S3 read failure closes the body and does not finish a ZIP central directory. Disconnect/cancellation, pinned-inventory mutation and unfinished-object tests fail rather than emit a misleading successful export. No export ZIPs/reports are retained in storage. |
 | Worker recovery | `hack/recovery` killed the owning pod separately during extraction, OCFL creation and S3 publication. Each resumed from source, finalized one v1, and streamed an exact 192 MiB snapshot of 1,536 files. |
@@ -176,8 +177,10 @@ version with its `v` prefix (or `-` before a version is available). Verify that
 creation time stays fixed, Last updated matches the latest successfully
 published version and both dates survive a reload. Rejected updates and retries
 must not advance Last updated.
-Version options in Browse and Download say "Version N content". Display-root
-labels do not change relative file download paths or ZIP roots.
+Version options in Browse and Download say "Version N content". Version ZIPs
+and file listings use the root `content`, and ZIP filenames end in
+`-vN-content.zip`. Full-object ZIPs retain `object/`. Individual file download
+paths remain relative to the selected view without its root label.
 
 Open Update from a completed package's detail page; the list has no update
 control. Check all three steps and Help. For both additions select an existing

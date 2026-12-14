@@ -120,7 +120,7 @@ func TestFileBrowserMatchesDownloads(t *testing.T) {
 			query, root := "", "object"
 			p := &api.DownloadPayload{UUID: id.String()}
 			if version != "" {
-				query, root, p.Version = "?version="+version, "files", &version
+				query, root, p.Version = "?version="+version, "content", &version
 			}
 			res := get(query)
 			if res.Code != http.StatusOK {
