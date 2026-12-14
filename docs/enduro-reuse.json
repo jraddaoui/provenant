@@ -954,7 +954,7 @@
       "path": "ui/src/components/AIPUploadLocal.vue",
       "sha256": "3cfe674101cc860640f1aedf36e72f55a9fe5ba7b4ccb6b1e95322a8bccd2c58"
     },
-    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Upload help explains accepted compressed package formats, retained files, discarded directories/attributes and source retention. Only the upload introduction retains the term information package for clarity.",
     "license": "Apache-2.0",
     "source_repository": "https://github.com/artefactual-sdps/enduro"
   },
@@ -1194,7 +1194,7 @@
       "path": "ui/src/pages/aips/[id].vue",
       "sha256": "fce24ed9a582d7c4cde5aac96f91ac7774ef5614fedaaf1d8c8a96cc82b7abb1"
     },
-    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Detail-only update entry point and update-aware processing status; moved to an index route to support the sibling update wizard. Completed identical replacements show a warning instead of a new-version success message. The current version appears directly below the package heading.",
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Detail-only update entry point and update-aware processing status; moved to an index route to support the sibling update wizard. Completed identical replacements show a warning instead of a new-version success message. The current version appears directly below the package heading. Dates and times display as YYYY-MM-DD HH:mm:ss in the browser local timezone, retaining complete timestamps in time elements. Size precedes Original size (pre-ingest) in package details. Download guidance distinguishes full OCFL history from the selected version content directory.",
     "license": "Apache-2.0"
   },
   {
@@ -1205,7 +1205,7 @@
       "path": "ui/src/pages/aips/index.vue",
       "sha256": "6e1463ac092f2f0f1af7dfc20dbc399238d0ed4dd860d4609f9981818207c5c3"
     },
-    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Dates and times display as YYYY-MM-DD HH:mm:ss in the browser local timezone, retaining complete timestamps in time elements.",
     "license": "Apache-2.0"
   },
   {
@@ -1216,7 +1216,7 @@
       "path": "ui/src/pages/index.vue",
       "sha256": "d525233ab8b170d277f24ef84cc3260b49504615b083d4db6dd6187571564c55"
     },
-    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored.",
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Homepage introduces product pilot workflows and package uploads; removed the bottom proof-of-concept section and divider.",
     "license": "Apache-2.0"
   },
   {

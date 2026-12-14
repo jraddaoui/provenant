@@ -138,10 +138,9 @@ onBeforeUnmount(() => {
       <p class="small text-body-secondary">
         {{
           version
-            ? "Logical files in this version, including content reused from earlier versions."
-            : "Stored package structure, including OCFL inventories, content and all version history."
+            ? "Showing all files included in this package version, including content reused from earlier versions."
+            : "Stored package structure, including OCFL inventories, content and all version history. Relative file paths match the selected ZIP download."
         }}
-        Relative file paths match the selected ZIP download.
       </p>
       <p v-if="versionsLoading || filesLoading" role="status">
         Loading {{ versionsLoading ? "versions" : "files" }}...

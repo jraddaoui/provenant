@@ -32,23 +32,25 @@ watch(theme, (value) =>
 onBeforeUnmount(() => uppy.destroy());
 </script>
 <template>
-  <p>Upload one package as a ZIP, TAR, 7z or RAR archive.</p>
+  <p>Upload one information package as a ZIP, TAR, 7z or RAR archive.</p>
   <details class="mb-4 border rounded p-3">
     <summary class="fw-semibold">
-      Supported archives and retained content
+      What can I upload, and what happens during ingest?
     </summary>
     <div class="mt-3">
       <p>
-        Compressed archives are supported, including TAR with gzip, bzip2, XZ,
-        Zstandard, Brotli, LZ4, lzip, MinLZ, Snappy/S2 or zlib compression.
-        Password-protected and multipart archives are not supported. A
-        compressed file must contain an archive.
+        Package must be compressed for upload. Supported formats: ZIP, 7z, RAR,
+        or TAR (with gzip, bzip2, XZ, Zstandard, Brotli, LZ4, lzip, MinLZ,
+        Snappy/S2 or zlib compression).
+      </p>
+      <p>
+        All package files are retained, including hidden files. However, empty
+        directories and/or filesystem attributes will be discarded, as these are
+        not part of the OCFL file state. Additionally, one outer wrapping
+        directory will be removed during ingest.
       </p>
       <p class="mb-0">
-        All regular files are retained, including hidden files. One outer
-        wrapping directory is removed. Empty directories and filesystem
-        attributes are not part of the OCFL file state. The original archive is
-        retained for recovery.
+        A copy of the original compressed package is retained for recovery.
       </p>
     </div>
   </details>

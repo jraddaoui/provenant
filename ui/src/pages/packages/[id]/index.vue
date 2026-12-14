@@ -8,6 +8,7 @@ import FileBrowser from "@/components/FileBrowser.vue";
 import OCFLObjectSize from "@/components/OCFLObjectSize.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import UUID from "@/components/UUID.vue";
+import { formatDateTime } from "@/dates";
 import { useLayoutStore } from "@/stores/layout";
 import { isActive, usePackagesStore } from "@/stores/packages";
 
@@ -130,14 +131,7 @@ onBeforeUnmount(() => {
       <dd class="col-sm-9"><UUID :id="store.detail.uuid" /></dd>
       <dt class="col-sm-3 mb-2">Status</dt>
       <dd class="col-sm-9"><StatusBadge :status="store.detail.status" /></dd>
-      <dt class="col-sm-3 mb-2">Original size</dt>
-      <dd
-        class="col-sm-9"
-        :title="`${store.detail.sourceSize.toLocaleString()} bytes`"
-      >
-        {{ prettierBytes(store.detail.sourceSize) }}
-      </dd>
-      <dt class="col-sm-3 mb-2">Total size</dt>
+      <dt class="col-sm-3 mb-2">Size</dt>
       <dd class="col-sm-9">
         <OCFLObjectSize
           :uuid="store.detail.uuid"
@@ -145,16 +139,23 @@ onBeforeUnmount(() => {
           :version="store.detail.version"
         />
       </dd>
+      <dt class="col-sm-3 mb-2">Original size (pre-ingest)</dt>
+      <dd
+        class="col-sm-9"
+        :title="`${store.detail.sourceSize.toLocaleString()} bytes`"
+      >
+        {{ prettierBytes(store.detail.sourceSize) }}
+      </dd>
       <dt class="col-sm-3 mb-2">Created</dt>
       <dd class="col-sm-9">
         <time :datetime="store.detail.createdAt.toISOString()">{{
-          store.detail.createdAt.toLocaleString()
+          formatDateTime(store.detail.createdAt)
         }}</time>
       </dd>
       <dt class="col-sm-3 mb-2">Last updated</dt>
       <dd class="col-sm-9">
         <time :datetime="store.detail.updatedAt.toISOString()">{{
-          store.detail.updatedAt.toLocaleString()
+          formatDateTime(store.detail.updatedAt)
         }}</time>
       </dd>
       <dt class="col-sm-3 mb-0">Download</dt>
@@ -169,8 +170,9 @@ onBeforeUnmount(() => {
       {{ store.detail.cleanupWarning }}
     </p>
     <p class="text-body-secondary small">
-      The source archive is retained. A version download contains its logical
-      file state; the full package download retains its OCFL history.
+      The "Full package" option includes the full OCFL version history. A
+      version download only includes the preserved files in the "content"
+      directory for that version.
     </p>
     <FileBrowser :uuid="store.detail.uuid" :status="store.detail.status" />
   </template>

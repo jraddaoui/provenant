@@ -130,6 +130,8 @@ and Last updated in the details panel.
 Last updated starts at creation and records the latest successfully published
 version's date. Current version uses the OCFL identifier, such as `v1` or `v2`,
 and displays `-` before the first version is available.
+Dates throughout the UI use `YYYY-MM-DD HH:mm:ss` in the browser's local timezone.
+The API and HTML time attributes retain complete timestamps.
 
 ### Browsing and exporting
 
@@ -146,9 +148,9 @@ Identical content is stored once: the inventory preserves every logical name and
 can point to content from an earlier version. The full view shows these physical
 paths; a version view reconstructs all of that version's logical paths.
 
-Original size records the archive bytes received at ingest. Below it,
-Total size uses the full file-listing total and refreshes after a
-successful update. It includes all versions and OCFL control files. The browser
+Size uses the full file-listing total and refreshes after a successful update.
+It includes all versions and OCFL control files. Below it, Original size
+(pre-ingest) records the archive bytes received at ingest. The browser
 shows Selected version size for logical file bytes, counting each logical path
 even when content is shared, or Stored package size for all physical object files,
 including history, inventories, sidecars and extensions. These totals exclude

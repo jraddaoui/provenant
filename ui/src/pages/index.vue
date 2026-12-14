@@ -11,12 +11,9 @@ useLayoutStore().updateBreadcrumb([]);
       Provenant
     </p>
     <h1 class="display-5 mb-4">Provenant workflows, on the web.</h1>
-    <p class="lead mb-4">
-      A prototype for Provenant workflows. Its first capability creates OCFL
-      objects from archived packages.
-    </p>
+    <p class="lead mb-4">A prototype for product pilot workflows.</p>
     <p class="mb-4">
-      Upload an archive, follow its progress, and download the complete OCFL
+      Upload a package, follow its progress, and download the complete OCFL
       object or a version's files.
     </p>
     <div class="d-flex gap-3 mb-5">
@@ -25,17 +22,6 @@ useLayoutStore().updateBreadcrumb([]);
       ><RouterLink to="/packages" class="btn btn-outline-primary"
         >View packages</RouterLink
       >
-    </div>
-    <div class="border-top pt-4 text-body-secondary">
-      <h2 class="h5 text-body">A proof of concept</h2>
-      <p>
-        Regular file bytes and logical paths are recorded in an OCFL 1.1 object.
-        The source archive is retained separately.
-      </p>
-      <p>
-        Integrity checks do not authenticate provenance or historical truth.
-        This prototype does not establish production readiness.
-      </p>
     </div>
   </div>
 </template>

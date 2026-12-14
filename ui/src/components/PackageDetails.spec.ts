@@ -23,8 +23,8 @@ it("shows the persisted no-change warning and clears it for the next update", as
           name: "source.zip",
           status: "completed",
           sourceSize: 1,
-          createdAt: new Date("2026-12-14T12:00:00Z"),
-          updatedAt: new Date("2026-12-14T12:00:00Z"),
+          createdAt: new Date(2026, 0, 9, 0, 30),
+          updatedAt: new Date(2026, 1, 7, 23, 30),
           version: "v2",
           updateKind: "edit-metadata",
           updateUnchanged: true,
@@ -52,6 +52,12 @@ it("shows the persisted no-change warning and clears it for the next update", as
   );
   expect(screen.queryByText(/update completed/)).toBeNull();
   expect(screen.getByText("Current version: v2")).toBeTruthy();
+  expect(screen.getByText("2026-01-09 00:30:00").getAttribute("datetime")).toBe(
+    new Date(2026, 0, 9, 0, 30).toISOString(),
+  );
+  expect(screen.getByText("2026-02-07 23:30:00").getAttribute("datetime")).toBe(
+    new Date(2026, 1, 7, 23, 30).toISOString(),
+  );
   const store = usePackagesStore();
   store.detail!.status = "processing";
   await nextTick();

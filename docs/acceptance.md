@@ -52,6 +52,7 @@ human-controlled gate and has not run for this uncommitted implementation.
 | Package naming (2026-12-14) | API/UI routes, types, components, events and activity names use Package. The regenerated SQL schema is byte-identical and migration files are unchanged; all 13 pre-existing records match through the renamed API. Updated route, event and download checks failed before the rename and pass afterward. Go/race/lint/vet/workflow/build, generation, REUSE, UI checks and the local Tilt rebuild passed. The live update test verifies all four intents, unchanged replacements, history exports and rocfl validation. Browser checks cover navigation, upload, full/version downloads, update return navigation, warning text and a 375px layout. |
 | Package dates and current version (2026-12-11) | `TestLiveOCFLUpdates` checks persisted `updated_at` against the latest version's date from v1 through v6, fixed `created_at`, unchanged dates after rejected requests and an idempotent database retry. Recovery tests date only verified completion. Browser checks confirm Created, Last updated and Current version in order, the `v6` identifier, dates retained after reload and a 375px layout without horizontal overflow. Go/race/lint/vet/workflow/build/generation/REUSE and UI checks passed; the local migration and both Tilt rebuilds succeeded. |
 | Version below heading (2026-12-14) | Current version appears directly below the package heading; the duplicate details row is removed. The updated component check, complete UI checks/build and REUSE pass. Browser checks after the local Tilt rebuild confirm its position and no horizontal overflow at desktop and 375px widths. |
+| Date and time display (2026-12-14) | Package list and detail dates use `YYYY-MM-DD HH:mm:ss`, preserving browser-local time and full HTML timestamps. The component regression failed before implementation and passes in Madrid and Honolulu timezones, including midnight boundaries. Complete UI checks/build and REUSE pass. Browser checks verify all 15 list dates and both detail timestamps against their full timestamps in both timezones, plus a 375px detail layout. |
 | Detail object size (2026-12-11) | Four component tests cover full-object selection, exact/human-readable totals, completion/version refresh, stale-response rejection, zero values and failure/retry behavior. Browser checks confirm Total size below Original size, matching the API and full-browser total (36,959 bytes), independent of the selected browser version, and a 375px layout without overflow. UI checks/build, REUSE and the local Tilt rebuild passed. |
 | Build/tooling | Go tests/race, lint, vet, deterministic workflow checks, native builds, repeatable generation/module tidy, REUSE source coverage, UI checks/build, both Docker images and healthy local Tilt resources passed. |
 
@@ -138,9 +139,9 @@ and disconnect/reconnect the browser while another upload completes; verify the
 visible data catches up. Keep screenshots and browser downloads outside the project.
 
 In File browser, check that the latest logical version is selected initially.
-Check that Original size remains the ingest archive size, while Selected
+Check that Original size (pre-ingest) remains the ingest archive size, while Selected
 version size follows logical files and Stored package size includes every physical
-file. The detail summary's Total size sits directly below Original size and must
+file. The detail summary's Size sits above Original size (pre-ingest) and must
 match Stored package size in the full browser view. Switching the
 browser version must not change this total. It refreshes after an update and
 offers Retry size if its listing fails; unfinished packages show `-`.

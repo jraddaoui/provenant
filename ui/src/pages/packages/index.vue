@@ -6,6 +6,7 @@ import Pager from "@/components/Pager.vue";
 import ResultCounter from "@/components/ResultCounter.vue";
 import StatusBadge from "@/components/StatusBadge.vue";
 import UUID from "@/components/UUID.vue";
+import { formatDateTime } from "@/dates";
 import { useLayoutStore } from "@/stores/layout";
 import { usePackagesStore } from "@/stores/packages";
 
@@ -96,7 +97,7 @@ onBeforeUnmount(() => {
           <td><StatusBadge :status="item.status" /></td>
           <td class="text-nowrap small">
             <time :datetime="item.createdAt.toISOString()">{{
-              item.createdAt.toLocaleString()
+              formatDateTime(item.createdAt)
             }}</time>
           </td>
         </tr>
