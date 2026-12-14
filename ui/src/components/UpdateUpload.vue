@@ -65,8 +65,8 @@ defineExpose({ apply });
   <div v-if="error" class="alert alert-danger" role="alert">
     {{ error }}
     <template v-if="checkStatus">
-      <a :href="`/information-packages/${encodeURIComponent(uuid)}`"
-        >Check the information package status</a
+      <a :href="`/packages/${encodeURIComponent(uuid)}`"
+        >Check the package status</a
       >
       before retrying.
     </template>

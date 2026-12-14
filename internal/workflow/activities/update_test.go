@@ -11,7 +11,7 @@ import (
 	"github.com/google/uuid"
 	"gocloud.dev/blob/memblob"
 
-	api "github.com/jraddaoui/provenant/internal/api/gen/information_packages"
+	api "github.com/jraddaoui/provenant/internal/api/gen/packages"
 	"github.com/jraddaoui/provenant/internal/enums"
 	"github.com/jraddaoui/provenant/internal/event"
 	"github.com/jraddaoui/provenant/internal/ocfl"
@@ -23,14 +23,14 @@ import (
 
 type updatePersistence struct {
 	persistence.Service
-	item *persistence.InformationPackage
+	item *persistence.Package
 }
 
 func (s *updatePersistence) LockedUpdate(
 	_ context.Context,
 	id, updateID uuid.UUID,
-	fn func(*persistence.InformationPackage) error,
-) (*persistence.InformationPackage, error) {
+	fn func(*persistence.Package) error,
+) (*persistence.Package, error) {
 	if s.item.UUID != id || s.item.UpdateRequest.ID != updateID {
 		return nil, persistence.ErrConflict
 	}
@@ -43,11 +43,11 @@ func (s *updatePersistence) LockedUpdate(
 }
 
 type updateEvents struct {
-	event.Service[*api.InformationPackageEvent]
+	event.Service[*api.PackageEvent]
 	count int
 }
 
-func (e *updateEvents) PublishEvent(context.Context, *api.InformationPackageEvent) { e.count++ }
+func (e *updateEvents) PublishEvent(context.Context, *api.PackageEvent) { e.count++ }
 
 func TestUnchangedUpdateCompletesWithoutPublishingOrChangingDates(t *testing.T) {
 	for _, kind := range []ocfl.ChangeKind{ocfl.EditMetadata, ocfl.ModifyObject} {
@@ -65,7 +65,7 @@ func TestUnchangedUpdateCompletesWithoutPublishingOrChangingDates(t *testing.T) 
 				}
 			}
 			previousDate := time.Date(2026, 12, 14, 12, 0, 0, 0, time.UTC)
-			item := &persistence.InformationPackage{
+			item := &persistence.Package{
 				UUID:            uuid.New(),
 				Status:          enums.StatusProcessing,
 				ObjectID:        testfixture.ObjectID,

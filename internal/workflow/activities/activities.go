@@ -18,23 +18,23 @@ import (
 	temporalsdk_activity "go.temporal.io/sdk/activity"
 	temporalsdk_temporal "go.temporal.io/sdk/temporal"
 
-	api "github.com/jraddaoui/provenant/internal/api/gen/information_packages"
+	api "github.com/jraddaoui/provenant/internal/api/gen/packages"
 	"github.com/jraddaoui/provenant/internal/enums"
 	"github.com/jraddaoui/provenant/internal/event"
-	"github.com/jraddaoui/provenant/internal/informationpackage"
 	"github.com/jraddaoui/provenant/internal/ocfl"
+	"github.com/jraddaoui/provenant/internal/packages"
 	"github.com/jraddaoui/provenant/internal/persistence"
 	"github.com/jraddaoui/provenant/internal/storage"
 )
 
 const (
 	CreateWorkspaceName = "create-workspace"
-	ExtractName         = "extract-information-package"
+	ExtractName         = "extract-package"
 	CreateObjectName    = "create-ocfl-object"
 	PublishName         = "publish-ocfl-object"
 	ExpectName          = "record-expected-object"
-	FinalizeName        = "finalize-information-package"
-	UpdateStatusName    = "update-information-package-status"
+	FinalizeName        = "finalize-package"
+	UpdateStatusName    = "update-package-status"
 	CleanupWarningName  = "record-cleanup-warning"
 	PrepareUpdateName   = "prepare-ocfl-update"
 )
@@ -43,7 +43,7 @@ type (
 	Activities struct {
 		ScratchDir  string
 		Persistence persistence.Service
-		Events      event.Service[*api.InformationPackageEvent]
+		Events      event.Service[*api.PackageEvent]
 		Storage     *storage.Storage
 		OCFL        ocfl.Creator
 		Updates     interface {
@@ -57,7 +57,7 @@ type (
 	}
 	LocalParams struct {
 		Workspace, Source, Directory string
-		Request                      informationpackage.CreateRequest
+		Request                      packages.CreateRequest
 	}
 	ObjectParams struct {
 		UUID     uuid.UUID
@@ -116,7 +116,7 @@ func (a *Activities) UpdateStatus(ctx context.Context, p StatusParams) error {
 	if err != nil {
 		return err
 	}
-	informationpackage.PublishUpdated(ctx, a.Events, item)
+	packages.PublishUpdated(ctx, a.Events, item)
 	return nil
 }
 
@@ -126,7 +126,7 @@ func (a *Activities) CleanupWarning(ctx context.Context, p StatusParams) error {
 			ctx,
 			p.UUID,
 			p.UpdateID,
-			func(item *persistence.InformationPackage) error { item.CleanupWarning = p.Failure; return nil },
+			func(item *persistence.Package) error { item.CleanupWarning = p.Failure; return nil },
 		)
 		return err
 	}
@@ -135,7 +135,7 @@ func (a *Activities) CleanupWarning(ctx context.Context, p StatusParams) error {
 
 func (a *Activities) Expect(ctx context.Context, p ObjectParams) error {
 	if p.UpdateID != uuid.Nil {
-		_, err := a.Persistence.LockedUpdate(ctx, p.UUID, p.UpdateID, func(item *persistence.InformationPackage) error {
+		_, err := a.Persistence.LockedUpdate(ctx, p.UUID, p.UpdateID, func(item *persistence.Package) error {
 			r := item.UpdateRequest
 			next, err := ocfl.NextVersion(r.BaseVersion)
 			if err != nil || (!r.Unchanged(p.Object.Version, p.Object.InventoryDigest) && p.Object.Version != next) ||
@@ -166,7 +166,7 @@ func (a *Activities) Finalize(ctx context.Context, p ObjectParams) error {
 	if err != nil {
 		return err
 	}
-	informationpackage.PublishUpdated(ctx, a.Events, item)
+	packages.PublishUpdated(ctx, a.Events, item)
 	return nil
 }
 

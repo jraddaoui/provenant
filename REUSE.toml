@@ -67,6 +67,6 @@ SPDX-FileCopyrightText = "Creative Commons"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
-path = ["ui/src/main.ts", "ui/src/router.ts", "ui/src/client.ts", "ui/src/monitor.ts", "ui/src/components/Header.vue", "ui/src/components/InformationPackageUploadLocal.vue", "ui/src/stores/informationPackages.ts"]
+path = ["ui/src/main.ts", "ui/src/router.ts", "ui/src/client.ts", "ui/src/monitor.ts", "ui/src/components/Header.vue", "ui/src/components/PackageUploadLocal.vue", "ui/src/stores/packages.ts"]
 SPDX-FileCopyrightText = "Artefactual Systems Inc. and Enduro contributors"
 SPDX-License-Identifier = "Apache-2.0"

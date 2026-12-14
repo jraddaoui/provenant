@@ -19,8 +19,8 @@ import (
 	temporalsdk_worker "go.temporal.io/sdk/worker"
 
 	"github.com/jraddaoui/provenant/internal/enums"
-	"github.com/jraddaoui/provenant/internal/informationpackage"
 	"github.com/jraddaoui/provenant/internal/ocfl"
+	"github.com/jraddaoui/provenant/internal/packages"
 	"github.com/jraddaoui/provenant/internal/persistence"
 	"github.com/jraddaoui/provenant/internal/workflow/activities"
 )
@@ -132,7 +132,7 @@ func TestCreateWorkflowRecovery(t *testing.T) {
 					HeartbeatTimeout:        10 * time.Second,
 				},
 			}
-			r := informationpackage.CreateRequest{UUID: uuid.New(), Name: "archive.zip"}
+			r := packages.CreateRequest{UUID: uuid.New(), Name: "archive.zip"}
 			if isUpdate {
 				r.Update = &persistence.ObjectUpdate{ID: uuid.New(), Change: ocfl.Change{Kind: ocfl.AddObject}}
 			}

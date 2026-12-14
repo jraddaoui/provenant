@@ -88,7 +88,7 @@ func TestLiveMultiVersion(t *testing.T) {
 	}
 	var versions []struct{ ID string }
 	if err = json.Unmarshal(
-		request(ctx, t, "GET", base+"/information-packages/"+id+"/versions", "", nil, 200),
+		request(ctx, t, "GET", base+"/packages/"+id+"/versions", "", nil, 200),
 		&versions,
 	); err != nil {
 		t.Fatal(err)
@@ -99,7 +99,7 @@ func TestLiveMultiVersion(t *testing.T) {
 	for version, want := range map[string]map[string]string{"v1": {"same.txt": "same", "changed.txt": "before", "oldname.txt": "renamed", "deleted.txt": "gone"}, "v2": {"same.txt": "same", "changed.txt": "after", "newname.txt": "renamed"}} {
 		got := unpack(
 			t,
-			request(ctx, t, "GET", base+"/information-packages/"+id+"/download?version="+version, "", nil, 200),
+			request(ctx, t, "GET", base+"/packages/"+id+"/download?version="+version, "", nil, 200),
 		)
 		if len(got) != len(want) {
 			t.Fatalf("wrong %s state", version)
@@ -110,7 +110,7 @@ func TestLiveMultiVersion(t *testing.T) {
 			}
 		}
 	}
-	full := unpack(t, request(ctx, t, "GET", base+"/information-packages/"+id+"/download", "", nil, 200))
+	full := unpack(t, request(ctx, t, "GET", base+"/packages/"+id+"/download", "", nil, 200))
 	if len(full) != len(files) {
 		t.Fatal("wrong full export")
 	}

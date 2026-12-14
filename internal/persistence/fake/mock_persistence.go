@@ -44,10 +44,10 @@ func (m *MockService) EXPECT() *MockServiceMockRecorder {
 }
 
 // Active mocks base method.
-func (m *MockService) Active(arg0 context.Context, arg1, arg2 int) ([]*persistence.InformationPackage, error) {
+func (m *MockService) Active(arg0 context.Context, arg1, arg2 int) ([]*persistence.Package, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "Active", arg0, arg1, arg2)
-	ret0, _ := ret[0].([]*persistence.InformationPackage)
+	ret0, _ := ret[0].([]*persistence.Package)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -65,19 +65,19 @@ type MockServiceActiveCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServiceActiveCall) Return(arg0 []*persistence.InformationPackage, arg1 error) *MockServiceActiveCall {
+func (c *MockServiceActiveCall) Return(arg0 []*persistence.Package, arg1 error) *MockServiceActiveCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServiceActiveCall) Do(f func(context.Context, int, int) ([]*persistence.InformationPackage, error)) *MockServiceActiveCall {
+func (c *MockServiceActiveCall) Do(f func(context.Context, int, int) ([]*persistence.Package, error)) *MockServiceActiveCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServiceActiveCall) DoAndReturn(f func(context.Context, int, int) ([]*persistence.InformationPackage, error)) *MockServiceActiveCall {
+func (c *MockServiceActiveCall) DoAndReturn(f func(context.Context, int, int) ([]*persistence.Package, error)) *MockServiceActiveCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -121,7 +121,7 @@ func (c *MockServiceCleanupCall) DoAndReturn(f func(context.Context, uuid.UUID, 
 }
 
 // Create mocks base method.
-func (m *MockService) Create(arg0 context.Context, arg1 *persistence.InformationPackage) error {
+func (m *MockService) Create(arg0 context.Context, arg1 *persistence.Package) error {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "Create", arg0, arg1)
 	ret0, _ := ret[0].(error)
@@ -147,13 +147,13 @@ func (c *MockServiceCreateCall) Return(arg0 error) *MockServiceCreateCall {
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServiceCreateCall) Do(f func(context.Context, *persistence.InformationPackage) error) *MockServiceCreateCall {
+func (c *MockServiceCreateCall) Do(f func(context.Context, *persistence.Package) error) *MockServiceCreateCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServiceCreateCall) DoAndReturn(f func(context.Context, *persistence.InformationPackage) error) *MockServiceCreateCall {
+func (c *MockServiceCreateCall) DoAndReturn(f func(context.Context, *persistence.Package) error) *MockServiceCreateCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
@@ -235,10 +235,10 @@ func (c *MockServiceExpectCall) DoAndReturn(f func(context.Context, uuid.UUID, s
 }
 
 // Finalize mocks base method.
-func (m *MockService) Finalize(arg0 context.Context, arg1 uuid.UUID, arg2 string) (*persistence.InformationPackage, error) {
+func (m *MockService) Finalize(arg0 context.Context, arg1 uuid.UUID, arg2 string) (*persistence.Package, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "Finalize", arg0, arg1, arg2)
-	ret0, _ := ret[0].(*persistence.InformationPackage)
+	ret0, _ := ret[0].(*persistence.Package)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -256,28 +256,28 @@ type MockServiceFinalizeCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServiceFinalizeCall) Return(arg0 *persistence.InformationPackage, arg1 error) *MockServiceFinalizeCall {
+func (c *MockServiceFinalizeCall) Return(arg0 *persistence.Package, arg1 error) *MockServiceFinalizeCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServiceFinalizeCall) Do(f func(context.Context, uuid.UUID, string) (*persistence.InformationPackage, error)) *MockServiceFinalizeCall {
+func (c *MockServiceFinalizeCall) Do(f func(context.Context, uuid.UUID, string) (*persistence.Package, error)) *MockServiceFinalizeCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServiceFinalizeCall) DoAndReturn(f func(context.Context, uuid.UUID, string) (*persistence.InformationPackage, error)) *MockServiceFinalizeCall {
+func (c *MockServiceFinalizeCall) DoAndReturn(f func(context.Context, uuid.UUID, string) (*persistence.Package, error)) *MockServiceFinalizeCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // List mocks base method.
-func (m *MockService) List(arg0 context.Context, arg1, arg2 int) ([]*persistence.InformationPackage, *persistence.PageResult, error) {
+func (m *MockService) List(arg0 context.Context, arg1, arg2 int) ([]*persistence.Package, *persistence.PageResult, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "List", arg0, arg1, arg2)
-	ret0, _ := ret[0].([]*persistence.InformationPackage)
+	ret0, _ := ret[0].([]*persistence.Package)
 	ret1, _ := ret[1].(*persistence.PageResult)
 	ret2, _ := ret[2].(error)
 	return ret0, ret1, ret2
@@ -296,28 +296,28 @@ type MockServiceListCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServiceListCall) Return(arg0 []*persistence.InformationPackage, arg1 *persistence.PageResult, arg2 error) *MockServiceListCall {
+func (c *MockServiceListCall) Return(arg0 []*persistence.Package, arg1 *persistence.PageResult, arg2 error) *MockServiceListCall {
 	c.Call = c.Call.Return(arg0, arg1, arg2)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServiceListCall) Do(f func(context.Context, int, int) ([]*persistence.InformationPackage, *persistence.PageResult, error)) *MockServiceListCall {
+func (c *MockServiceListCall) Do(f func(context.Context, int, int) ([]*persistence.Package, *persistence.PageResult, error)) *MockServiceListCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServiceListCall) DoAndReturn(f func(context.Context, int, int) ([]*persistence.InformationPackage, *persistence.PageResult, error)) *MockServiceListCall {
+func (c *MockServiceListCall) DoAndReturn(f func(context.Context, int, int) ([]*persistence.Package, *persistence.PageResult, error)) *MockServiceListCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // LockedUpdate mocks base method.
-func (m *MockService) LockedUpdate(arg0 context.Context, arg1, arg2 uuid.UUID, arg3 func(*persistence.InformationPackage) error) (*persistence.InformationPackage, error) {
+func (m *MockService) LockedUpdate(arg0 context.Context, arg1, arg2 uuid.UUID, arg3 func(*persistence.Package) error) (*persistence.Package, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "LockedUpdate", arg0, arg1, arg2, arg3)
-	ret0, _ := ret[0].(*persistence.InformationPackage)
+	ret0, _ := ret[0].(*persistence.Package)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -335,28 +335,28 @@ type MockServiceLockedUpdateCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServiceLockedUpdateCall) Return(arg0 *persistence.InformationPackage, arg1 error) *MockServiceLockedUpdateCall {
+func (c *MockServiceLockedUpdateCall) Return(arg0 *persistence.Package, arg1 error) *MockServiceLockedUpdateCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServiceLockedUpdateCall) Do(f func(context.Context, uuid.UUID, uuid.UUID, func(*persistence.InformationPackage) error) (*persistence.InformationPackage, error)) *MockServiceLockedUpdateCall {
+func (c *MockServiceLockedUpdateCall) Do(f func(context.Context, uuid.UUID, uuid.UUID, func(*persistence.Package) error) (*persistence.Package, error)) *MockServiceLockedUpdateCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServiceLockedUpdateCall) DoAndReturn(f func(context.Context, uuid.UUID, uuid.UUID, func(*persistence.InformationPackage) error) (*persistence.InformationPackage, error)) *MockServiceLockedUpdateCall {
+func (c *MockServiceLockedUpdateCall) DoAndReturn(f func(context.Context, uuid.UUID, uuid.UUID, func(*persistence.Package) error) (*persistence.Package, error)) *MockServiceLockedUpdateCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Read mocks base method.
-func (m *MockService) Read(arg0 context.Context, arg1 uuid.UUID) (*persistence.InformationPackage, error) {
+func (m *MockService) Read(arg0 context.Context, arg1 uuid.UUID) (*persistence.Package, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "Read", arg0, arg1)
-	ret0, _ := ret[0].(*persistence.InformationPackage)
+	ret0, _ := ret[0].(*persistence.Package)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -374,28 +374,28 @@ type MockServiceReadCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServiceReadCall) Return(arg0 *persistence.InformationPackage, arg1 error) *MockServiceReadCall {
+func (c *MockServiceReadCall) Return(arg0 *persistence.Package, arg1 error) *MockServiceReadCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServiceReadCall) Do(f func(context.Context, uuid.UUID) (*persistence.InformationPackage, error)) *MockServiceReadCall {
+func (c *MockServiceReadCall) Do(f func(context.Context, uuid.UUID) (*persistence.Package, error)) *MockServiceReadCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServiceReadCall) DoAndReturn(f func(context.Context, uuid.UUID) (*persistence.InformationPackage, error)) *MockServiceReadCall {
+func (c *MockServiceReadCall) DoAndReturn(f func(context.Context, uuid.UUID) (*persistence.Package, error)) *MockServiceReadCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // ReserveUpdate mocks base method.
-func (m *MockService) ReserveUpdate(arg0 context.Context, arg1 uuid.UUID, arg2 *persistence.ObjectUpdate) (*persistence.InformationPackage, error) {
+func (m *MockService) ReserveUpdate(arg0 context.Context, arg1 uuid.UUID, arg2 *persistence.ObjectUpdate) (*persistence.Package, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "ReserveUpdate", arg0, arg1, arg2)
-	ret0, _ := ret[0].(*persistence.InformationPackage)
+	ret0, _ := ret[0].(*persistence.Package)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -413,28 +413,28 @@ type MockServiceReserveUpdateCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServiceReserveUpdateCall) Return(arg0 *persistence.InformationPackage, arg1 error) *MockServiceReserveUpdateCall {
+func (c *MockServiceReserveUpdateCall) Return(arg0 *persistence.Package, arg1 error) *MockServiceReserveUpdateCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServiceReserveUpdateCall) Do(f func(context.Context, uuid.UUID, *persistence.ObjectUpdate) (*persistence.InformationPackage, error)) *MockServiceReserveUpdateCall {
+func (c *MockServiceReserveUpdateCall) Do(f func(context.Context, uuid.UUID, *persistence.ObjectUpdate) (*persistence.Package, error)) *MockServiceReserveUpdateCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServiceReserveUpdateCall) DoAndReturn(f func(context.Context, uuid.UUID, *persistence.ObjectUpdate) (*persistence.InformationPackage, error)) *MockServiceReserveUpdateCall {
+func (c *MockServiceReserveUpdateCall) DoAndReturn(f func(context.Context, uuid.UUID, *persistence.ObjectUpdate) (*persistence.Package, error)) *MockServiceReserveUpdateCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }
 
 // Update mocks base method.
-func (m *MockService) Update(arg0 context.Context, arg1 uuid.UUID, arg2 enums.Status, arg3 string) (*persistence.InformationPackage, error) {
+func (m *MockService) Update(arg0 context.Context, arg1 uuid.UUID, arg2 enums.Status, arg3 string) (*persistence.Package, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "Update", arg0, arg1, arg2, arg3)
-	ret0, _ := ret[0].(*persistence.InformationPackage)
+	ret0, _ := ret[0].(*persistence.Package)
 	ret1, _ := ret[1].(error)
 	return ret0, ret1
 }
@@ -452,19 +452,19 @@ type MockServiceUpdateCall struct {
 }
 
 // Return rewrite *gomock.Call.Return
-func (c *MockServiceUpdateCall) Return(arg0 *persistence.InformationPackage, arg1 error) *MockServiceUpdateCall {
+func (c *MockServiceUpdateCall) Return(arg0 *persistence.Package, arg1 error) *MockServiceUpdateCall {
 	c.Call = c.Call.Return(arg0, arg1)
 	return c
 }
 
 // Do rewrite *gomock.Call.Do
-func (c *MockServiceUpdateCall) Do(f func(context.Context, uuid.UUID, enums.Status, string) (*persistence.InformationPackage, error)) *MockServiceUpdateCall {
+func (c *MockServiceUpdateCall) Do(f func(context.Context, uuid.UUID, enums.Status, string) (*persistence.Package, error)) *MockServiceUpdateCall {
 	c.Call = c.Call.Do(f)
 	return c
 }
 
 // DoAndReturn rewrite *gomock.Call.DoAndReturn
-func (c *MockServiceUpdateCall) DoAndReturn(f func(context.Context, uuid.UUID, enums.Status, string) (*persistence.InformationPackage, error)) *MockServiceUpdateCall {
+func (c *MockServiceUpdateCall) DoAndReturn(f func(context.Context, uuid.UUID, enums.Status, string) (*persistence.Package, error)) *MockServiceUpdateCall {
 	c.Call = c.Call.DoAndReturn(f)
 	return c
 }

@@ -11,7 +11,7 @@ periodic refresh read the authoritative API state.
 ## Ingest and failure boundaries
 
 The upload endpoint streams exactly one multipart file into the one S3 bucket,
-computing SHA-256 and length before inserting a queued InformationPackage.
+computing SHA-256 and length before inserting a queued Package.
 Ambiguous DB/start outcomes retain recoverable source data; a stable
 `create-ocfl-<uuid>` workflow ID prevents duplicate logical ingest. Reconciliation
 can start stranded queued rows. Source filenames are validated and are never
@@ -57,7 +57,7 @@ the same expected v1 with content fixity, and finalizes that reference. It never
 creates v2. Missing or invalid output does not complete; storage errors retain a
 processing row for retry/operator diagnosis. Canceled executions remain canceled.
 
-## Information package updates
+## Package updates
 
 All four update intents use one `update-ocfl` workflow and the same activity
 pipeline. Exactly one multipart file is streamed to a unique upload prefix with
@@ -193,6 +193,11 @@ adds an operation ID and persisted JSON request to that table. Temporal has inde
 `temporal` and `temporal_visibility` databases. Local reset clears only the
 application database and configured nonempty prefix after workers stop and
 application workflows terminate.
+
+Application types, API routes, events and UI labels use Package. Ent uses
+`PackageRecord` because a schema named Package would conflict with a Go keyword.
+Its table annotation and explicit index storage keys retain the existing SQL
+names, so this terminology change requires no migration.
 
 Infrastructure and application manifests are separate under `hack/kube/base`.
 This supports later endpoint substitution; no remote provisioning, ingress, TLS,

@@ -15,8 +15,8 @@ import (
 	temporalsdk_temporal "go.temporal.io/sdk/temporal"
 
 	"github.com/jraddaoui/provenant/internal/enums"
-	"github.com/jraddaoui/provenant/internal/informationpackage"
 	"github.com/jraddaoui/provenant/internal/ocfl"
+	"github.com/jraddaoui/provenant/internal/packages"
 	"github.com/jraddaoui/provenant/internal/persistence"
 )
 
@@ -61,7 +61,7 @@ func (a *Activities) PrepareUpdate(ctx context.Context, p LocalParams) (Prepared
 		return result, updateError(err)
 	}
 	for _, f := range r.Files {
-		if !ocfl.ValidName(f.Name) || f.Key != informationpackage.SourceKey(r.ID, f.Name) {
+		if !ocfl.ValidName(f.Name) || f.Key != packages.SourceKey(r.ID, f.Name) {
 			return result, updateError(ocfl.ErrConflict)
 		}
 		in, err := a.Storage.Bucket.NewReader(ctx, a.Storage.SourcePrefix()+f.Key, nil)
@@ -86,7 +86,7 @@ func (a *Activities) PrepareUpdate(ctx context.Context, p LocalParams) (Prepared
 }
 
 func (a *Activities) updateStatus(ctx context.Context, p StatusParams) error {
-	item, err := a.Persistence.LockedUpdate(ctx, p.UUID, p.UpdateID, func(item *persistence.InformationPackage) error {
+	item, err := a.Persistence.LockedUpdate(ctx, p.UUID, p.UpdateID, func(item *persistence.Package) error {
 		if item.Status == enums.StatusCompleted {
 			return nil
 		}
@@ -106,12 +106,12 @@ func (a *Activities) updateStatus(ctx context.Context, p StatusParams) error {
 	if err != nil {
 		return updateError(err)
 	}
-	informationpackage.PublishUpdated(ctx, a.Events, item)
+	packages.PublishUpdated(ctx, a.Events, item)
 	return nil
 }
 
 func (a *Activities) publishUpdate(ctx context.Context, p ObjectParams) error {
-	item, err := a.Persistence.LockedUpdate(ctx, p.UUID, p.UpdateID, func(item *persistence.InformationPackage) error {
+	item, err := a.Persistence.LockedUpdate(ctx, p.UUID, p.UpdateID, func(item *persistence.Package) error {
 		r := item.UpdateRequest
 		next, e := ocfl.NextVersion(r.BaseVersion)
 		unchanged := r.Unchanged(p.Object.Version, p.Object.InventoryDigest)
@@ -158,6 +158,6 @@ func (a *Activities) publishUpdate(ctx context.Context, p ObjectParams) error {
 	if err != nil {
 		return updateError(err)
 	}
-	informationpackage.PublishUpdated(ctx, a.Events, item)
+	packages.PublishUpdated(ctx, a.Events, item)
 	return nil
 }

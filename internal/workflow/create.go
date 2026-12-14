@@ -17,8 +17,8 @@ import (
 	temporalsdk_workflow "go.temporal.io/sdk/workflow"
 
 	"github.com/jraddaoui/provenant/internal/enums"
-	"github.com/jraddaoui/provenant/internal/informationpackage"
 	"github.com/jraddaoui/provenant/internal/ocfl"
+	"github.com/jraddaoui/provenant/internal/packages"
 	"github.com/jraddaoui/provenant/internal/workflow/activities"
 )
 
@@ -47,7 +47,7 @@ func (w *Workflow) databaseContext(ctx temporalsdk_workflow.Context) temporalsdk
 	})
 }
 
-func (w *Workflow) Execute(ctx temporalsdk_workflow.Context, r informationpackage.CreateRequest) (err error) {
+func (w *Workflow) Execute(ctx temporalsdk_workflow.Context, r packages.CreateRequest) (err error) {
 	dbctx := w.databaseContext(ctx)
 	updateID := uuid.Nil
 	if r.Update != nil {
@@ -120,7 +120,7 @@ type outcome struct {
 
 func (w *Workflow) session(
 	ctx temporalsdk_workflow.Context,
-	r informationpackage.CreateRequest,
+	r packages.CreateRequest,
 	attempt int,
 ) (result outcome, err error) {
 	ctx = temporalsdk_workflow.WithActivityOptions(

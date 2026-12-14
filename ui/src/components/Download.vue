@@ -29,7 +29,7 @@ async function load() {
   }
   loading.value = true;
   try {
-    const result = await client.informationPackagesVersions({
+    const result = await client.packagesVersions({
       uuid: props.uuid,
     });
     if (current === request) versions.value = result;
@@ -42,7 +42,7 @@ async function load() {
 }
 watch(() => [props.uuid, props.status], load, { immediate: true });
 const href = (version?: string) =>
-  `${getPath()}/information-packages/${encodeURIComponent(props.uuid)}/download${version ? `?version=${encodeURIComponent(version)}` : ""}`;
+  `${getPath()}/packages/${encodeURIComponent(props.uuid)}/download${version ? `?version=${encodeURIComponent(version)}` : ""}`;
 </script>
 <template>
   <div class="dropdown">
@@ -61,7 +61,7 @@ const href = (version?: string) =>
     <ul class="dropdown-menu">
       <li>
         <a class="dropdown-item text-decoration-none" :href="href()" download
-          ><span>Full information package (OCFL)</span
+          ><span>Full package (OCFL)</span
           ><small class="d-block text-body-secondary"
             >All versions and history</small
           ></a

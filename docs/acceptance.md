@@ -43,12 +43,13 @@ human-controlled gate and has not run for this uncommitted implementation.
 | Scratch/reset | Worker scratch was empty after ordinary success/failure. Killed-pod emptyDir scratch was discarded. Real reset cleared application rows/prefix while preserving an unrelated key, 45 Temporal tables, both namespaces and existing execution records. |
 | Individual downloads | HTTP tests cover logical reuse/rename/deletion, full physical/control/extension files, empty files, special filenames, unsafe paths and directory rejection. Stream tests cover digest and inventory failures, cancellation, read/close errors and disconnects while withholding the final chunk. Live individual responses matched all 19 full/v1/v2 ZIP entries; native browser downloads saved the expected v2/v1 changed-file bytes and root inventory. UI tests allow the action only for files, clear it on view changes, and expose reusable relative file/directory selection. All 48 UI tests/checks and Go/race/lint/vet/workflow/build/generation/REUSE checks passed. |
 | View sizes | Listing totals match exported file bytes for full/v1/v2, including extensions and reused content. Tests cover duplicate logical paths, zero bytes, view changes and clearing stale/loading/failed totals. The live fixture reports 16 bytes for v2, 21 for v1 and 8,282 for the stored object; each matches its ZIP entry contents. Browser checks confirm Original size, switching totals and a 375px layout without horizontal overflow. All 50 UI tests/checks and Go/race/lint/vet/workflow/build/generation/REUSE checks passed locally. |
-| Information package updates | `TestLiveOCFLUpdates`: all four intents use one workflow, creating v2-v5 on the same package. All v1-v5 logical exports match expected bytes. Two simultaneous submissions produce one accepted v6 and one conflict; an older operation cannot acquire the package's publication guard. The complete v6 export passes rocfl 1.7.0. Multiple files, unsafe directory paths, wrong target kinds, replacement names and stale versions are rejected. |
+| Package updates | `TestLiveOCFLUpdates`: all four intents use one workflow, creating v2-v5 on the same package. All v1-v5 logical exports match expected bytes. Two simultaneous submissions produce one accepted v6 and one conflict; an older operation cannot acquire the package's publication guard. The complete v6 export passes rocfl 1.7.0. Multiple files, unsafe directory paths, wrong target kinds, replacement names and stale versions are rejected. |
 | Original content paths (2026-12-11) | Adapter tests verify original physical paths, identical basenames in different directories, hidden/empty/Unicode files, deterministic retries and one stored copy per digest with every logical alias retained. Updates reuse earlier content and store changed bytes at the new version's original path. The live update test verifies physical v1-v5 paths and bytes, including a Unicode/punctuation filename and its individual download; the full v6 export passes rocfl 1.7.0 with fixity. The rebuilt browser shows original filenames under `object/vN/content/`. |
 | Update recovery and publication | Adapter tests preserve v1 and reproduce the same v2 from stable changed inputs. Identical replacements retain the base version and inventory, including empty files and reused content. Activity tests verify idempotent no-change completion, preserved dates and stale-operation rejection. Workflow tests exercise session/publication retries. Storage tests recover an interrupted inventory switch and reject conflicts. `TestS3UpdateRejectsDelayedRootWrite` confirms SeaweedFS accepts a matching If-Match and rejects an older ETag without overwriting newer bytes. Reconciliation tests require the expected inventory, unchanged base and complete content; missing/conflicting evidence is unavailable, and cancellation stays canceled. |
 | Update browser | Update appears only on package details. The three-step wizard uses existing styling, directory-only additions, file-only replacements and one unrestricted file. Browser checks cover both selection restrictions, arbitrary-extension upload, metadata replacement, automatic status navigation, light/dark themes and a 375px layout without horizontal overflow. Additions now also accept typed directory paths; no event-file generation is exposed. |
 | Addition directories (2026-12-14) | Both addition types accept new nested directories. UI/domain/service/adapter regressions and the live update test cover safe creation, traversal/absolute/malformed path rejection and file-ancestor conflicts. Live v1-v6 history exports and rocfl validation passed. Browser checks verified a nested addition through v7, `content/...` in input/selection/confirmation, relative API paths, readonly replacement paths and a 375px layout without horizontal overflow. Go/race/lint/vet/workflow/build, generation, REUSE and UI checks passed locally. |
 | Unchanged replacements (2026-12-14) | `TestLiveOCFLUpdates` verifies identical metadata and preservation-object replacements before and after changed uploads: asynchronous completion preserves version, date and every exported byte, and exposes `update_unchanged`. Changed uploads clear the flag. Browser uploads of both replacement kinds show the warning after completion and reload, preserve v6 and Last updated, and fit a 375px layout. Adapter tests include empty files and logical changes that reuse existing content; activity and recovery tests cover idempotence, stale operations and missing evidence. Go/race/lint/vet/workflow/build, generation, REUSE, UI checks and the local Tilt rebuild passed. |
+| Package naming (2026-12-14) | API/UI routes, types, components, events and activity names use Package. The regenerated SQL schema is byte-identical and migration files are unchanged; all 13 pre-existing records match through the renamed API. Updated route, event and download checks failed before the rename and pass afterward. Go/race/lint/vet/workflow/build, generation, REUSE, UI checks and the local Tilt rebuild passed. The live update test verifies all four intents, unchanged replacements, history exports and rocfl validation. Browser checks cover navigation, upload, full/version downloads, update return navigation, warning text and a 375px layout. |
 | Package dates and current version (2026-12-11) | `TestLiveOCFLUpdates` checks persisted `updated_at` against the latest version's date from v1 through v6, fixed `created_at`, unchanged dates after rejected requests and an idempotent database retry. Recovery tests date only verified completion. Browser checks confirm Created, Last updated and Current version in order, the `v6` identifier, dates retained after reload and a 375px layout without horizontal overflow. Go/race/lint/vet/workflow/build/generation/REUSE and UI checks passed; the local migration and both Tilt rebuilds succeeded. |
 | Detail object size (2026-12-11) | Four component tests cover full-object selection, exact/human-readable totals, completion/version refresh, stale-response rejection, zero values and failure/retry behavior. Browser checks confirm Total size below Original size, matching the API and full-browser total (36,959 bytes), independent of the selected browser version, and a 375px layout without overflow. UI checks/build, REUSE and the local Tilt rebuild passed. |
 | Build/tooling | Go tests/race, lint, vet, deterministic workflow checks, native builds, repeatable generation/module tidy, REUSE source coverage, UI checks/build, both Docker images and healthy local Tilt resources passed. |
@@ -87,7 +88,7 @@ export PROVENANT_ACCEPTANCE_URL=http://127.0.0.1:8080/api
 export PROVENANT_ACCEPTANCE_DSN='provenant:provenant-dev@tcp(127.0.0.1:23306)/provenant'
 go test ./internal/acceptance -run 'TestLiveFormatsStorageAndDownloads|TestLiveMultiVersion|TestLiveOCFLUpdates' -count=1 -v
 go test ./internal/storage -run 'TestS3InterruptedAndDelayedPublication|TestS3UpdateRejectsDelayedRootWrite' -count=1 -v
-go test ./internal/informationpackage -run TestS3DownloadReadFailureAndDisconnect -count=1 -v
+go test ./internal/packages -run TestS3DownloadReadFailureAndDisconnect -count=1 -v
 ```
 
 Optional `PROVENANT_ACCEPTANCE_ARTIFACTS` retains rehydrated objects/full ZIPs and
@@ -106,7 +107,7 @@ with the application healthy; keep the Temporal port forward in a separate shell
 
 ```sh
 kubectl --context k3d-provenant -n provenant port-forward service/temporal-frontend 17233:7233
-go run ./hack/recovery --confirm-worker-loss --stage extract-information-package
+go run ./hack/recovery --confirm-worker-loss --stage extract-package
 go run ./hack/recovery --confirm-worker-loss --stage create-ocfl-object
 go run ./hack/recovery --confirm-worker-loss --stage publish-ocfl-object
 ```
@@ -145,7 +146,7 @@ offers Retry size if its listing fails; unfinished packages show `-`.
 Sizes use the upload widget's human-readable formatter (B, KB, MB, etc.); hover
 to inspect exact byte counts. Compare those counts with file bytes in the
 matching ZIP, excluding ZIP overhead. Zero-byte views must display "0 B".
-Switch to an older version and Full information package (OCFL); compare the listed paths with
+Switch to an older version and Full package (OCFL); compare the listed paths with
 Download this view. Expand all should expose every directory; Collapse all should
 leave only the display root: `content` for a version, `object` for the full OCFL
 view. The update wizard also uses `content`. Use arrow keys to navigate and expand individual nodes.
@@ -157,11 +158,11 @@ payload fixity verification.
 
 Select a regular file and use Download selected file in each scope. Verify its
 saved bytes and basename, including v2 content reused from v1 and a physical
-inventory in Full information package (OCFL). Selecting any directory, including the display
+inventory in Full package (OCFL). Selecting any directory, including the display
 root, must remove that action. Full-object and version ZIP controls remain
 separate. Changing scope must clear the prior selection and download link.
 
-The header breadcrumb starts with "Information packages". Directory labels and
+The header breadcrumb starts with "Packages". Directory labels and
 the selected display root have no trailing slash. The file count, selection
 restriction, empty-view notice and "Selected:" path share one footer line,
 wrapping on narrow screens. In the update wizard, verify "Only directories can

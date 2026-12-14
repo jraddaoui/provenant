@@ -11,8 +11,7 @@ export function createUploader(
     failureMessage?: string;
   },
 ) {
-  const endpoint =
-    options?.endpoint ?? (() => getPath() + "/information-packages/upload");
+  const endpoint = options?.endpoint ?? (() => getPath() + "/packages/upload");
   const uppy = new Uppy<Meta, { uuid: string }>({
     onBeforeFileAdded: (file) => {
       if (options?.requiredName && file.name !== options.requiredName) {
@@ -43,7 +42,7 @@ export function createUploader(
       if (xhr.status !== 202) {
         let message =
           options?.failureMessage ??
-          "Upload failed. Check the information packages list before retrying.";
+          "Upload failed. Check the packages list before retrying.";
         try {
           const body: unknown = JSON.parse(xhr.responseText);
           if (
@@ -72,7 +71,7 @@ export function createUploader(
         body.uuid.length === 0
       ) {
         throw new Error(
-          "Upload response is missing an information package UUID. Check the information packages list before retrying.",
+          "Upload response is missing a package UUID. Check the packages list before retrying.",
         );
       }
       return { uuid: body.uuid };
@@ -106,11 +105,10 @@ export function createUpdateUploader(
   });
   return createUploader(accepted, {
     endpoint: () =>
-      `${getPath()}/information-packages/${encodeURIComponent(input.uuid)}/update?${query}`,
+      `${getPath()}/packages/${encodeURIComponent(input.uuid)}/update?${query}`,
     requiredName: isAddition(input.kind)
       ? undefined
       : input.path.split("/").at(-1),
-    failureMessage:
-      "Upload failed. Check the information package status before retrying.",
+    failureMessage: "Upload failed. Check the package status before retrying.",
   });
 }

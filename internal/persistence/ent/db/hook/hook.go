@@ -9,16 +9,16 @@ import (
 	"github.com/jraddaoui/provenant/internal/persistence/ent/db"
 )
 
-// The InformationPackageFunc type is an adapter to allow the use of ordinary
-// function as InformationPackage mutator.
-type InformationPackageFunc func(context.Context, *db.InformationPackageMutation) (db.Value, error)
+// The PackageRecordFunc type is an adapter to allow the use of ordinary
+// function as PackageRecord mutator.
+type PackageRecordFunc func(context.Context, *db.PackageRecordMutation) (db.Value, error)
 
 // Mutate calls f(ctx, m).
-func (f InformationPackageFunc) Mutate(ctx context.Context, m db.Mutation) (db.Value, error) {
-	if mv, ok := m.(*db.InformationPackageMutation); ok {
+func (f PackageRecordFunc) Mutate(ctx context.Context, m db.Mutation) (db.Value, error) {
+	if mv, ok := m.(*db.PackageRecordMutation); ok {
 		return f(ctx, mv)
 	}
-	return nil, fmt.Errorf("unexpected mutation type %T. expect *db.InformationPackageMutation", m)
+	return nil, fmt.Errorf("unexpected mutation type %T. expect *db.PackageRecordMutation", m)
 }
 
 // Condition is a hook condition function.

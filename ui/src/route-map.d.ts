@@ -38,23 +38,23 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/information-packages/': RouteRecordInfo<
-      '/information-packages/',
-      '/information-packages',
+    '/packages/': RouteRecordInfo<
+      '/packages/',
+      '/packages',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/information-packages/[id]/': RouteRecordInfo<
-      '/information-packages/[id]/',
-      '/information-packages/:id',
+    '/packages/[id]/': RouteRecordInfo<
+      '/packages/[id]/',
+      '/packages/:id',
       { id: ParamValue<true> },
       { id: ParamValue<false> },
       | never
     >,
-    '/information-packages/[id]/update': RouteRecordInfo<
-      '/information-packages/[id]/update',
-      '/information-packages/:id/update',
+    '/packages/[id]/update': RouteRecordInfo<
+      '/packages/[id]/update',
+      '/packages/:id/update',
       { id: ParamValue<true> },
       { id: ParamValue<false> },
       | never
@@ -87,25 +87,25 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/information-packages/index.vue': {
+    'src/pages/packages/index.vue': {
       routes:
-        | '/information-packages/'
+        | '/packages/'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/information-packages/[id]/index.vue': {
+    'src/pages/packages/[id]/index.vue': {
       routes:
-        | '/information-packages/[id]/'
+        | '/packages/[id]/'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/information-packages/[id]/update.vue': {
+    'src/pages/packages/[id]/update.vue': {
       routes:
-        | '/information-packages/[id]/update'
+        | '/packages/[id]/update'
       views:
         | never
       pathParamNames:

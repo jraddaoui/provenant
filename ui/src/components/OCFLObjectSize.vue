@@ -28,7 +28,7 @@ async function load() {
   controller = new AbortController();
   loading.value = true;
   try {
-    const listing = await client.informationPackagesFiles(
+    const listing = await client.packagesFiles(
       { uuid: props.uuid },
       { signal: controller.signal },
     );

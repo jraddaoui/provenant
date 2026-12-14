@@ -28,15 +28,14 @@ const choices: {
   {
     kind: "add-object",
     title: "Add a new preservation object",
-    description: "Add one file to the information package's content data.",
+    description: "Add one file to the package's content data.",
     action: "Add the new preservation object",
     label: "Add preservation object",
   },
   {
     kind: "add-metadata",
     title: "Add a new metadata file",
-    description:
-      "Add descriptive or technical metadata to the information package.",
+    description: "Add descriptive or technical metadata to the package.",
     action: "Add the new metadata file",
     label: "Add metadata file",
   },
@@ -139,7 +138,7 @@ const destination = computed(() =>
 );
 const downloadURL = computed(
   () =>
-    `${getPath()}/information-packages/${encodeURIComponent(props.uuid)}/download?${new URLSearchParams({ version: props.version, path: selected.value?.path ?? "" })}`,
+    `${getPath()}/packages/${encodeURIComponent(props.uuid)}/download?${new URLSearchParams({ version: props.version, path: selected.value?.path ?? "" })}`,
 );
 const locationQuestion = computed(
   () =>
@@ -161,7 +160,7 @@ async function loadFiles() {
   error.value = "";
   loading.value = true;
   try {
-    const result = await client.informationPackagesFiles(
+    const result = await client.packagesFiles(
       { uuid: props.uuid, version: props.version },
       { signal: controller.signal },
     );
@@ -211,7 +210,7 @@ function editPath(event: Event) {
     class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4"
   >
     <div>
-      <h1>Update information package</h1>
+      <h1>Update package</h1>
       <p class="text-break mb-0">{{ name }}</p>
     </div>
     <dl class="d-flex gap-4 border rounded p-3 mb-0">
@@ -229,7 +228,7 @@ function editPath(event: Event) {
     <details class="mb-4">
       <summary class="text-primary">Help</summary>
       <div class="border rounded p-3 mt-2">
-        <h2 class="h5">How an information package update works</h2>
+        <h2 class="h5">How a package update works</h2>
         <p>Make one focused change without altering the current version.</p>
         <ol class="mb-0">
           <li>
@@ -242,7 +241,7 @@ function editPath(event: Event) {
           </li>
           <li>
             <strong>Upload and apply.</strong> Upload one local file to create a
-            new information package version.
+            new package version.
           </li>
         </ol>
       </div>
@@ -348,7 +347,7 @@ function editPath(event: Event) {
           >File selected in current version {{ currentVersion }}</template
         >
       </p>
-      <h3 class="h6 mt-4">Information package contents</h3>
+      <h3 class="h6 mt-4">Package contents</h3>
       <p v-if="loading" role="status">Loading files...</p>
       <div v-else-if="error" class="alert alert-danger" role="alert">
         {{ error }}
@@ -412,8 +411,8 @@ function editPath(event: Event) {
           <dd class="font-monospace text-break">{{ destination }}</dd>
         </dl>
         <p class="small mb-0">
-          A new information package version {{ nextVersion }} will be created.
-          Version {{ currentVersion }} stays unchanged.
+          A new package version {{ nextVersion }} will be created. Version
+          {{ currentVersion }} stays unchanged.
         </p>
       </div>
     </div>

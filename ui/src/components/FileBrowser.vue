@@ -27,7 +27,7 @@ let filesController: AbortController | undefined;
 
 const downloadURL = computed(
   () =>
-    `${getPath()}/information-packages/${encodeURIComponent(props.uuid)}/download${version.value ? `?version=${encodeURIComponent(version.value)}` : ""}`,
+    `${getPath()}/packages/${encodeURIComponent(props.uuid)}/download${version.value ? `?version=${encodeURIComponent(version.value)}` : ""}`,
 );
 
 const fileDownloadURL = computed(() => {
@@ -35,7 +35,7 @@ const fileDownloadURL = computed(() => {
   const query = new URLSearchParams();
   if (version.value) query.set("version", version.value);
   query.set("path", selected.value.path);
-  return `${getPath()}/information-packages/${encodeURIComponent(props.uuid)}/download?${query}`;
+  return `${getPath()}/packages/${encodeURIComponent(props.uuid)}/download?${query}`;
 });
 
 async function loadFiles() {
@@ -47,7 +47,7 @@ async function loadFiles() {
   filesError.value = "";
   filesLoading.value = true;
   try {
-    const result = await client.informationPackagesFiles(
+    const result = await client.packagesFiles(
       { uuid: props.uuid, version: version.value || undefined },
       { signal: filesController.signal },
     );
@@ -75,7 +75,7 @@ async function loadVersions() {
   versionsController = new AbortController();
   versionsLoading.value = true;
   try {
-    const result = await client.informationPackagesVersions(
+    const result = await client.packagesVersions(
       { uuid: props.uuid },
       { signal: versionsController.signal },
     );
@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
             :disabled="versionsLoading || !!versionsError || !versions.length"
             @change="loadFiles"
           >
-            <option value="">Full information package (OCFL)</option>
+            <option value="">Full package (OCFL)</option>
             <option v-for="item in versions" :key="item.id" :value="item.id">
               Version {{ item.id.slice(1) }} content
             </option>
@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
         {{
           version
             ? "Logical files in this version, including content reused from earlier versions."
-            : "Stored information package structure, including OCFL inventories, content and all version history."
+            : "Stored package structure, including OCFL inventories, content and all version history."
         }}
         Relative file paths match the selected ZIP download.
       </p>

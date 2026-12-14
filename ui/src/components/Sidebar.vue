@@ -21,9 +21,9 @@ const menuItems = [
     show: true,
   },
   {
-    route: router.resolve("/information-packages"),
+    route: router.resolve("/packages"),
     icon: IconPackages,
-    text: "Information packages",
+    text: "Packages",
     show: true,
   },
 ];

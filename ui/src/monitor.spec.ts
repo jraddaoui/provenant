@@ -19,25 +19,25 @@ afterEach(() => {
   FakeSource.instances = [];
 });
 
-it("ignores malformed data and ping, validates information package event identity", () => {
+it("ignores malformed data and ping, validates package event identity", () => {
   for (const value of [
     "bad",
     "null",
     "{}",
     '{"value":{"type":"ping_event","value":{}}}',
-    '{"value":{"type":"information_package_created_event","value":{}}}',
+    '{"value":{"type":"package_created_event","value":{}}}',
   ])
     expect(parseMonitorEvent(value)).toBeNull();
   expect(
     parseMonitorEvent(
       JSON.stringify({
         value: {
-          type: "information_package_updated_event",
+          type: "package_updated_event",
           value: { uuid: "a", status: "completed" },
         },
       }),
     ),
-  ).toEqual({ type: "information_package_updated_event", uuid: "a" });
+  ).toEqual({ type: "package_updated_event", uuid: "a" });
 });
 
 it("refreshes on reconnect, accepts repeated/out-of-order hints, and stops on close", () => {
@@ -53,7 +53,7 @@ it("refreshes on reconnect, accepts repeated/out-of-order hints, and stops on cl
     first.onmessage?.({
       data: JSON.stringify({
         value: {
-          type: "information_package_updated_event",
+          type: "package_updated_event",
           value: { uuid: "one", status },
         },
       }),

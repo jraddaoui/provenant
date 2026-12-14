@@ -7,13 +7,13 @@ import { client } from "@/client";
 import UpdateWizard from "@/components/UpdateWizard.vue";
 
 vi.mock("@/client", () => ({
-  client: { informationPackagesFiles: vi.fn() },
+  client: { packagesFiles: vi.fn() },
   getPath: () => "/api",
   errorMessage: async () => "Could not load files",
 }));
 
 beforeEach(() => {
-  vi.mocked(client.informationPackagesFiles)
+  vi.mocked(client.packagesFiles)
     .mockReset()
     .mockResolvedValue({
       root: "content",
@@ -46,7 +46,7 @@ it.each([
     );
     await fireEvent.click(screen.getByRole("button", { name: "Next" }));
     await screen.findByRole("tree");
-    expect(client.informationPackagesFiles).toHaveBeenCalledWith(
+    expect(client.packagesFiles).toHaveBeenCalledWith(
       { uuid: "one", version: "v2" },
       expect.anything(),
     );
@@ -70,9 +70,7 @@ it.each([
         screen
           .getByRole("link", { name: /Download current file/ })
           .getAttribute("href"),
-      ).toBe(
-        "/api/information-packages/one/download?version=v2&path=folder%2Fdata.txt",
-      );
+      ).toBe("/api/packages/one/download?version=v2&path=folder%2Fdata.txt");
     else
       expect(
         screen.queryByRole("link", { name: "Download current file" }),

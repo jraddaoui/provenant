@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ProvenantInformationPackageStatusEnum } from "@/openapi-generator";
+import type { ProvenantPackageStatusEnum } from "@/openapi-generator";
 
-defineProps<{ status: ProvenantInformationPackageStatusEnum }>();
+defineProps<{ status: ProvenantPackageStatusEnum }>();
 const classes = {
   queued: "secondary",
   processing: "info",

@@ -20,9 +20,18 @@ on port 9001; readiness checks the application database. The API listens on 9000
 the UI proxy exposes it under `/api` on 8080. Temporal UI is on 7440. Persistent
 local data belongs to the dedicated stack PVCs. Stopping Tilt is not a data reset.
 
+## Package naming upgrade
+
+The Package rename changes API and UI routes to `/packages`, generated client
+names, SSE event types, the default Redis channel and Temporal activity names.
+Update API consumers and deploy the UI and server together. Let queued and
+running workflows finish before upgrading workers; their recorded activity names
+belong to the previous version. Do not replay old histories with renamed workers.
+Existing package rows, OCFL objects and database migrations are unchanged.
+
 ## Diagnose incomplete work
 
-Check the information package failure/cleanup warning, scoped pod logs and its
+Check the package failure/cleanup warning, scoped pod logs and its
 `create-ocfl-<uuid>` Temporal workflow. Queued and processing rows are reconciled
 at startup and every 15 seconds. Redis outages do not invalidate completed OCFL
 content; the UI also polls and refreshes on SSE reconnect. Redis is required at

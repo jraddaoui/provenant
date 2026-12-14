@@ -23,7 +23,7 @@ coupling or upstream modification is needed.
 - Go service structure, Goa design/transport conventions, Ent/MySQL organization,
   Redis events, Temporal sessions and activity patterns.
 - Vue shell, themes, accessible navigation, pager, UUID/copy controls and Uppy
-  upload mechanics, adapted to InformationPackage and browser-native downloads.
+  upload mechanics, adapted to Package and browser-native downloads.
 - Make/generator, native Docker and local Tilt/Kustomize scaffolding. Application
   manifests are separated from infrastructure; no importer binary is built.
 - Passage's exact-version GHCR release workflow, registry checks and tests,

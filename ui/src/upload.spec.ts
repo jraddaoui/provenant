@@ -23,7 +23,7 @@ it.each([
     );
     try {
       const url = new URL(endpoint(), "http://localhost");
-      expect(url.pathname).toBe("/api/information-packages/one/update");
+      expect(url.pathname).toBe("/api/packages/one/update");
       expect(url.searchParams.get("kind")).toBe(kind);
       expect(url.searchParams.get("version")).toBe("v2");
       if (!kind.startsWith("add-"))
@@ -71,20 +71,16 @@ it.each([
     409,
     JSON.stringify({
       message:
-        "the current version changed; reload the information package before updating",
+        "the current version changed; reload the package before updating",
     }),
-    "The current version changed; reload the information package before updating",
+    "The current version changed; reload the package before updating",
   ],
   [
     502,
     "<html>Bad gateway</html>",
-    "Upload failed. Check the information package status before retrying.",
+    "Upload failed. Check the package status before retrying.",
   ],
-  [
-    400,
-    "null",
-    "Upload failed. Check the information package status before retrying.",
-  ],
+  [400, "null", "Upload failed. Check the package status before retrying."],
 ])(
   "shows the API error or fallback for a rejected update (%s)",
   async (status, body, message) => {
@@ -109,7 +105,7 @@ it.each([
   },
 );
 
-it("passes the accepted information package UUID to the caller after upload", async () => {
+it("passes the accepted package UUID to the caller after upload", async () => {
   const uuid = "5f23dba4-d259-4437-89eb-a133bd38af5f";
   mockUploadResponse(202, JSON.stringify({ uuid }));
   const accepted = vi.fn();

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ProvenantPackage } from './ProvenantPackage';
+import {
+    ProvenantPackageFromJSON,
+    ProvenantPackageFromJSONTyped,
+    ProvenantPackageToJSON,
+    ProvenantPackageToJSONTyped,
+} from './ProvenantPackage';
 import type { ProvenantPage } from './ProvenantPage';
 import {
     ProvenantPageFromJSON,
@@ -20,13 +27,6 @@ import {
     ProvenantPageToJSON,
     ProvenantPageToJSONTyped,
 } from './ProvenantPage';
-import type { ProvenantInformationPackage } from './ProvenantInformationPackage';
-import {
-    ProvenantInformationPackageFromJSON,
-    ProvenantInformationPackageFromJSONTyped,
-    ProvenantInformationPackageToJSON,
-    ProvenantInformationPackageToJSONTyped,
-} from './ProvenantInformationPackage';
 
 /**
  * 
@@ -36,10 +36,10 @@ import {
 export interface ListResponseBody {
     /**
      * 
-     * @type {Array<ProvenantInformationPackage>}
+     * @type {Array<ProvenantPackage>}
      * @memberof ListResponseBody
      */
-    items: Array<ProvenantInformationPackage>;
+    items: Array<ProvenantPackage>;
     /**
      * 
      * @type {ProvenantPage}
@@ -67,7 +67,7 @@ export function ListResponseBodyFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
-        'items': ((json['items'] as Array<any>).map(ProvenantInformationPackageFromJSON)),
+        'items': ((json['items'] as Array<any>).map(ProvenantPackageFromJSON)),
         'page': ProvenantPageFromJSON(json['page']),
     };
 }
@@ -83,7 +83,7 @@ export function ListResponseBodyToJSONTyped(value?: ListResponseBody | null, ign
 
     return {
         
-        'items': ((value['items'] as Array<any>).map(ProvenantInformationPackageToJSON)),
+        'items': ((value['items'] as Array<any>).map(ProvenantPackageToJSON)),
         'page': ProvenantPageToJSON(value['page']),
     };
 }

@@ -38,7 +38,7 @@ func (k ChangeKind) Message() string {
 	case ModifyObject:
 		return "Modify a preservation object"
 	default:
-		return "Update information package"
+		return "Update package"
 	}
 }
 

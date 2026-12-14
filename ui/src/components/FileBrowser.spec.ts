@@ -9,21 +9,21 @@ import type { FilesResponseBody } from "@/openapi-generator";
 
 vi.mock("@/client", () => ({
   client: {
-    informationPackagesVersions: vi.fn(),
-    informationPackagesFiles: vi.fn(),
+    packagesVersions: vi.fn(),
+    packagesFiles: vi.fn(),
   },
   getPath: () => "/api",
   errorMessage: async () => "Could not load files",
 }));
 
 beforeEach(() => {
-  vi.mocked(client.informationPackagesVersions)
+  vi.mocked(client.packagesVersions)
     .mockReset()
     .mockResolvedValue([
       { id: "v2", created: new Date() },
       { id: "v1", created: new Date() },
     ]);
-  vi.mocked(client.informationPackagesFiles)
+  vi.mocked(client.packagesFiles)
     .mockReset()
     .mockImplementation(async ({ version }) =>
       version
@@ -47,7 +47,7 @@ beforeEach(() => {
 it("browses the latest logical version and switches to full history or older versions", async () => {
   render(FileBrowser, { props: { uuid: "one", status: "completed" } });
   await screen.findByRole("tree", { name: "Package files" });
-  expect(client.informationPackagesFiles).toHaveBeenLastCalledWith(
+  expect(client.packagesFiles).toHaveBeenLastCalledWith(
     { uuid: "one", version: "v2" },
     expect.anything(),
   );
@@ -59,7 +59,7 @@ it("browses the latest logical version and switches to full history or older ver
     screen
       .getByRole("link", { name: "Download this view" })
       .getAttribute("href"),
-  ).toBe("/api/information-packages/one/download?version=v2");
+  ).toBe("/api/packages/one/download?version=v2");
   await fireEvent.update(screen.getByLabelText("Browse"), "");
   await screen.findByRole("treeitem", { name: "inventory.json" });
   expect(screen.getByText("Stored package size:").textContent).toContain(
@@ -70,10 +70,10 @@ it("browses the latest logical version and switches to full history or older ver
     screen
       .getByRole("link", { name: "Download this view" })
       .getAttribute("href"),
-  ).toBe("/api/information-packages/one/download");
+  ).toBe("/api/packages/one/download");
   await fireEvent.update(screen.getByLabelText("Browse"), "v1");
   await waitFor(() =>
-    expect(client.informationPackagesFiles).toHaveBeenLastCalledWith(
+    expect(client.packagesFiles).toHaveBeenLastCalledWith(
       { uuid: "one", version: "v1" },
       expect.anything(),
     ),
@@ -105,8 +105,8 @@ it("does not request files until processing completes", async () => {
   const { rerender } = render(FileBrowser, {
     props: { uuid: "one", status: "processing" },
   });
-  expect(client.informationPackagesVersions).not.toHaveBeenCalled();
-  expect(client.informationPackagesFiles).not.toHaveBeenCalled();
+  expect(client.packagesVersions).not.toHaveBeenCalled();
+  expect(client.packagesFiles).not.toHaveBeenCalled();
   expect(screen.queryByRole("tree")).toBeNull();
   expect(
     screen.queryByText(/(?:Selected version|Stored package) size:/),
@@ -116,7 +116,7 @@ it("does not request files until processing completes", async () => {
 });
 
 it("clears failed views and allows retry", async () => {
-  vi.mocked(client.informationPackagesFiles).mockRejectedValueOnce(
+  vi.mocked(client.packagesFiles).mockRejectedValueOnce(
     new Error("unavailable"),
   );
   render(FileBrowser, { props: { uuid: "one", status: "completed" } });
@@ -129,7 +129,7 @@ it("clears failed views and allows retry", async () => {
 
 it("ignores a stale response after navigation to another package", async () => {
   let resolve!: (value: FilesResponseBody) => void;
-  vi.mocked(client.informationPackagesFiles).mockImplementationOnce(
+  vi.mocked(client.packagesFiles).mockImplementationOnce(
     () =>
       new Promise((done) => {
         resolve = done;
@@ -138,9 +138,7 @@ it("ignores a stale response after navigation to another package", async () => {
   const { rerender } = render(FileBrowser, {
     props: { uuid: "one", status: "completed" },
   });
-  await waitFor(() =>
-    expect(client.informationPackagesFiles).toHaveBeenCalled(),
-  );
+  await waitFor(() => expect(client.packagesFiles).toHaveBeenCalled());
   await rerender({ uuid: "two", status: "completed" });
   await screen.findByRole("treeitem", { name: "same.txt" });
   resolve({ root: "object", files: ["stale.txt"], size: 999 });
@@ -156,7 +154,7 @@ it("clears the previous size while a new view loads and when it fails", async ()
   render(FileBrowser, { props: { uuid: "one", status: "completed" } });
   await screen.findByText("16 B");
   let reject!: (reason: Error) => void;
-  vi.mocked(client.informationPackagesFiles).mockImplementationOnce(
+  vi.mocked(client.packagesFiles).mockImplementationOnce(
     () =>
       new Promise((_resolve, fail) => {
         reject = fail;
@@ -174,7 +172,7 @@ it("clears the previous size while a new view loads and when it fails", async ()
 });
 
 it("shows a zero-byte version size", async () => {
-  vi.mocked(client.informationPackagesFiles).mockResolvedValue({
+  vi.mocked(client.packagesFiles).mockResolvedValue({
     root: "content",
     files: ["empty.txt"],
     size: 0,
@@ -194,7 +192,7 @@ it("downloads only the selected file using its relative path and current scope",
     screen
       .getByRole("link", { name: "Download selected file" })
       .getAttribute("href"),
-  ).toBe("/api/information-packages/one/download?version=v2&path=same.txt");
+  ).toBe("/api/packages/one/download?version=v2&path=same.txt");
   await fireEvent.click(screen.getByRole("treeitem", { name: "v2" }));
   expect(
     screen.queryByRole("link", { name: "Download selected file" }),
@@ -215,7 +213,7 @@ it("downloads only the selected file using its relative path and current scope",
     screen
       .getByRole("link", { name: "Download selected file" })
       .getAttribute("href"),
-  ).toBe("/api/information-packages/one/download?path=inventory.json");
+  ).toBe("/api/packages/one/download?path=inventory.json");
   await fireEvent.click(screen.getByRole("treeitem", { name: "v1" }));
   expect(
     screen.queryByRole("link", { name: "Download selected file" }),
@@ -228,7 +226,7 @@ it("downloads only the selected file using its relative path and current scope",
 });
 
 it("encodes nested filenames without including the synthetic download root", async () => {
-  vi.mocked(client.informationPackagesFiles).mockResolvedValue({
+  vi.mocked(client.packagesFiles).mockResolvedValue({
     root: "content",
     size: 0,
     files: ["folder/a +%#?\u00e9.txt"],

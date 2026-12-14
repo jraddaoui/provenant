@@ -4,7 +4,7 @@
 # Provenant
 
 **Provenant is a prototype/proof of concept for Provenant workflows.** Its first
-capability creates an OCFL object from one uploaded information-package archive.
+capability creates an OCFL object from one uploaded package archive.
 It preserves regular-file paths and bytes under an explicit extraction policy.
 It does not establish authentic provenance, truthful history or production readiness.
 
@@ -14,7 +14,7 @@ Upload one archive, follow its status, and browse or download the completed obje
 logical files of a selected version. New ingests create v1 only. Full-object ZIPs
 retain all stored versions/history; version ZIPs contain that version's complete
 logical state. The original source archive is retained indefinitely, including
-on failure. Completed information packages can be updated with one file at a time.
+on failure. Completed packages can be updated with one file at a time.
 There are no conversion profiles.
 
 This local PoC has no authentication or upload-size ceiling. Use disposable,
@@ -91,7 +91,7 @@ are rejected. There are no password or multi-volume assembly controls.
 
 ## File browser and downloads
 
-### Information package updates
+### Package updates
 
 The Update button is available only on an individual completed package's detail
 page. The three-step wizard defines the update type, selects its location in the
@@ -105,7 +105,7 @@ Preservation event files are not created. Update type labels
 describe the user's intent; the application does not infer a metadata directory
 or classify file contents.
 
-`POST /information-packages/{uuid}/update?kind=<type>&path=<logical-path>&version=vN`
+`POST /packages/{uuid}/update?kind=<type>&path=<logical-path>&version=vN`
 accepts exactly one multipart `file`. Types are `add-object`, `add-metadata`,
 `edit-metadata` and `modify-object`; an empty path selects the logical root for
 additions. Existing destinations cannot be overwritten by an addition. A
@@ -156,14 +156,14 @@ download ZIP packaging overhead.
 Select a file, then choose Download selected file to save its bytes directly.
 Directory selection does not download anything. The download uses the selected
 version's logical name or the full object's physical name, as appropriate.
-`GET /information-packages/{uuid}/download?path=<relative-file>` selects one
+`GET /packages/{uuid}/download?path=<relative-file>` selects one
 physical file; add `version=vN` for a logical version file. The path excludes
 the display and ZIP roots `object/` and `content/`.
 Omitting `path` retains ZIP export.
 Individual downloads use attachment filenames, stream without buffering the
 whole file and fail on digest/reference changes or interrupted reads.
 
-`GET /information-packages/{uuid}/files` lists the full stored hierarchy.
+`GET /packages/{uuid}/files` lists the full stored hierarchy.
 Add `?version=vN` for logical paths in that version. The response contains the
 ZIP `root`, sorted relative `files` and their total `size` in bytes; directories
 are implicit. The existing
@@ -171,7 +171,7 @@ are implicit. The existing
 and the committed inventory reference. Missing content or storage failures are
 errors, not empty successful listings.
 
-Only a completed detail page has the Download dropdown. Full information package (OCFL) exports
+Only a completed detail page has the Download dropdown. Full package (OCFL) exports
 `object/` with the exact stored hierarchy and all history. Version N content
 exports `content/` with logical paths resolved from that version's inventory state,
 including content reused from earlier physical versions. Neither includes the

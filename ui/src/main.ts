@@ -6,14 +6,14 @@ import { getPath } from "./client";
 import { useTheme } from "./composables/useTheme";
 import { MonitorConnection } from "./monitor";
 import router from "./router";
-import { useInformationPackagesStore } from "./stores/informationPackages";
+import { usePackagesStore } from "./stores/packages";
 import "./styles/main.scss";
 
 useTheme();
 const app = createApp(App);
 app.use(createPinia());
 app.use(router);
-const store = useInformationPackagesStore();
+const store = usePackagesStore();
 const monitor = new MonitorConnection(
   getPath(),
   (hint) => {

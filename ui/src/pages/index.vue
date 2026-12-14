@@ -13,7 +13,7 @@ useLayoutStore().updateBreadcrumb([]);
     <h1 class="display-5 mb-4">Provenant workflows, on the web.</h1>
     <p class="lead mb-4">
       A prototype for Provenant workflows. Its first capability creates OCFL
-      objects from archived information packages.
+      objects from archived packages.
     </p>
     <p class="mb-4">
       Upload an archive, follow its progress, and download the complete OCFL
@@ -21,9 +21,9 @@ useLayoutStore().updateBreadcrumb([]);
     </p>
     <div class="d-flex gap-3 mb-5">
       <RouterLink to="/upload" class="btn btn-primary px-4"
-        >Upload an information package</RouterLink
-      ><RouterLink to="/information-packages" class="btn btn-outline-primary"
-        >View information packages</RouterLink
+        >Upload a package</RouterLink
+      ><RouterLink to="/packages" class="btn btn-outline-primary"
+        >View packages</RouterLink
       >
     </div>
     <div class="border-top pt-4 text-body-secondary">

@@ -12,7 +12,7 @@ import (
 	temporalapi_serviceerror "go.temporal.io/api/serviceerror"
 	temporalsdk_client "go.temporal.io/sdk/client"
 
-	"github.com/jraddaoui/provenant/internal/informationpackage"
+	"github.com/jraddaoui/provenant/internal/packages"
 )
 
 const (
@@ -25,7 +25,7 @@ type Client struct {
 	TaskQueue string
 }
 
-func (c *Client) Start(ctx context.Context, r informationpackage.CreateRequest) error {
+func (c *Client) Start(ctx context.Context, r packages.CreateRequest) error {
 	name := WorkflowName
 	if r.Update != nil {
 		name = UpdateWorkflowName
@@ -44,27 +44,27 @@ func (c *Client) Start(ctx context.Context, r informationpackage.CreateRequest) 
 	var precondition *temporalapi_serviceerror.FailedPrecondition
 	if errors.As(err, &invalid) || errors.As(err, &denied) || errors.As(err, &missing) ||
 		errors.As(err, &precondition) {
-		return fmt.Errorf("%w: %v", informationpackage.ErrStartRejected, err)
+		return fmt.Errorf("%w: %v", packages.ErrStartRejected, err)
 	}
 	return err
 }
 
-func (c *Client) Inspect(ctx context.Context, id string) (informationpackage.ExecutionState, error) {
+func (c *Client) Inspect(ctx context.Context, id string) (packages.ExecutionState, error) {
 	res, err := c.Client.DescribeWorkflowExecution(ctx, id, "")
 	if _, ok := errors.AsType[*temporalapi_serviceerror.NotFound](err); ok {
-		return informationpackage.ExecutionAbsent, nil
+		return packages.ExecutionAbsent, nil
 	}
 	if err != nil {
 		return "", err
 	}
 	switch res.WorkflowExecutionInfo.Status {
 	case temporalapi_enums.WORKFLOW_EXECUTION_STATUS_RUNNING:
-		return informationpackage.ExecutionRunning, nil
+		return packages.ExecutionRunning, nil
 	case temporalapi_enums.WORKFLOW_EXECUTION_STATUS_COMPLETED:
-		return informationpackage.ExecutionCompleted, nil
+		return packages.ExecutionCompleted, nil
 	case temporalapi_enums.WORKFLOW_EXECUTION_STATUS_CANCELED:
-		return informationpackage.ExecutionCanceled, nil
+		return packages.ExecutionCanceled, nil
 	default:
-		return informationpackage.ExecutionFailed, nil
+		return packages.ExecutionFailed, nil
 	}
 }

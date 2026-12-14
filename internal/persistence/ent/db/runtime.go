@@ -5,7 +5,7 @@ package db
 import (
 	"time"
 
-	"github.com/jraddaoui/provenant/internal/persistence/ent/db/informationpackage"
+	"github.com/jraddaoui/provenant/internal/persistence/ent/db/packagerecord"
 	"github.com/jraddaoui/provenant/internal/persistence/ent/schema"
 )
 
@@ -13,13 +13,13 @@ import (
 // (default values, validators, hooks and policies) and stitches it
 // to their package variables.
 func init() {
-	informationpackageFields := schema.InformationPackage{}.Fields()
-	_ = informationpackageFields
-	// informationpackageDescName is the schema descriptor for name field.
-	informationpackageDescName := informationpackageFields[1].Descriptor()
-	// informationpackage.NameValidator is a validator for the "name" field. It is called by the builders before save.
-	informationpackage.NameValidator = func() func(string) error {
-		validators := informationpackageDescName.Validators
+	packagerecordFields := schema.PackageRecord{}.Fields()
+	_ = packagerecordFields
+	// packagerecordDescName is the schema descriptor for name field.
+	packagerecordDescName := packagerecordFields[1].Descriptor()
+	// packagerecord.NameValidator is a validator for the "name" field. It is called by the builders before save.
+	packagerecord.NameValidator = func() func(string) error {
+		validators := packagerecordDescName.Validators
 		fns := [...]func(string) error{
 			validators[0].(func(string) error),
 			validators[1].(func(string) error),
@@ -33,15 +33,15 @@ func init() {
 			return nil
 		}
 	}()
-	// informationpackageDescCreatedAt is the schema descriptor for created_at field.
-	informationpackageDescCreatedAt := informationpackageFields[3].Descriptor()
-	// informationpackage.DefaultCreatedAt holds the default value on creation for the created_at field.
-	informationpackage.DefaultCreatedAt = informationpackageDescCreatedAt.Default.(func() time.Time)
-	// informationpackageDescSourceKey is the schema descriptor for source_key field.
-	informationpackageDescSourceKey := informationpackageFields[5].Descriptor()
-	// informationpackage.SourceKeyValidator is a validator for the "source_key" field. It is called by the builders before save.
-	informationpackage.SourceKeyValidator = func() func(string) error {
-		validators := informationpackageDescSourceKey.Validators
+	// packagerecordDescCreatedAt is the schema descriptor for created_at field.
+	packagerecordDescCreatedAt := packagerecordFields[3].Descriptor()
+	// packagerecord.DefaultCreatedAt holds the default value on creation for the created_at field.
+	packagerecord.DefaultCreatedAt = packagerecordDescCreatedAt.Default.(func() time.Time)
+	// packagerecordDescSourceKey is the schema descriptor for source_key field.
+	packagerecordDescSourceKey := packagerecordFields[5].Descriptor()
+	// packagerecord.SourceKeyValidator is a validator for the "source_key" field. It is called by the builders before save.
+	packagerecord.SourceKeyValidator = func() func(string) error {
+		validators := packagerecordDescSourceKey.Validators
 		fns := [...]func(string) error{
 			validators[0].(func(string) error),
 			validators[1].(func(string) error),
@@ -55,15 +55,15 @@ func init() {
 			return nil
 		}
 	}()
-	// informationpackageDescSourceSize is the schema descriptor for source_size field.
-	informationpackageDescSourceSize := informationpackageFields[6].Descriptor()
-	// informationpackage.SourceSizeValidator is a validator for the "source_size" field. It is called by the builders before save.
-	informationpackage.SourceSizeValidator = informationpackageDescSourceSize.Validators[0].(func(int64) error)
-	// informationpackageDescSourceSha256 is the schema descriptor for source_sha256 field.
-	informationpackageDescSourceSha256 := informationpackageFields[7].Descriptor()
-	// informationpackage.SourceSha256Validator is a validator for the "source_sha256" field. It is called by the builders before save.
-	informationpackage.SourceSha256Validator = func() func(string) error {
-		validators := informationpackageDescSourceSha256.Validators
+	// packagerecordDescSourceSize is the schema descriptor for source_size field.
+	packagerecordDescSourceSize := packagerecordFields[6].Descriptor()
+	// packagerecord.SourceSizeValidator is a validator for the "source_size" field. It is called by the builders before save.
+	packagerecord.SourceSizeValidator = packagerecordDescSourceSize.Validators[0].(func(int64) error)
+	// packagerecordDescSourceSha256 is the schema descriptor for source_sha256 field.
+	packagerecordDescSourceSha256 := packagerecordFields[7].Descriptor()
+	// packagerecord.SourceSha256Validator is a validator for the "source_sha256" field. It is called by the builders before save.
+	packagerecord.SourceSha256Validator = func() func(string) error {
+		validators := packagerecordDescSourceSha256.Validators
 		fns := [...]func(string) error{
 			validators[0].(func(string) error),
 			validators[1].(func(string) error),
@@ -77,11 +77,11 @@ func init() {
 			return nil
 		}
 	}()
-	// informationpackageDescObjectID is the schema descriptor for object_id field.
-	informationpackageDescObjectID := informationpackageFields[8].Descriptor()
-	// informationpackage.ObjectIDValidator is a validator for the "object_id" field. It is called by the builders before save.
-	informationpackage.ObjectIDValidator = func() func(string) error {
-		validators := informationpackageDescObjectID.Validators
+	// packagerecordDescObjectID is the schema descriptor for object_id field.
+	packagerecordDescObjectID := packagerecordFields[8].Descriptor()
+	// packagerecord.ObjectIDValidator is a validator for the "object_id" field. It is called by the builders before save.
+	packagerecord.ObjectIDValidator = func() func(string) error {
+		validators := packagerecordDescObjectID.Validators
 		fns := [...]func(string) error{
 			validators[0].(func(string) error),
 			validators[1].(func(string) error),
@@ -95,46 +95,46 @@ func init() {
 			return nil
 		}
 	}()
-	// informationpackageDescObjectPath is the schema descriptor for object_path field.
-	informationpackageDescObjectPath := informationpackageFields[9].Descriptor()
-	// informationpackage.DefaultObjectPath holds the default value on creation for the object_path field.
-	informationpackage.DefaultObjectPath = informationpackageDescObjectPath.Default.(string)
-	// informationpackage.ObjectPathValidator is a validator for the "object_path" field. It is called by the builders before save.
-	informationpackage.ObjectPathValidator = informationpackageDescObjectPath.Validators[0].(func(string) error)
-	// informationpackageDescExpectedDigest is the schema descriptor for expected_digest field.
-	informationpackageDescExpectedDigest := informationpackageFields[10].Descriptor()
-	// informationpackage.DefaultExpectedDigest holds the default value on creation for the expected_digest field.
-	informationpackage.DefaultExpectedDigest = informationpackageDescExpectedDigest.Default.(string)
-	// informationpackage.ExpectedDigestValidator is a validator for the "expected_digest" field. It is called by the builders before save.
-	informationpackage.ExpectedDigestValidator = informationpackageDescExpectedDigest.Validators[0].(func(string) error)
-	// informationpackageDescInventoryDigest is the schema descriptor for inventory_digest field.
-	informationpackageDescInventoryDigest := informationpackageFields[11].Descriptor()
-	// informationpackage.DefaultInventoryDigest holds the default value on creation for the inventory_digest field.
-	informationpackage.DefaultInventoryDigest = informationpackageDescInventoryDigest.Default.(string)
-	// informationpackage.InventoryDigestValidator is a validator for the "inventory_digest" field. It is called by the builders before save.
-	informationpackage.InventoryDigestValidator = informationpackageDescInventoryDigest.Validators[0].(func(string) error)
-	// informationpackageDescVersion is the schema descriptor for version field.
-	informationpackageDescVersion := informationpackageFields[12].Descriptor()
-	// informationpackage.DefaultVersion holds the default value on creation for the version field.
-	informationpackage.DefaultVersion = informationpackageDescVersion.Default.(string)
-	// informationpackage.VersionValidator is a validator for the "version" field. It is called by the builders before save.
-	informationpackage.VersionValidator = informationpackageDescVersion.Validators[0].(func(string) error)
-	// informationpackageDescFailure is the schema descriptor for failure field.
-	informationpackageDescFailure := informationpackageFields[13].Descriptor()
-	// informationpackage.DefaultFailure holds the default value on creation for the failure field.
-	informationpackage.DefaultFailure = informationpackageDescFailure.Default.(string)
-	// informationpackage.FailureValidator is a validator for the "failure" field. It is called by the builders before save.
-	informationpackage.FailureValidator = informationpackageDescFailure.Validators[0].(func(string) error)
-	// informationpackageDescCleanupWarning is the schema descriptor for cleanup_warning field.
-	informationpackageDescCleanupWarning := informationpackageFields[14].Descriptor()
-	// informationpackage.DefaultCleanupWarning holds the default value on creation for the cleanup_warning field.
-	informationpackage.DefaultCleanupWarning = informationpackageDescCleanupWarning.Default.(string)
-	// informationpackage.CleanupWarningValidator is a validator for the "cleanup_warning" field. It is called by the builders before save.
-	informationpackage.CleanupWarningValidator = informationpackageDescCleanupWarning.Validators[0].(func(string) error)
-	// informationpackageDescUpdateID is the schema descriptor for update_id field.
-	informationpackageDescUpdateID := informationpackageFields[15].Descriptor()
-	// informationpackage.DefaultUpdateID holds the default value on creation for the update_id field.
-	informationpackage.DefaultUpdateID = informationpackageDescUpdateID.Default.(string)
-	// informationpackage.UpdateIDValidator is a validator for the "update_id" field. It is called by the builders before save.
-	informationpackage.UpdateIDValidator = informationpackageDescUpdateID.Validators[0].(func(string) error)
+	// packagerecordDescObjectPath is the schema descriptor for object_path field.
+	packagerecordDescObjectPath := packagerecordFields[9].Descriptor()
+	// packagerecord.DefaultObjectPath holds the default value on creation for the object_path field.
+	packagerecord.DefaultObjectPath = packagerecordDescObjectPath.Default.(string)
+	// packagerecord.ObjectPathValidator is a validator for the "object_path" field. It is called by the builders before save.
+	packagerecord.ObjectPathValidator = packagerecordDescObjectPath.Validators[0].(func(string) error)
+	// packagerecordDescExpectedDigest is the schema descriptor for expected_digest field.
+	packagerecordDescExpectedDigest := packagerecordFields[10].Descriptor()
+	// packagerecord.DefaultExpectedDigest holds the default value on creation for the expected_digest field.
+	packagerecord.DefaultExpectedDigest = packagerecordDescExpectedDigest.Default.(string)
+	// packagerecord.ExpectedDigestValidator is a validator for the "expected_digest" field. It is called by the builders before save.
+	packagerecord.ExpectedDigestValidator = packagerecordDescExpectedDigest.Validators[0].(func(string) error)
+	// packagerecordDescInventoryDigest is the schema descriptor for inventory_digest field.
+	packagerecordDescInventoryDigest := packagerecordFields[11].Descriptor()
+	// packagerecord.DefaultInventoryDigest holds the default value on creation for the inventory_digest field.
+	packagerecord.DefaultInventoryDigest = packagerecordDescInventoryDigest.Default.(string)
+	// packagerecord.InventoryDigestValidator is a validator for the "inventory_digest" field. It is called by the builders before save.
+	packagerecord.InventoryDigestValidator = packagerecordDescInventoryDigest.Validators[0].(func(string) error)
+	// packagerecordDescVersion is the schema descriptor for version field.
+	packagerecordDescVersion := packagerecordFields[12].Descriptor()
+	// packagerecord.DefaultVersion holds the default value on creation for the version field.
+	packagerecord.DefaultVersion = packagerecordDescVersion.Default.(string)
+	// packagerecord.VersionValidator is a validator for the "version" field. It is called by the builders before save.
+	packagerecord.VersionValidator = packagerecordDescVersion.Validators[0].(func(string) error)
+	// packagerecordDescFailure is the schema descriptor for failure field.
+	packagerecordDescFailure := packagerecordFields[13].Descriptor()
+	// packagerecord.DefaultFailure holds the default value on creation for the failure field.
+	packagerecord.DefaultFailure = packagerecordDescFailure.Default.(string)
+	// packagerecord.FailureValidator is a validator for the "failure" field. It is called by the builders before save.
+	packagerecord.FailureValidator = packagerecordDescFailure.Validators[0].(func(string) error)
+	// packagerecordDescCleanupWarning is the schema descriptor for cleanup_warning field.
+	packagerecordDescCleanupWarning := packagerecordFields[14].Descriptor()
+	// packagerecord.DefaultCleanupWarning holds the default value on creation for the cleanup_warning field.
+	packagerecord.DefaultCleanupWarning = packagerecordDescCleanupWarning.Default.(string)
+	// packagerecord.CleanupWarningValidator is a validator for the "cleanup_warning" field. It is called by the builders before save.
+	packagerecord.CleanupWarningValidator = packagerecordDescCleanupWarning.Validators[0].(func(string) error)
+	// packagerecordDescUpdateID is the schema descriptor for update_id field.
+	packagerecordDescUpdateID := packagerecordFields[15].Descriptor()
+	// packagerecord.DefaultUpdateID holds the default value on creation for the update_id field.
+	packagerecord.DefaultUpdateID = packagerecordDescUpdateID.Default.(string)
+	// packagerecord.UpdateIDValidator is a validator for the "update_id" field. It is called by the builders before save.
+	packagerecord.UpdateIDValidator = packagerecordDescUpdateID.Validators[0].(func(string) error)
 }

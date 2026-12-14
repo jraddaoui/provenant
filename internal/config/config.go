@@ -57,7 +57,7 @@ func Load(file string) (Config, error) {
 		"storage.url":                      "s3://provenant?region=us-east-1&endpoint=http://seaweedfs.provenant:8333&use_path_style=true&disable_https=true&awssdk=v2",
 		"storage.prefix":                   "provenant/",
 		"event.redisAddress":               "redis://redis.provenant:6379",
-		"event.redisChannel":               "provenant-information-package-events",
+		"event.redisChannel":               "provenant-package-events",
 		"scratchDir":                       "/tmp/provenant",
 		"log.level":                        "info",
 		"log.format":                       "json",

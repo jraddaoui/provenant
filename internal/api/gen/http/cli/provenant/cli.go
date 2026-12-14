@@ -13,7 +13,7 @@ import (
 	"net/http"
 	"os"
 
-	informationpackagesc "github.com/jraddaoui/provenant/internal/api/gen/http/information_packages/client"
+	packagesc "github.com/jraddaoui/provenant/internal/api/gen/http/packages/client"
 	goahttp "goa.design/goa/v3/http"
 	goa "goa.design/goa/v3/pkg"
 )
@@ -23,13 +23,13 @@ import (
 //	command (subcommand1|subcommand2|...)
 func UsageCommands() []string {
 	return []string{
-		"information-packages (list|show|upload|update|download|versions|files|monitor)",
+		"packages (list|show|upload|update|download|versions|files|monitor)",
 	}
 }
 
 // UsageExamples produces an example of a valid invocation of the CLI tool.
 func UsageExamples() string {
-	return os.Args[0] + " " + "information-packages list --limit 1 --offset 1" + "\n" +
+	return os.Args[0] + " " + "packages list --limit 1 --offset 1" + "\n" +
 		""
 }
 
@@ -43,50 +43,50 @@ func ParseEndpoint(
 	restore bool,
 ) (goa.Endpoint, any, error) {
 	var (
-		informationPackagesFlags = flag.NewFlagSet("information-packages", flag.ContinueOnError)
+		packagesFlags = flag.NewFlagSet("packages", flag.ContinueOnError)
 
-		informationPackagesListFlags      = flag.NewFlagSet("list", flag.ExitOnError)
-		informationPackagesListLimitFlag  = informationPackagesListFlags.String("limit", "", "")
-		informationPackagesListOffsetFlag = informationPackagesListFlags.String("offset", "", "")
+		packagesListFlags      = flag.NewFlagSet("list", flag.ExitOnError)
+		packagesListLimitFlag  = packagesListFlags.String("limit", "", "")
+		packagesListOffsetFlag = packagesListFlags.String("offset", "", "")
 
-		informationPackagesShowFlags    = flag.NewFlagSet("show", flag.ExitOnError)
-		informationPackagesShowUUIDFlag = informationPackagesShowFlags.String("uuid", "REQUIRED", "Information package UUID")
+		packagesShowFlags    = flag.NewFlagSet("show", flag.ExitOnError)
+		packagesShowUUIDFlag = packagesShowFlags.String("uuid", "REQUIRED", "Package UUID")
 
-		informationPackagesUploadFlags           = flag.NewFlagSet("upload", flag.ExitOnError)
-		informationPackagesUploadContentTypeFlag = informationPackagesUploadFlags.String("content-type", "REQUIRED", "")
-		informationPackagesUploadStreamFlag      = informationPackagesUploadFlags.String("stream", "REQUIRED", "path to file containing the streamed request body")
+		packagesUploadFlags           = flag.NewFlagSet("upload", flag.ExitOnError)
+		packagesUploadContentTypeFlag = packagesUploadFlags.String("content-type", "REQUIRED", "")
+		packagesUploadStreamFlag      = packagesUploadFlags.String("stream", "REQUIRED", "path to file containing the streamed request body")
 
-		informationPackagesUpdateFlags           = flag.NewFlagSet("update", flag.ExitOnError)
-		informationPackagesUpdateUUIDFlag        = informationPackagesUpdateFlags.String("uuid", "REQUIRED", "Information package UUID")
-		informationPackagesUpdateKindFlag        = informationPackagesUpdateFlags.String("kind", "REQUIRED", "")
-		informationPackagesUpdatePathFlag        = informationPackagesUpdateFlags.String("path", "", "")
-		informationPackagesUpdateVersionFlag     = informationPackagesUpdateFlags.String("version", "REQUIRED", "")
-		informationPackagesUpdateContentTypeFlag = informationPackagesUpdateFlags.String("content-type", "REQUIRED", "")
-		informationPackagesUpdateStreamFlag      = informationPackagesUpdateFlags.String("stream", "REQUIRED", "path to file containing the streamed request body")
+		packagesUpdateFlags           = flag.NewFlagSet("update", flag.ExitOnError)
+		packagesUpdateUUIDFlag        = packagesUpdateFlags.String("uuid", "REQUIRED", "Package UUID")
+		packagesUpdateKindFlag        = packagesUpdateFlags.String("kind", "REQUIRED", "")
+		packagesUpdatePathFlag        = packagesUpdateFlags.String("path", "", "")
+		packagesUpdateVersionFlag     = packagesUpdateFlags.String("version", "REQUIRED", "")
+		packagesUpdateContentTypeFlag = packagesUpdateFlags.String("content-type", "REQUIRED", "")
+		packagesUpdateStreamFlag      = packagesUpdateFlags.String("stream", "REQUIRED", "path to file containing the streamed request body")
 
-		informationPackagesDownloadFlags       = flag.NewFlagSet("download", flag.ExitOnError)
-		informationPackagesDownloadUUIDFlag    = informationPackagesDownloadFlags.String("uuid", "REQUIRED", "Information package UUID")
-		informationPackagesDownloadVersionFlag = informationPackagesDownloadFlags.String("version", "", "")
-		informationPackagesDownloadPathFlag    = informationPackagesDownloadFlags.String("path", "", "")
+		packagesDownloadFlags       = flag.NewFlagSet("download", flag.ExitOnError)
+		packagesDownloadUUIDFlag    = packagesDownloadFlags.String("uuid", "REQUIRED", "Package UUID")
+		packagesDownloadVersionFlag = packagesDownloadFlags.String("version", "", "")
+		packagesDownloadPathFlag    = packagesDownloadFlags.String("path", "", "")
 
-		informationPackagesVersionsFlags    = flag.NewFlagSet("versions", flag.ExitOnError)
-		informationPackagesVersionsUUIDFlag = informationPackagesVersionsFlags.String("uuid", "REQUIRED", "Information package UUID")
+		packagesVersionsFlags    = flag.NewFlagSet("versions", flag.ExitOnError)
+		packagesVersionsUUIDFlag = packagesVersionsFlags.String("uuid", "REQUIRED", "Package UUID")
 
-		informationPackagesFilesFlags       = flag.NewFlagSet("files", flag.ExitOnError)
-		informationPackagesFilesUUIDFlag    = informationPackagesFilesFlags.String("uuid", "REQUIRED", "Information package UUID")
-		informationPackagesFilesVersionFlag = informationPackagesFilesFlags.String("version", "", "")
+		packagesFilesFlags       = flag.NewFlagSet("files", flag.ExitOnError)
+		packagesFilesUUIDFlag    = packagesFilesFlags.String("uuid", "REQUIRED", "Package UUID")
+		packagesFilesVersionFlag = packagesFilesFlags.String("version", "", "")
 
-		informationPackagesMonitorFlags = flag.NewFlagSet("monitor", flag.ExitOnError)
+		packagesMonitorFlags = flag.NewFlagSet("monitor", flag.ExitOnError)
 	)
-	informationPackagesFlags.Usage = informationPackagesUsage
-	informationPackagesListFlags.Usage = informationPackagesListUsage
-	informationPackagesShowFlags.Usage = informationPackagesShowUsage
-	informationPackagesUploadFlags.Usage = informationPackagesUploadUsage
-	informationPackagesUpdateFlags.Usage = informationPackagesUpdateUsage
-	informationPackagesDownloadFlags.Usage = informationPackagesDownloadUsage
-	informationPackagesVersionsFlags.Usage = informationPackagesVersionsUsage
-	informationPackagesFilesFlags.Usage = informationPackagesFilesUsage
-	informationPackagesMonitorFlags.Usage = informationPackagesMonitorUsage
+	packagesFlags.Usage = packagesUsage
+	packagesListFlags.Usage = packagesListUsage
+	packagesShowFlags.Usage = packagesShowUsage
+	packagesUploadFlags.Usage = packagesUploadUsage
+	packagesUpdateFlags.Usage = packagesUpdateUsage
+	packagesDownloadFlags.Usage = packagesDownloadUsage
+	packagesVersionsFlags.Usage = packagesVersionsUsage
+	packagesFilesFlags.Usage = packagesFilesUsage
+	packagesMonitorFlags.Usage = packagesMonitorUsage
 
 	if err := flag.CommandLine.Parse(os.Args[1:]); err != nil {
 		return nil, nil, err
@@ -103,8 +103,8 @@ func ParseEndpoint(
 	{
 		svcn = flag.Arg(0)
 		switch svcn {
-		case "information-packages":
-			svcf = informationPackagesFlags
+		case "packages":
+			svcf = packagesFlags
 		default:
 			return nil, nil, fmt.Errorf("unknown service %q", svcn)
 		}
@@ -120,31 +120,31 @@ func ParseEndpoint(
 	{
 		epn = svcf.Arg(0)
 		switch svcn {
-		case "information-packages":
+		case "packages":
 			switch epn {
 			case "list":
-				epf = informationPackagesListFlags
+				epf = packagesListFlags
 
 			case "show":
-				epf = informationPackagesShowFlags
+				epf = packagesShowFlags
 
 			case "upload":
-				epf = informationPackagesUploadFlags
+				epf = packagesUploadFlags
 
 			case "update":
-				epf = informationPackagesUpdateFlags
+				epf = packagesUpdateFlags
 
 			case "download":
-				epf = informationPackagesDownloadFlags
+				epf = packagesDownloadFlags
 
 			case "versions":
-				epf = informationPackagesVersionsFlags
+				epf = packagesVersionsFlags
 
 			case "files":
-				epf = informationPackagesFilesFlags
+				epf = packagesFilesFlags
 
 			case "monitor":
-				epf = informationPackagesMonitorFlags
+				epf = packagesMonitorFlags
 
 			}
 
@@ -168,36 +168,36 @@ func ParseEndpoint(
 	)
 	{
 		switch svcn {
-		case "information-packages":
-			c := informationpackagesc.NewClient(scheme, host, doer, enc, dec, restore)
+		case "packages":
+			c := packagesc.NewClient(scheme, host, doer, enc, dec, restore)
 			switch epn {
 			case "list":
 				endpoint = c.List()
-				data, err = informationpackagesc.BuildListPayload(*informationPackagesListLimitFlag, *informationPackagesListOffsetFlag)
+				data, err = packagesc.BuildListPayload(*packagesListLimitFlag, *packagesListOffsetFlag)
 			case "show":
 				endpoint = c.Show()
-				data, err = informationpackagesc.BuildShowPayload(*informationPackagesShowUUIDFlag)
+				data, err = packagesc.BuildShowPayload(*packagesShowUUIDFlag)
 			case "upload":
 				endpoint = c.Upload()
-				data, err = informationpackagesc.BuildUploadPayload(*informationPackagesUploadContentTypeFlag)
+				data, err = packagesc.BuildUploadPayload(*packagesUploadContentTypeFlag)
 				if err == nil {
-					data, err = informationpackagesc.BuildUploadStreamPayload(data, *informationPackagesUploadStreamFlag)
+					data, err = packagesc.BuildUploadStreamPayload(data, *packagesUploadStreamFlag)
 				}
 			case "update":
 				endpoint = c.Update()
-				data, err = informationpackagesc.BuildUpdatePayload(*informationPackagesUpdateUUIDFlag, *informationPackagesUpdateKindFlag, *informationPackagesUpdatePathFlag, *informationPackagesUpdateVersionFlag, *informationPackagesUpdateContentTypeFlag)
+				data, err = packagesc.BuildUpdatePayload(*packagesUpdateUUIDFlag, *packagesUpdateKindFlag, *packagesUpdatePathFlag, *packagesUpdateVersionFlag, *packagesUpdateContentTypeFlag)
 				if err == nil {
-					data, err = informationpackagesc.BuildUpdateStreamPayload(data, *informationPackagesUpdateStreamFlag)
+					data, err = packagesc.BuildUpdateStreamPayload(data, *packagesUpdateStreamFlag)
 				}
 			case "download":
 				endpoint = c.Download()
-				data, err = informationpackagesc.BuildDownloadPayload(*informationPackagesDownloadUUIDFlag, *informationPackagesDownloadVersionFlag, *informationPackagesDownloadPathFlag)
+				data, err = packagesc.BuildDownloadPayload(*packagesDownloadUUIDFlag, *packagesDownloadVersionFlag, *packagesDownloadPathFlag)
 			case "versions":
 				endpoint = c.Versions()
-				data, err = informationpackagesc.BuildVersionsPayload(*informationPackagesVersionsUUIDFlag)
+				data, err = packagesc.BuildVersionsPayload(*packagesVersionsUUIDFlag)
 			case "files":
 				endpoint = c.Files()
-				data, err = informationpackagesc.BuildFilesPayload(*informationPackagesFilesUUIDFlag, *informationPackagesFilesVersionFlag)
+				data, err = packagesc.BuildFilesPayload(*packagesFilesUUIDFlag, *packagesFilesVersionFlag)
 			case "monitor":
 				endpoint = c.Monitor()
 			}
@@ -210,27 +210,26 @@ func ParseEndpoint(
 	return endpoint, data, nil
 }
 
-// informationPackagesUsage displays the usage of the information-packages
-// command and its subcommands.
-func informationPackagesUsage() {
-	fmt.Fprintln(os.Stderr, `Service is the information_packages service interface.`)
-	fmt.Fprintf(os.Stderr, "Usage:\n    %s [globalflags] information-packages COMMAND [flags]\n\n", os.Args[0])
+// packagesUsage displays the usage of the packages command and its subcommands.
+func packagesUsage() {
+	fmt.Fprintln(os.Stderr, `Service is the packages service interface.`)
+	fmt.Fprintf(os.Stderr, "Usage:\n    %s [globalflags] packages COMMAND [flags]\n\n", os.Args[0])
 	fmt.Fprintln(os.Stderr, "COMMAND:")
 	fmt.Fprintln(os.Stderr, `    list: List implements list.`)
 	fmt.Fprintln(os.Stderr, `    show: Show implements show.`)
 	fmt.Fprintln(os.Stderr, `    upload: Upload implements upload.`)
-	fmt.Fprintln(os.Stderr, `    update: Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.`)
+	fmt.Fprintln(os.Stderr, `    update: Upload exactly one file to update a package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.`)
 	fmt.Fprintln(os.Stderr, `    download: Download a ZIP, or one file when path is supplied. Paths are relative to the selected logical version or full OCFL object, without the ZIP root directory.`)
 	fmt.Fprintln(os.Stderr, `    versions: Versions implements versions.`)
 	fmt.Fprintln(os.Stderr, `    files: List file paths relative to the download root. Omit version for the full stored OCFL object; select vN for its logical files. This is a structure listing, not content fixity verification.`)
 	fmt.Fprintln(os.Stderr, `    monitor: Monitor implements monitor.`)
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Additional help:")
-	fmt.Fprintf(os.Stderr, "    %s information-packages COMMAND --help\n", os.Args[0])
+	fmt.Fprintf(os.Stderr, "    %s packages COMMAND --help\n", os.Args[0])
 }
-func informationPackagesListUsage() {
+func packagesListUsage() {
 	// Header with flags
-	fmt.Fprintf(os.Stderr, "%s [flags] information-packages list", os.Args[0])
+	fmt.Fprintf(os.Stderr, "%s [flags] packages list", os.Args[0])
 	fmt.Fprint(os.Stderr, " -limit INT")
 	fmt.Fprint(os.Stderr, " -offset INT")
 	fmt.Fprintln(os.Stderr)
@@ -245,12 +244,12 @@ func informationPackagesListUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "information-packages list --limit 1 --offset 1")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "packages list --limit 1 --offset 1")
 }
 
-func informationPackagesShowUsage() {
+func packagesShowUsage() {
 	// Header with flags
-	fmt.Fprintf(os.Stderr, "%s [flags] information-packages show", os.Args[0])
+	fmt.Fprintf(os.Stderr, "%s [flags] packages show", os.Args[0])
 	fmt.Fprint(os.Stderr, " -uuid STRING")
 	fmt.Fprintln(os.Stderr)
 
@@ -259,16 +258,16 @@ func informationPackagesShowUsage() {
 	fmt.Fprintln(os.Stderr, `Show implements show.`)
 
 	// Flags list
-	fmt.Fprintln(os.Stderr, `    -uuid STRING: Information package UUID`)
+	fmt.Fprintln(os.Stderr, `    -uuid STRING: Package UUID`)
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "information-packages show --uuid \"d1845cb6-a5ea-474a-9ab8-26f9bcd919f5\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "packages show --uuid \"d1845cb6-a5ea-474a-9ab8-26f9bcd919f5\"")
 }
 
-func informationPackagesUploadUsage() {
+func packagesUploadUsage() {
 	// Header with flags
-	fmt.Fprintf(os.Stderr, "%s [flags] information-packages upload", os.Args[0])
+	fmt.Fprintf(os.Stderr, "%s [flags] packages upload", os.Args[0])
 	fmt.Fprint(os.Stderr, " -content-type STRING")
 	fmt.Fprint(os.Stderr, " -stream STRING")
 	fmt.Fprintln(os.Stderr)
@@ -283,12 +282,12 @@ func informationPackagesUploadUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "information-packages upload --content-type \"abc123\" --stream \"goa.png\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "packages upload --content-type \"abc123\" --stream \"goa.png\"")
 }
 
-func informationPackagesUpdateUsage() {
+func packagesUpdateUsage() {
 	// Header with flags
-	fmt.Fprintf(os.Stderr, "%s [flags] information-packages update", os.Args[0])
+	fmt.Fprintf(os.Stderr, "%s [flags] packages update", os.Args[0])
 	fmt.Fprint(os.Stderr, " -uuid STRING")
 	fmt.Fprint(os.Stderr, " -kind STRING")
 	fmt.Fprint(os.Stderr, " -path STRING")
@@ -299,10 +298,10 @@ func informationPackagesUpdateUsage() {
 
 	// Description
 	fmt.Fprintln(os.Stderr)
-	fmt.Fprintln(os.Stderr, `Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.`)
+	fmt.Fprintln(os.Stderr, `Upload exactly one file to update a package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.`)
 
 	// Flags list
-	fmt.Fprintln(os.Stderr, `    -uuid STRING: Information package UUID`)
+	fmt.Fprintln(os.Stderr, `    -uuid STRING: Package UUID`)
 	fmt.Fprintln(os.Stderr, `    -kind STRING: `)
 	fmt.Fprintln(os.Stderr, `    -path STRING: `)
 	fmt.Fprintln(os.Stderr, `    -version STRING: `)
@@ -311,12 +310,12 @@ func informationPackagesUpdateUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "information-packages update --uuid \"d1845cb6-a5ea-474a-9ab8-26f9bcd919f5\" --kind \"add-metadata\" --path \"abc123\" --version \"abc123\" --content-type \"abc123\" --stream \"goa.png\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "packages update --uuid \"d1845cb6-a5ea-474a-9ab8-26f9bcd919f5\" --kind \"add-metadata\" --path \"abc123\" --version \"abc123\" --content-type \"abc123\" --stream \"goa.png\"")
 }
 
-func informationPackagesDownloadUsage() {
+func packagesDownloadUsage() {
 	// Header with flags
-	fmt.Fprintf(os.Stderr, "%s [flags] information-packages download", os.Args[0])
+	fmt.Fprintf(os.Stderr, "%s [flags] packages download", os.Args[0])
 	fmt.Fprint(os.Stderr, " -uuid STRING")
 	fmt.Fprint(os.Stderr, " -version STRING")
 	fmt.Fprint(os.Stderr, " -path STRING")
@@ -327,18 +326,18 @@ func informationPackagesDownloadUsage() {
 	fmt.Fprintln(os.Stderr, `Download a ZIP, or one file when path is supplied. Paths are relative to the selected logical version or full OCFL object, without the ZIP root directory.`)
 
 	// Flags list
-	fmt.Fprintln(os.Stderr, `    -uuid STRING: Information package UUID`)
+	fmt.Fprintln(os.Stderr, `    -uuid STRING: Package UUID`)
 	fmt.Fprintln(os.Stderr, `    -version STRING: `)
 	fmt.Fprintln(os.Stderr, `    -path STRING: `)
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "information-packages download --uuid \"d1845cb6-a5ea-474a-9ab8-26f9bcd919f5\" --version \"abc123\" --path \"abc123\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "packages download --uuid \"d1845cb6-a5ea-474a-9ab8-26f9bcd919f5\" --version \"abc123\" --path \"abc123\"")
 }
 
-func informationPackagesVersionsUsage() {
+func packagesVersionsUsage() {
 	// Header with flags
-	fmt.Fprintf(os.Stderr, "%s [flags] information-packages versions", os.Args[0])
+	fmt.Fprintf(os.Stderr, "%s [flags] packages versions", os.Args[0])
 	fmt.Fprint(os.Stderr, " -uuid STRING")
 	fmt.Fprintln(os.Stderr)
 
@@ -347,16 +346,16 @@ func informationPackagesVersionsUsage() {
 	fmt.Fprintln(os.Stderr, `Versions implements versions.`)
 
 	// Flags list
-	fmt.Fprintln(os.Stderr, `    -uuid STRING: Information package UUID`)
+	fmt.Fprintln(os.Stderr, `    -uuid STRING: Package UUID`)
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "information-packages versions --uuid \"d1845cb6-a5ea-474a-9ab8-26f9bcd919f5\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "packages versions --uuid \"d1845cb6-a5ea-474a-9ab8-26f9bcd919f5\"")
 }
 
-func informationPackagesFilesUsage() {
+func packagesFilesUsage() {
 	// Header with flags
-	fmt.Fprintf(os.Stderr, "%s [flags] information-packages files", os.Args[0])
+	fmt.Fprintf(os.Stderr, "%s [flags] packages files", os.Args[0])
 	fmt.Fprint(os.Stderr, " -uuid STRING")
 	fmt.Fprint(os.Stderr, " -version STRING")
 	fmt.Fprintln(os.Stderr)
@@ -366,17 +365,17 @@ func informationPackagesFilesUsage() {
 	fmt.Fprintln(os.Stderr, `List file paths relative to the download root. Omit version for the full stored OCFL object; select vN for its logical files. This is a structure listing, not content fixity verification.`)
 
 	// Flags list
-	fmt.Fprintln(os.Stderr, `    -uuid STRING: Information package UUID`)
+	fmt.Fprintln(os.Stderr, `    -uuid STRING: Package UUID`)
 	fmt.Fprintln(os.Stderr, `    -version STRING: `)
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "information-packages files --uuid \"d1845cb6-a5ea-474a-9ab8-26f9bcd919f5\" --version \"abc123\"")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "packages files --uuid \"d1845cb6-a5ea-474a-9ab8-26f9bcd919f5\" --version \"abc123\"")
 }
 
-func informationPackagesMonitorUsage() {
+func packagesMonitorUsage() {
 	// Header with flags
-	fmt.Fprintf(os.Stderr, "%s [flags] information-packages monitor", os.Args[0])
+	fmt.Fprintf(os.Stderr, "%s [flags] packages monitor", os.Args[0])
 	fmt.Fprintln(os.Stderr)
 
 	// Description
@@ -387,5 +386,5 @@ func informationPackagesMonitorUsage() {
 
 	fmt.Fprintln(os.Stderr)
 	fmt.Fprintln(os.Stderr, "Example:")
-	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "information-packages monitor")
+	fmt.Fprintf(os.Stderr, "    %s %s\n", os.Args[0], "packages monitor")
 }

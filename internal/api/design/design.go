@@ -15,13 +15,13 @@ var _ = API("provenant", func() {
 	Meta("openapi:versions", "3.0")
 	Randomizer(expr.NewDeterministicRandomizer())
 	Server("provenant", func() {
-		Services("information_packages")
+		Services("packages")
 		Host("localhost", func() { URI("http://localhost:9000") })
 	})
 })
 
-var InformationPackage = ResultType("application/vnd.provenant.information-package", func() {
-	AttributeUUID("uuid", "Information package UUID")
+var PackageResult = ResultType("application/vnd.provenant.package", func() {
+	AttributeUUID("uuid", "Package UUID")
 	Attribute("name", String)
 	Attribute("status", String, func() { Enum(enums.StatusInterfaces()...) })
 	Attribute("created_at", String, func() { Format(FormatDateTime) })
@@ -52,37 +52,37 @@ var Page = ResultType("application/vnd.provenant.page", func() {
 	Required("limit", "offset", "total")
 })
 
-var InformationPackageEvent = Type("InformationPackageEvent", func() {
+var PackageEvent = Type("PackageEvent", func() {
 	OneOf("value", func() {
 		Attribute("ping_event", PingEvent)
-		Attribute("information_package_created_event", InformationPackageCreatedEvent)
-		Attribute("information_package_updated_event", InformationPackageUpdatedEvent)
+		Attribute("package_created_event", PackageCreatedEvent)
+		Attribute("package_updated_event", PackageUpdatedEvent)
 	})
 })
 
 var (
-	PingEvent                      = Type("PingEvent", func() { Attribute("message", String) })
-	InformationPackageCreatedEvent = Type("InformationPackageCreatedEvent", func() {
-		AttributeUUID("uuid", "Information package UUID")
-		Attribute("item", InformationPackage)
+	PingEvent           = Type("PingEvent", func() { Attribute("message", String) })
+	PackageCreatedEvent = Type("PackageCreatedEvent", func() {
+		AttributeUUID("uuid", "Package UUID")
+		Attribute("item", PackageResult)
 		Required("uuid", "item")
 	})
 )
 
-var InformationPackageUpdatedEvent = Type("InformationPackageUpdatedEvent", func() {
-	AttributeUUID("uuid", "Information package UUID")
-	Attribute("item", InformationPackage)
+var PackageUpdatedEvent = Type("PackageUpdatedEvent", func() {
+	AttributeUUID("uuid", "Package UUID")
+	Attribute("item", PackageResult)
 	Required("uuid", "item")
 })
 
-var _ = Service("information_packages", func() {
+var _ = Service("packages", func() {
 	Error("not_found", ErrorResult)
 	Error("not_valid", ErrorResult)
 	Error("not_ready", ErrorResult)
 	Error("unavailable", ErrorResult)
 	Error("internal_error", ErrorResult)
 	HTTP(func() {
-		Path("/information-packages")
+		Path("/packages")
 		Response("not_found", StatusNotFound)
 		Response("not_valid", StatusBadRequest)
 		Response("not_ready", StatusConflict)
@@ -92,15 +92,15 @@ var _ = Service("information_packages", func() {
 	Method("list", func() {
 		Payload(func() { Attribute("limit", Int); Attribute("offset", Int) })
 		Result(func() {
-			Attribute("items", CollectionOf(InformationPackage))
+			Attribute("items", CollectionOf(PackageResult))
 			Attribute("page", Page)
 			Required("items", "page")
 		})
 		HTTP(func() { GET(""); Param("limit"); Param("offset"); Response(StatusOK) })
 	})
 	Method("show", func() {
-		Payload(func() { AttributeUUID("uuid", "Information package UUID"); Required("uuid") })
-		Result(InformationPackage)
+		Payload(func() { AttributeUUID("uuid", "Package UUID"); Required("uuid") })
+		Result(PackageResult)
 		HTTP(func() { GET("/{uuid}"); Response(StatusOK) })
 	})
 	Method("upload", func() {
@@ -109,7 +109,7 @@ var _ = Service("information_packages", func() {
 
 			Required("content_type")
 		})
-		Result(func() { AttributeUUID("uuid", "Information package UUID"); Required("uuid") })
+		Result(func() { AttributeUUID("uuid", "Package UUID"); Required("uuid") })
 		HTTP(func() {
 			POST("/upload")
 			Header("content_type:Content-Type")
@@ -119,10 +119,10 @@ var _ = Service("information_packages", func() {
 	})
 	Method("update", func() {
 		Description(
-			"Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.",
+			"Upload exactly one file to update a package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.",
 		)
 		Payload(func() {
-			AttributeUUID("uuid", "Information package UUID")
+			AttributeUUID("uuid", "Package UUID")
 			Attribute(
 				"kind",
 				String,
@@ -139,7 +139,7 @@ var _ = Service("information_packages", func() {
 			Attribute("content_type", String, "Multipart content type with boundary")
 			Required("uuid", "kind", "version", "content_type")
 		})
-		Result(func() { AttributeUUID("uuid", "Information package UUID"); Required("uuid") })
+		Result(func() { AttributeUUID("uuid", "Package UUID"); Required("uuid") })
 		HTTP(func() {
 			POST("/{uuid}/update")
 			Param("kind")
@@ -155,7 +155,7 @@ var _ = Service("information_packages", func() {
 			"Download a ZIP, or one file when path is supplied. Paths are relative to the selected logical version or full OCFL object, without the ZIP root directory.",
 		)
 		Payload(func() {
-			AttributeUUID("uuid", "Information package UUID")
+			AttributeUUID("uuid", "Package UUID")
 			Attribute("version", String)
 			Attribute("path", String, "Relative file path; omit to download the whole view")
 			Required("uuid")
@@ -177,7 +177,7 @@ var _ = Service("information_packages", func() {
 		})
 	})
 	Method("versions", func() {
-		Payload(func() { AttributeUUID("uuid", "Information package UUID"); Required("uuid") })
+		Payload(func() { AttributeUUID("uuid", "Package UUID"); Required("uuid") })
 		Result(ArrayOf(OCFLVersion))
 		HTTP(func() { GET("/{uuid}/versions"); Response(StatusOK) })
 	})
@@ -186,7 +186,7 @@ var _ = Service("information_packages", func() {
 			"List file paths relative to the download root. Omit version for the full stored OCFL object; select vN for its logical files. This is a structure listing, not content fixity verification.",
 		)
 		Payload(func() {
-			AttributeUUID("uuid", "Information package UUID")
+			AttributeUUID("uuid", "Package UUID")
 			Attribute("version", String, "Concrete OCFL version, such as v1")
 			Required("uuid")
 		})
@@ -204,7 +204,7 @@ var _ = Service("information_packages", func() {
 		HTTP(func() { GET("/{uuid}/files"); Param("version"); Response(StatusOK) })
 	})
 	Method("monitor", func() {
-		StreamingResult(InformationPackageEvent)
+		StreamingResult(PackageEvent)
 		HTTP(func() { GET("/monitor"); ServerSentEvents(); Response(StatusOK) })
 	})
 })

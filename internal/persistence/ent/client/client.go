@@ -17,7 +17,7 @@ import (
 	"github.com/jraddaoui/provenant/internal/enums"
 	"github.com/jraddaoui/provenant/internal/persistence"
 	"github.com/jraddaoui/provenant/internal/persistence/ent/db"
-	"github.com/jraddaoui/provenant/internal/persistence/ent/db/informationpackage"
+	"github.com/jraddaoui/provenant/internal/persistence/ent/db/packagerecord"
 )
 
 type client struct{ ent *db.Client }
@@ -39,8 +39,8 @@ func dbError(err error) error {
 	}
 }
 
-func convert(a *db.InformationPackage) *persistence.InformationPackage {
-	return &persistence.InformationPackage{
+func convert(a *db.PackageRecord) *persistence.Package {
+	return &persistence.Package{
 		UUID:            a.UUID,
 		Name:            a.Name,
 		Status:          a.Status,
@@ -60,12 +60,12 @@ func convert(a *db.InformationPackage) *persistence.InformationPackage {
 	}
 }
 
-func (c *client) Create(ctx context.Context, a *persistence.InformationPackage) error {
+func (c *client) Create(ctx context.Context, a *persistence.Package) error {
 	if a.UUID == uuid.Nil || a.Name == "" {
 		return persistence.ErrNotValid
 	}
 	now := time.Now().UTC().Truncate(time.Second)
-	row, err := c.ent.InformationPackage.Create().SetUUID(a.UUID).SetName(a.Name).
+	row, err := c.ent.PackageRecord.Create().SetUUID(a.UUID).SetName(a.Name).
 		SetSourceKey(a.SourceKey).
 		SetSourceSize(a.SourceSize).SetSourceSha256(a.SourceSHA256).SetObjectID("urn:uuid:" + a.UUID.String()).
 		SetStatus(enums.StatusQueued).SetCreatedAt(now).SetUpdatedAt(now).Save(ctx)
@@ -76,8 +76,8 @@ func (c *client) Create(ctx context.Context, a *persistence.InformationPackage) 
 	return nil
 }
 
-func (c *client) Read(ctx context.Context, id uuid.UUID) (*persistence.InformationPackage, error) {
-	a, err := c.ent.InformationPackage.Query().Where(informationpackage.UUID(id)).Only(ctx)
+func (c *client) Read(ctx context.Context, id uuid.UUID) (*persistence.Package, error) {
+	a, err := c.ent.PackageRecord.Query().Where(packagerecord.UUID(id)).Only(ctx)
 	if err != nil {
 		return nil, dbError(err)
 	}
@@ -87,19 +87,19 @@ func (c *client) Read(ctx context.Context, id uuid.UUID) (*persistence.Informati
 func (c *client) List(
 	ctx context.Context,
 	limit, offset int,
-) ([]*persistence.InformationPackage, *persistence.PageResult, error) {
+) ([]*persistence.Package, *persistence.PageResult, error) {
 	limit, offset = persistence.Page(limit, offset)
 	tx, err := c.ent.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {
 		return nil, nil, err
 	}
 	defer func() { _ = tx.Rollback() }() // Read-only transaction; safe after commit.
-	total, err := tx.InformationPackage.Query().Count(ctx)
+	total, err := tx.PackageRecord.Query().Count(ctx)
 	if err != nil {
 		return nil, nil, err
 	}
-	rows, err := tx.InformationPackage.Query().
-		Order(db.Desc(informationpackage.FieldID)).
+	rows, err := tx.PackageRecord.Query().
+		Order(db.Desc(packagerecord.FieldID)).
 		Limit(limit).
 		Offset(offset).
 		All(ctx)
@@ -109,7 +109,7 @@ func (c *client) List(
 	if err := tx.Commit(); err != nil {
 		return nil, nil, err
 	}
-	items := make([]*persistence.InformationPackage, 0, len(rows))
+	items := make([]*persistence.Package, 0, len(rows))
 	for _, row := range rows {
 		items = append(items, convert(row))
 	}
@@ -121,12 +121,12 @@ func (c *client) Update(
 	id uuid.UUID,
 	status enums.Status,
 	failure string,
-) (*persistence.InformationPackage, error) {
+) (*persistence.Package, error) {
 	if status != enums.StatusProcessing && status != enums.StatusError && status != enums.StatusCanceled {
 		return nil, persistence.ErrNotValid
 	}
-	_, err := c.ent.InformationPackage.Update().
-		Where(informationpackage.UUID(id), informationpackage.UpdateIDEQ(""), informationpackage.StatusIn(enums.StatusQueued, enums.StatusProcessing)).
+	_, err := c.ent.PackageRecord.Update().
+		Where(packagerecord.UUID(id), packagerecord.UpdateIDEQ(""), packagerecord.StatusIn(enums.StatusQueued, enums.StatusProcessing)).
 		SetStatus(status).
 		SetFailure(bounded(failure)).
 		Save(ctx)
@@ -148,8 +148,8 @@ func (c *client) Expect(ctx context.Context, id uuid.UUID, digest, path string) 
 	if len(digest) != 128 || path == "" {
 		return persistence.ErrNotValid
 	}
-	_, err := c.ent.InformationPackage.Update().
-		Where(informationpackage.UUID(id), informationpackage.UpdateIDEQ(""), informationpackage.ExpectedDigestEQ(""), informationpackage.StatusIn(enums.StatusQueued, enums.StatusProcessing)).
+	_, err := c.ent.PackageRecord.Update().
+		Where(packagerecord.UUID(id), packagerecord.UpdateIDEQ(""), packagerecord.ExpectedDigestEQ(""), packagerecord.StatusIn(enums.StatusQueued, enums.StatusProcessing)).
 		SetExpectedDigest(digest).
 		SetObjectPath(path).
 		Save(ctx)
@@ -166,12 +166,12 @@ func (c *client) Expect(ctx context.Context, id uuid.UUID, digest, path string) 
 	return nil
 }
 
-func (c *client) Finalize(ctx context.Context, id uuid.UUID, digest string) (*persistence.InformationPackage, error) {
+func (c *client) Finalize(ctx context.Context, id uuid.UUID, digest string) (*persistence.Package, error) {
 	if len(digest) != 128 {
 		return nil, persistence.ErrNotValid
 	}
-	_, err := c.ent.InformationPackage.Update().
-		Where(informationpackage.UUID(id), informationpackage.UpdateIDEQ(""), informationpackage.ExpectedDigestEQ(digest), informationpackage.ObjectPathNEQ(""), informationpackage.StatusIn(enums.StatusQueued, enums.StatusProcessing)).
+	_, err := c.ent.PackageRecord.Update().
+		Where(packagerecord.UUID(id), packagerecord.UpdateIDEQ(""), packagerecord.ExpectedDigestEQ(digest), packagerecord.ObjectPathNEQ(""), packagerecord.StatusIn(enums.StatusQueued, enums.StatusProcessing)).
 		SetInventoryDigest(digest).
 		SetVersion("v1").
 		SetStatus(enums.StatusCompleted).
@@ -191,29 +191,29 @@ func (c *client) Finalize(ctx context.Context, id uuid.UUID, digest string) (*pe
 }
 
 func (c *client) Cleanup(ctx context.Context, id uuid.UUID, warning string) error {
-	_, err := c.ent.InformationPackage.Update().
-		Where(informationpackage.UUID(id)).
+	_, err := c.ent.PackageRecord.Update().
+		Where(packagerecord.UUID(id)).
 		SetCleanupWarning(bounded(warning)).
 		Save(ctx)
 	return dbError(err)
 }
 
 func (c *client) Delete(ctx context.Context, id uuid.UUID) error {
-	_, err := c.ent.InformationPackage.Delete().Where(informationpackage.UUID(id)).Exec(ctx)
+	_, err := c.ent.PackageRecord.Delete().Where(packagerecord.UUID(id)).Exec(ctx)
 	return dbError(err)
 }
 
-func (c *client) Active(ctx context.Context, limit, offset int) ([]*persistence.InformationPackage, error) {
-	rows, err := c.ent.InformationPackage.Query().
-		Where(informationpackage.StatusIn(enums.StatusQueued, enums.StatusProcessing)).
-		Order(db.Asc(informationpackage.FieldID)).
+func (c *client) Active(ctx context.Context, limit, offset int) ([]*persistence.Package, error) {
+	rows, err := c.ent.PackageRecord.Query().
+		Where(packagerecord.StatusIn(enums.StatusQueued, enums.StatusProcessing)).
+		Order(db.Asc(packagerecord.FieldID)).
 		Limit(limit).
 		Offset(offset).
 		All(ctx)
 	if err != nil {
 		return nil, dbError(err)
 	}
-	items := make([]*persistence.InformationPackage, 0, len(rows))
+	items := make([]*persistence.Package, 0, len(rows))
 	for _, row := range rows {
 		items = append(items, convert(row))
 	}

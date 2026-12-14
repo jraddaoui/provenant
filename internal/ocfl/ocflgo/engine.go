@@ -79,7 +79,7 @@ func (Engine) Create(ctx context.Context, r ocfl.CreateRequest) (ocfl.Created, e
 		return result, err
 	}
 	err = update.Finalize(
-		"Create information package",
+		"Create package",
 		lib.User{Name: r.Agent, Address: "https://github.com/jraddaoui/provenant"},
 		lib.FinalizeWithVersionCreated(r.Created),
 		lib.FinalizeWithOCFLSpec(lib.Spec("1.1")),

@@ -45,9 +45,7 @@ it.each([
     const alert = wrapper.get('[role="alert"]');
     expect(alert.find("a").exists()).toBe(showAdvice);
     if (showAdvice) {
-      expect(alert.get("a").attributes("href")).toBe(
-        "/information-packages/one",
-      );
+      expect(alert.get("a").attributes("href")).toBe("/packages/one");
     } else {
       expect(alert.text()).toBe(
         status === 400

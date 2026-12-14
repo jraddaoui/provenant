@@ -76,7 +76,7 @@ func TestLiveOCFLUpdates(t *testing.T) {
 	}
 	id := upload(ctx, t, base, "ocfl-update-acceptance.zip", archive.Bytes())
 	wait(ctx, t, base, id, "completed")
-	endpoint := base + "/information-packages/" + id
+	endpoint := base + "/packages/" + id
 	var createdAt time.Time
 	checkDates := func() {
 		t.Helper()
@@ -111,7 +111,7 @@ func TestLiveOCFLUpdates(t *testing.T) {
 			if row.UpdateRequest != nil {
 				// An idempotent retry must retain the successful version's date.
 				retried, err := entclient.New(conn).LockedUpdate(ctx, row.UUID, row.UpdateRequest.ID,
-					func(*persistence.InformationPackage) error { return nil })
+					func(*persistence.Package) error { return nil })
 				if err != nil || !retried.UpdatedAt.Equal(current.UpdatedAt) {
 					t.Fatalf("retry changed last-updated date: %+v, %v", retried, err)
 				}
@@ -281,7 +281,7 @@ func TestLiveOCFLUpdates(t *testing.T) {
 		defer conn.Close()
 		called := false
 		_, err = entclient.New(conn).
-			LockedUpdate(ctx, uuid.MustParse(id), firstUpdateID, func(*persistence.InformationPackage) error { called = true; return nil })
+			LockedUpdate(ctx, uuid.MustParse(id), firstUpdateID, func(*persistence.Package) error { called = true; return nil })
 		if !errors.Is(err, persistence.ErrConflict) || called {
 			t.Fatal("a delayed earlier update passed its database fence")
 		}

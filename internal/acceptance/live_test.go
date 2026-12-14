@@ -80,7 +80,7 @@ func upload(ctx context.Context, t *testing.T, base, name string, data []byte) s
 	f.Write(data)
 	w.Close()
 	var v item
-	json.Unmarshal(request(ctx, t, "POST", base+"/information-packages/upload", w.FormDataContentType(), &b, 202), &v)
+	json.Unmarshal(request(ctx, t, "POST", base+"/packages/upload", w.FormDataContentType(), &b, 202), &v)
 	if v.UUID == "" {
 		t.Fatal("missing UUID")
 	}
@@ -92,7 +92,7 @@ func wait(ctx context.Context, t *testing.T, base, id, want string) item {
 	deadline := time.Now().Add(90 * time.Second)
 	for time.Now().Before(deadline) {
 		var v item
-		json.Unmarshal(request(ctx, t, "GET", base+"/information-packages/"+id, "", nil, 200), &v)
+		json.Unmarshal(request(ctx, t, "GET", base+"/packages/"+id, "", nil, 200), &v)
 		if v.Status == "completed" || v.Status == "error" || v.Status == "canceled" {
 			if v.Status != want {
 				t.Fatalf("status %s want %s: %s", v.Status, want, v.Failure)
@@ -202,17 +202,17 @@ func TestLiveFormatsStorageAndDownloads(t *testing.T) {
 			if err != nil || !bytes.Equal(source, data) {
 				t.Fatalf("source archive changed: %v", err)
 			}
-			versions := request(ctx, t, "GET", base+"/information-packages/"+id+"/versions", "", nil, 200)
+			versions := request(ctx, t, "GET", base+"/packages/"+id+"/versions", "", nil, 200)
 			var vs []struct{ ID, Created string }
 			json.Unmarshal(versions, &vs)
 			if len(vs) != 1 || vs[0].ID != "v1" || vs[0].Created != a.CreatedAt {
 				t.Fatalf("wrong version metadata: %s", versions)
 			}
-			fullData := request(ctx, t, "GET", base+"/information-packages/"+id+"/download", "", nil, 200)
+			fullData := request(ctx, t, "GET", base+"/packages/"+id+"/download", "", nil, 200)
 			full := unpack(t, fullData)
 			snapshot := unpack(
 				t,
-				request(ctx, t, "GET", base+"/information-packages/"+id+"/download?version=v1", "", nil, 200),
+				request(ctx, t, "GET", base+"/packages/"+id+"/download?version=v1", "", nil, 200),
 			)
 			if len(snapshot) != len(payload) {
 				t.Fatalf("logical file count %d", len(snapshot))
@@ -270,8 +270,8 @@ func TestLiveFormatsStorageAndDownloads(t *testing.T) {
 				}
 				write(t, filepath.Join(filepath.Dir(dir), filepath.Base(dir)+"-rocfl.txt"), output)
 			}
-			request(ctx, t, "GET", base+"/information-packages/"+id+"/download?version=v2", "", nil, 404)
-			request(ctx, t, "GET", base+"/information-packages/"+id+"/download?version=latest", "", nil, 400)
+			request(ctx, t, "GET", base+"/packages/"+id+"/download?version=v2", "", nil, 404)
+			request(ctx, t, "GET", base+"/packages/"+id+"/download?version=latest", "", nil, 400)
 			write(t, filepath.Join(artifacts, id, "object.zip"), fullData)
 			t.Logf("%s: %s, exact source/full/version bytes and rocfl passed", name, id)
 		})
@@ -284,7 +284,7 @@ func TestLiveFormatsStorageAndDownloads(t *testing.T) {
 			}
 			id := upload(ctx, t, base, name, data)
 			wait(ctx, t, base, id, "error")
-			request(ctx, t, "GET", base+"/information-packages/"+id+"/download", "", nil, 409)
+			request(ctx, t, "GET", base+"/packages/"+id+"/download", "", nil, 409)
 		})
 	}
 	for name, data := range map[string][]byte{"unsupported.bin": []byte("not an archive"), "corrupt.zip": []byte("PK\x03\x04broken")} {

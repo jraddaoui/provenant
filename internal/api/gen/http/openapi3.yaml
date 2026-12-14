@@ -5,12 +5,12 @@ info:
 servers:
     - url: http://localhost:9000
 paths:
-    /information-packages:
+    /packages:
         get:
             tags:
-                - information_packages
-            summary: list information_packages
-            operationId: information_packages#list
+                - packages
+            summary: list packages
+            operationId: packages#list
             parameters:
                 - name: limit
                   in: query
@@ -83,20 +83,20 @@ paths:
                         application/vnd.goa.error:
                             schema:
                                 $ref: '#/components/schemas/Error'
-    /information-packages/{uuid}:
+    /packages/{uuid}:
         get:
             tags:
-                - information_packages
-            summary: show information_packages
-            operationId: information_packages#show
+                - packages
+            summary: show packages
+            operationId: packages#show
             parameters:
                 - name: uuid
                   in: path
-                  description: Information package UUID
+                  description: Package UUID
                   required: true
                   schema:
                     type: string
-                    description: Information package UUID
+                    description: Package UUID
                     example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                     format: uuid
                   example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
@@ -106,7 +106,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/ProvenantInformationPackage'
+                                $ref: '#/components/schemas/ProvenantPackage'
                             example:
                                 cleanup_warning: abc123
                                 created_at: "1970-01-01T00:00:01Z"
@@ -150,13 +150,13 @@ paths:
                         application/vnd.goa.error:
                             schema:
                                 $ref: '#/components/schemas/Error'
-    /information-packages/{uuid}/download:
+    /packages/{uuid}/download:
         get:
             tags:
-                - information_packages
-            summary: download information_packages
+                - packages
+            summary: download packages
             description: Download a ZIP, or one file when path is supplied. Paths are relative to the selected logical version or full OCFL object, without the ZIP root directory.
-            operationId: information_packages#download
+            operationId: packages#download
             parameters:
                 - name: version
                   in: query
@@ -176,11 +176,11 @@ paths:
                   example: abc123
                 - name: uuid
                   in: path
-                  description: Information package UUID
+                  description: Package UUID
                   required: true
                   schema:
                     type: string
-                    description: Information package UUID
+                    description: Package UUID
                     example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                     format: uuid
                   example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
@@ -233,13 +233,13 @@ paths:
                         application/vnd.goa.error:
                             schema:
                                 $ref: '#/components/schemas/Error'
-    /information-packages/{uuid}/files:
+    /packages/{uuid}/files:
         get:
             tags:
-                - information_packages
-            summary: files information_packages
+                - packages
+            summary: files packages
             description: List file paths relative to the download root. Omit version for the full stored OCFL object; select vN for its logical files. This is a structure listing, not content fixity verification.
-            operationId: information_packages#files
+            operationId: packages#files
             parameters:
                 - name: version
                   in: query
@@ -252,11 +252,11 @@ paths:
                   example: abc123
                 - name: uuid
                   in: path
-                  description: Information package UUID
+                  description: Package UUID
                   required: true
                   schema:
                     type: string
-                    description: Information package UUID
+                    description: Package UUID
                     example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                     format: uuid
                   example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
@@ -302,13 +302,13 @@ paths:
                         application/vnd.goa.error:
                             schema:
                                 $ref: '#/components/schemas/Error'
-    /information-packages/{uuid}/update:
+    /packages/{uuid}/update:
         post:
             tags:
-                - information_packages
-            summary: update information_packages
-            description: Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.
-            operationId: information_packages#update
+                - packages
+            summary: update packages
+            description: Upload exactly one file to update a package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.
+            operationId: packages#update
             parameters:
                 - name: kind
                   in: query
@@ -347,11 +347,11 @@ paths:
                   example: abc123
                 - name: uuid
                   in: path
-                  description: Information package UUID
+                  description: Package UUID
                   required: true
                   schema:
                     type: string
-                    description: Information package UUID
+                    description: Package UUID
                     example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                     format: uuid
                   example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
@@ -403,20 +403,20 @@ paths:
                         application/vnd.goa.error:
                             schema:
                                 $ref: '#/components/schemas/Error'
-    /information-packages/{uuid}/versions:
+    /packages/{uuid}/versions:
         get:
             tags:
-                - information_packages
-            summary: versions information_packages
-            operationId: information_packages#versions
+                - packages
+            summary: versions packages
+            operationId: packages#versions
             parameters:
                 - name: uuid
                   in: path
-                  description: Information package UUID
+                  description: Package UUID
                   required: true
                   schema:
                     type: string
-                    description: Information package UUID
+                    description: Package UUID
                     example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                     format: uuid
                   example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
@@ -465,22 +465,22 @@ paths:
                         application/vnd.goa.error:
                             schema:
                                 $ref: '#/components/schemas/Error'
-    /information-packages/monitor:
+    /packages/monitor:
         get:
             tags:
-                - information_packages
-            summary: monitor information_packages
-            operationId: information_packages#monitor
+                - packages
+            summary: monitor packages
+            operationId: packages#monitor
             responses:
                 "200":
                     description: OK response.
                     content:
                         text/event-stream:
                             schema:
-                                $ref: '#/components/schemas/InformationPackageEvent'
+                                $ref: '#/components/schemas/PackageEvent'
                             example:
                                 value:
-                                    type: information_package_created_event
+                                    type: package_created_event
                                     value:
                                         item:
                                             cleanup_warning: abc123
@@ -526,12 +526,12 @@ paths:
                         application/vnd.goa.error:
                             schema:
                                 $ref: '#/components/schemas/Error'
-    /information-packages/upload:
+    /packages/upload:
         post:
             tags:
-                - information_packages
-            summary: upload information_packages
-            operationId: information_packages#upload
+                - packages
+            summary: upload packages
+            operationId: packages#upload
             parameters:
                 - name: Content-Type
                   in: header
@@ -656,141 +656,11 @@ components:
                 - root
                 - files
                 - size
-        InformationPackageCreatedEvent:
-            type: object
-            properties:
-                item:
-                    $ref: '#/components/schemas/ProvenantInformationPackage'
-                uuid:
-                    type: string
-                    description: Information package UUID
-                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
-                    format: uuid
-            example:
-                item:
-                    cleanup_warning: abc123
-                    created_at: "1970-01-01T00:00:01Z"
-                    failure: abc123
-                    name: abc123
-                    object_id: abc123
-                    source_size: 1
-                    status: processing
-                    update_kind: abc123
-                    update_unchanged: false
-                    updated_at: "1970-01-01T00:00:01Z"
-                    uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
-                    version: abc123
-                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
-            required:
-                - uuid
-                - item
-        InformationPackageEvent:
-            type: object
-            properties:
-                value:
-                    type: object
-                    example:
-                        type: information_package_created_event
-                        value:
-                            item:
-                                cleanup_warning: abc123
-                                created_at: "1970-01-01T00:00:01Z"
-                                failure: abc123
-                                name: abc123
-                                object_id: abc123
-                                source_size: 1
-                                status: processing
-                                update_kind: abc123
-                                update_unchanged: false
-                                updated_at: "1970-01-01T00:00:01Z"
-                                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
-                                version: abc123
-                            uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
-                    anyOf:
-                        - type: object
-                          properties:
-                            type:
-                                type: string
-                                enum:
-                                    - ping_event
-                            value:
-                                $ref: '#/components/schemas/PingEvent'
-                          required:
-                            - type
-                            - value
-                        - type: object
-                          properties:
-                            type:
-                                type: string
-                                enum:
-                                    - information_package_created_event
-                            value:
-                                $ref: '#/components/schemas/InformationPackageCreatedEvent'
-                          required:
-                            - type
-                            - value
-                        - type: object
-                          properties:
-                            type:
-                                type: string
-                                enum:
-                                    - information_package_updated_event
-                            value:
-                                $ref: '#/components/schemas/InformationPackageUpdatedEvent'
-                          required:
-                            - type
-                            - value
-            example:
-                value:
-                    type: information_package_created_event
-                    value:
-                        item:
-                            cleanup_warning: abc123
-                            created_at: "1970-01-01T00:00:01Z"
-                            failure: abc123
-                            name: abc123
-                            object_id: abc123
-                            source_size: 1
-                            status: processing
-                            update_kind: abc123
-                            update_unchanged: false
-                            updated_at: "1970-01-01T00:00:01Z"
-                            uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
-                            version: abc123
-                        uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
-        InformationPackageUpdatedEvent:
-            type: object
-            properties:
-                item:
-                    $ref: '#/components/schemas/ProvenantInformationPackage'
-                uuid:
-                    type: string
-                    description: Information package UUID
-                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
-                    format: uuid
-            example:
-                item:
-                    cleanup_warning: abc123
-                    created_at: "1970-01-01T00:00:01Z"
-                    failure: abc123
-                    name: abc123
-                    object_id: abc123
-                    source_size: 1
-                    status: processing
-                    update_kind: abc123
-                    update_unchanged: false
-                    updated_at: "1970-01-01T00:00:01Z"
-                    uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
-                    version: abc123
-                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
-            required:
-                - uuid
-                - item
         ListResponseBody:
             type: object
             properties:
                 items:
-                    $ref: '#/components/schemas/ProvenantInformationPackageCollection'
+                    $ref: '#/components/schemas/ProvenantPackageCollection'
                 page:
                     $ref: '#/components/schemas/ProvenantPage'
             example:
@@ -830,6 +700,136 @@ components:
             required:
                 - id
                 - created
+        PackageCreatedEvent:
+            type: object
+            properties:
+                item:
+                    $ref: '#/components/schemas/ProvenantPackage'
+                uuid:
+                    type: string
+                    description: Package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+            example:
+                item:
+                    cleanup_warning: abc123
+                    created_at: "1970-01-01T00:00:01Z"
+                    failure: abc123
+                    name: abc123
+                    object_id: abc123
+                    source_size: 1
+                    status: processing
+                    update_kind: abc123
+                    update_unchanged: false
+                    updated_at: "1970-01-01T00:00:01Z"
+                    uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    version: abc123
+                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+            required:
+                - uuid
+                - item
+        PackageEvent:
+            type: object
+            properties:
+                value:
+                    type: object
+                    example:
+                        type: package_created_event
+                        value:
+                            item:
+                                cleanup_warning: abc123
+                                created_at: "1970-01-01T00:00:01Z"
+                                failure: abc123
+                                name: abc123
+                                object_id: abc123
+                                source_size: 1
+                                status: processing
+                                update_kind: abc123
+                                update_unchanged: false
+                                updated_at: "1970-01-01T00:00:01Z"
+                                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                                version: abc123
+                            uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    anyOf:
+                        - type: object
+                          properties:
+                            type:
+                                type: string
+                                enum:
+                                    - ping_event
+                            value:
+                                $ref: '#/components/schemas/PingEvent'
+                          required:
+                            - type
+                            - value
+                        - type: object
+                          properties:
+                            type:
+                                type: string
+                                enum:
+                                    - package_created_event
+                            value:
+                                $ref: '#/components/schemas/PackageCreatedEvent'
+                          required:
+                            - type
+                            - value
+                        - type: object
+                          properties:
+                            type:
+                                type: string
+                                enum:
+                                    - package_updated_event
+                            value:
+                                $ref: '#/components/schemas/PackageUpdatedEvent'
+                          required:
+                            - type
+                            - value
+            example:
+                value:
+                    type: package_created_event
+                    value:
+                        item:
+                            cleanup_warning: abc123
+                            created_at: "1970-01-01T00:00:01Z"
+                            failure: abc123
+                            name: abc123
+                            object_id: abc123
+                            source_size: 1
+                            status: processing
+                            update_kind: abc123
+                            update_unchanged: false
+                            updated_at: "1970-01-01T00:00:01Z"
+                            uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                            version: abc123
+                        uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+        PackageUpdatedEvent:
+            type: object
+            properties:
+                item:
+                    $ref: '#/components/schemas/ProvenantPackage'
+                uuid:
+                    type: string
+                    description: Package UUID
+                    example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    format: uuid
+            example:
+                item:
+                    cleanup_warning: abc123
+                    created_at: "1970-01-01T00:00:01Z"
+                    failure: abc123
+                    name: abc123
+                    object_id: abc123
+                    source_size: 1
+                    status: processing
+                    update_kind: abc123
+                    update_unchanged: false
+                    updated_at: "1970-01-01T00:00:01Z"
+                    uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+                    version: abc123
+                uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
+            required:
+                - uuid
+                - item
         PingEvent:
             type: object
             properties:
@@ -838,7 +838,7 @@ components:
                     example: abc123
             example:
                 message: abc123
-        ProvenantInformationPackage:
+        ProvenantPackage:
             type: object
             properties:
                 cleanup_warning:
@@ -886,7 +886,7 @@ components:
                     format: date-time
                 uuid:
                     type: string
-                    description: Information package UUID
+                    description: Package UUID
                     example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                     format: uuid
                 version:
@@ -912,10 +912,10 @@ components:
                 - created_at
                 - updated_at
                 - source_size
-        ProvenantInformationPackageCollection:
+        ProvenantPackageCollection:
             type: array
             items:
-                $ref: '#/components/schemas/ProvenantInformationPackage'
+                $ref: '#/components/schemas/ProvenantPackage'
             example:
                 - cleanup_warning: abc123
                   created_at: "1970-01-01T00:00:01Z"
@@ -957,7 +957,7 @@ components:
             properties:
                 uuid:
                     type: string
-                    description: Information package UUID
+                    description: Package UUID
                     example: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                     format: uuid
             example:
@@ -965,4 +965,4 @@ components:
             required:
                 - uuid
 tags:
-    - name: information_packages
+    - name: packages

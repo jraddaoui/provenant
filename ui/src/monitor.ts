@@ -1,8 +1,7 @@
 // Adapted from Enduro's monitor: no authorization or additional domain streams.
 // Events are invalidation hints. Database reads establish the displayed state.
-export type InformationPackageHint = {
-  type:
-    "information_package_created_event" | "information_package_updated_event";
+export type PackageHint = {
+  type: "package_created_event" | "package_updated_event";
   uuid: string;
 };
 
@@ -10,14 +9,14 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object";
 }
 
-export function parseMonitorEvent(raw: string): InformationPackageHint | null {
+export function parseMonitorEvent(raw: string): PackageHint | null {
   try {
     const body: unknown = JSON.parse(raw);
     if (!isObject(body) || !isObject(body.value)) return null;
     const event = body.value;
     if (
-      event.type !== "information_package_created_event" &&
-      event.type !== "information_package_updated_event"
+      event.type !== "package_created_event" &&
+      event.type !== "package_updated_event"
     )
       return null;
     if (
@@ -40,7 +39,7 @@ export class MonitorConnection {
 
   constructor(
     private base: string,
-    private changed: (hint: InformationPackageHint) => void,
+    private changed: (hint: PackageHint) => void,
     private opened: () => void,
     private disconnected: () => void = () => {},
   ) {}
@@ -48,9 +47,7 @@ export class MonitorConnection {
   dial() {
     if (this.closed || this.source) return;
     try {
-      const source = new EventSource(
-        this.base + "/information-packages/monitor",
-      );
+      const source = new EventSource(this.base + "/packages/monitor");
       this.source = source;
       source.onopen = () => {
         this.attempts = 0;

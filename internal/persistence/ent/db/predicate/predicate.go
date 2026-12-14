@@ -6,5 +6,5 @@ import (
 	"entgo.io/ent/dialect/sql"
 )
 
-// InformationPackage is the predicate function for informationpackage builders.
-type InformationPackage func(*sql.Selector)
+// PackageRecord is the predicate function for packagerecord builders.
+type PackageRecord func(*sql.Selector)

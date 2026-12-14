@@ -5,7 +5,7 @@ import { client } from "@/client";
 import Download from "@/components/Download.vue";
 
 vi.mock("@/client", () => ({
-  client: { informationPackagesVersions: vi.fn() },
+  client: { packagesVersions: vi.fn() },
   getPath: () => "/api",
   errorMessage: async () => "Could not load versions",
 }));
@@ -19,7 +19,7 @@ it("keeps unfinished objects disabled without inventing versions", () => {
 });
 
 it("links full history and every inventory version as native downloads", async () => {
-  vi.mocked(client.informationPackagesVersions).mockResolvedValue([
+  vi.mocked(client.packagesVersions).mockResolvedValue([
     { id: "v2", created: new Date() },
     { id: "v1", created: new Date() },
   ]);
@@ -31,13 +31,10 @@ it("links full history and every inventory version as native downloads", async (
   );
   await fireEvent.click(screen.getByRole("button", { name: "Download" }));
   expect(
-    screen
-      .getByText("Full information package (OCFL)")
-      .closest("a")
-      ?.getAttribute("href"),
-  ).toBe("/api/information-packages/one/download");
+    screen.getByText("Full package (OCFL)").closest("a")?.getAttribute("href"),
+  ).toBe("/api/packages/one/download");
   expect(screen.getByText("Version 2 content").getAttribute("href")).toBe(
-    "/api/information-packages/one/download?version=v2",
+    "/api/packages/one/download?version=v2",
   );
   expect(screen.getByText("Version 1 content")).toBeTruthy();
 });

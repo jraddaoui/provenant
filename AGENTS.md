@@ -3,7 +3,7 @@
 
 # Provenant
 
-Prototype workflows for information packages. Read README.md and
+Prototype workflows for packages. Read README.md and
 docs/architecture.md for scope and operation. Planning and research live outside
 this project; do not record prompts, session history or activity diaries here.
 

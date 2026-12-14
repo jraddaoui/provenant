@@ -8,11 +8,11 @@ import OCFLObjectSize from "@/components/OCFLObjectSize.vue";
 import type { FilesResponseBody } from "@/openapi-generator";
 
 vi.mock("@/client", () => ({
-  client: { informationPackagesFiles: vi.fn() },
+  client: { packagesFiles: vi.fn() },
 }));
 
 beforeEach(() => {
-  vi.mocked(client.informationPackagesFiles)
+  vi.mocked(client.packagesFiles)
     .mockReset()
     .mockResolvedValue({ root: "object", files: [], size: 2048 });
 });
@@ -23,7 +23,7 @@ it("shows the full object's human-readable size with its exact byte count", asyn
   });
   expect(await screen.findByText("2 KB")).toBeTruthy();
   expect(screen.getByTitle("2,048 bytes")).toBeTruthy();
-  expect(client.informationPackagesFiles).toHaveBeenCalledWith(
+  expect(client.packagesFiles).toHaveBeenCalledWith(
     { uuid: "one" },
     expect.anything(),
   );
@@ -33,10 +33,10 @@ it("waits for completion and refreshes the total when the current version change
   const { rerender } = render(OCFLObjectSize, {
     props: { uuid: "one", status: "processing", version: "v1" },
   });
-  expect(client.informationPackagesFiles).not.toHaveBeenCalled();
+  expect(client.packagesFiles).not.toHaveBeenCalled();
   await rerender({ status: "completed" });
   await screen.findByText("2 KB");
-  vi.mocked(client.informationPackagesFiles).mockResolvedValueOnce({
+  vi.mocked(client.packagesFiles).mockResolvedValueOnce({
     root: "object",
     files: [],
     size: 4096,
@@ -45,21 +45,19 @@ it("waits for completion and refreshes the total when the current version change
   await screen.findByText("4 KB");
   await rerender({ status: "processing" });
   expect(screen.queryByText("4 KB")).toBeNull();
-  expect(client.informationPackagesFiles).toHaveBeenCalledTimes(2);
+  expect(client.packagesFiles).toHaveBeenCalledTimes(2);
 });
 
 it("ignores a previous object's late response and displays a real zero total", async () => {
   let resolve!: (value: FilesResponseBody) => void;
-  vi.mocked(client.informationPackagesFiles).mockImplementationOnce(
+  vi.mocked(client.packagesFiles).mockImplementationOnce(
     () => new Promise((done) => (resolve = done)),
   );
   const { rerender } = render(OCFLObjectSize, {
     props: { uuid: "one", status: "completed", version: "v1" },
   });
-  await waitFor(() =>
-    expect(client.informationPackagesFiles).toHaveBeenCalled(),
-  );
-  vi.mocked(client.informationPackagesFiles).mockResolvedValueOnce({
+  await waitFor(() => expect(client.packagesFiles).toHaveBeenCalled());
+  vi.mocked(client.packagesFiles).mockResolvedValueOnce({
     root: "object",
     files: [],
     size: 0,
@@ -73,9 +71,7 @@ it("ignores a previous object's late response and displays a real zero total", a
 });
 
 it("offers a retry instead of displaying a failed lookup as zero", async () => {
-  vi.mocked(client.informationPackagesFiles).mockRejectedValueOnce(
-    new Error("offline"),
-  );
+  vi.mocked(client.packagesFiles).mockRejectedValueOnce(new Error("offline"));
   render(OCFLObjectSize, {
     props: { uuid: "one", status: "completed", version: "v1" },
   });

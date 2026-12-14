@@ -34,8 +34,8 @@ import (
 	"github.com/jraddaoui/provenant/internal/config"
 	"github.com/jraddaoui/provenant/internal/db"
 	"github.com/jraddaoui/provenant/internal/event"
-	"github.com/jraddaoui/provenant/internal/informationpackage"
 	"github.com/jraddaoui/provenant/internal/ocfl/ocflgo"
+	"github.com/jraddaoui/provenant/internal/packages"
 	"github.com/jraddaoui/provenant/internal/persistence/ent/client"
 	"github.com/jraddaoui/provenant/internal/storage"
 	"github.com/jraddaoui/provenant/internal/temporal"
@@ -116,7 +116,7 @@ func serve(file string) error {
 		noop.NewTracerProvider(),
 		cfg.Event.RedisAddress,
 		cfg.Event.RedisChannel,
-		&informationpackage.EventSerializer{},
+		&packages.EventSerializer{},
 	)
 	if err != nil {
 		return err
@@ -190,9 +190,9 @@ func serve(file string) error {
 		return err
 	}
 	defer sessionWorker.Stop()
-	svc := &informationpackage.Service{
+	svc := &packages.Service{
 		Persistence: persistence,
-		Source:      informationpackage.Bucket{Bucket: source, Prefix: store.SourcePrefix()},
+		Source:      packages.Bucket{Bucket: source, Prefix: store.SourcePrefix()},
 		Storage:     store, OCFL: engine,
 		Events:    events,
 		Logger:    logger,
@@ -233,7 +233,7 @@ func serve(file string) error {
 		defer ticker.Stop()
 		for {
 			if err := svc.Reconcile(ctx); err != nil && !errors.Is(err, context.Canceled) {
-				logger.Error(err, "InformationPackage reconciliation")
+				logger.Error(err, "Package reconciliation")
 			}
 			select {
 			case <-ctx.Done():

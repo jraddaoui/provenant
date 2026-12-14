@@ -14,7 +14,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jraddaoui/provenant/internal/enums"
 	"github.com/jraddaoui/provenant/internal/persistence"
-	"github.com/jraddaoui/provenant/internal/persistence/ent/db/informationpackage"
+	"github.com/jraddaoui/provenant/internal/persistence/ent/db/packagerecord"
 	"github.com/jraddaoui/provenant/internal/persistence/ent/db/predicate"
 )
 
@@ -27,11 +27,11 @@ const (
 	OpUpdateOne = ent.OpUpdateOne
 
 	// Node types.
-	TypeInformationPackage = "InformationPackage"
+	TypePackageRecord = "PackageRecord"
 )
 
-// InformationPackageMutation represents an operation that mutates the InformationPackage nodes in the graph.
-type InformationPackageMutation struct {
+// PackageRecordMutation represents an operation that mutates the PackageRecord nodes in the graph.
+type PackageRecordMutation struct {
 	config
 	op               Op
 	typ              string
@@ -56,21 +56,21 @@ type InformationPackageMutation struct {
 	update_request   **persistence.ObjectUpdate
 	clearedFields    map[string]struct{}
 	done             bool
-	oldValue         func(context.Context) (*InformationPackage, error)
-	predicates       []predicate.InformationPackage
+	oldValue         func(context.Context) (*PackageRecord, error)
+	predicates       []predicate.PackageRecord
 }
 
-var _ ent.Mutation = (*InformationPackageMutation)(nil)
+var _ ent.Mutation = (*PackageRecordMutation)(nil)
 
-// informationpackageOption allows management of the mutation configuration using functional options.
-type informationpackageOption func(*InformationPackageMutation)
+// packagerecordOption allows management of the mutation configuration using functional options.
+type packagerecordOption func(*PackageRecordMutation)
 
-// newInformationPackageMutation creates new mutation for the InformationPackage entity.
-func newInformationPackageMutation(c config, op Op, opts ...informationpackageOption) *InformationPackageMutation {
-	m := &InformationPackageMutation{
+// newPackageRecordMutation creates new mutation for the PackageRecord entity.
+func newPackageRecordMutation(c config, op Op, opts ...packagerecordOption) *PackageRecordMutation {
+	m := &PackageRecordMutation{
 		config:        c,
 		op:            op,
-		typ:           TypeInformationPackage,
+		typ:           TypePackageRecord,
 		clearedFields: make(map[string]struct{}),
 	}
 	for _, opt := range opts {
@@ -79,20 +79,20 @@ func newInformationPackageMutation(c config, op Op, opts ...informationpackageOp
 	return m
 }
 
-// withInformationPackageID sets the ID field of the mutation.
-func withInformationPackageID(id int) informationpackageOption {
-	return func(m *InformationPackageMutation) {
+// withPackageRecordID sets the ID field of the mutation.
+func withPackageRecordID(id int) packagerecordOption {
+	return func(m *PackageRecordMutation) {
 		var (
 			err   error
 			once  sync.Once
-			value *InformationPackage
+			value *PackageRecord
 		)
-		m.oldValue = func(ctx context.Context) (*InformationPackage, error) {
+		m.oldValue = func(ctx context.Context) (*PackageRecord, error) {
 			once.Do(func() {
 				if m.done {
 					err = errors.New("querying old values post mutation is not allowed")
 				} else {
-					value, err = m.Client().InformationPackage.Get(ctx, id)
+					value, err = m.Client().PackageRecord.Get(ctx, id)
 				}
 			})
 			return value, err
@@ -101,10 +101,10 @@ func withInformationPackageID(id int) informationpackageOption {
 	}
 }
 
-// withInformationPackage sets the old InformationPackage of the mutation.
-func withInformationPackage(node *InformationPackage) informationpackageOption {
-	return func(m *InformationPackageMutation) {
-		m.oldValue = func(context.Context) (*InformationPackage, error) {
+// withPackageRecord sets the old PackageRecord of the mutation.
+func withPackageRecord(node *PackageRecord) packagerecordOption {
+	return func(m *PackageRecordMutation) {
+		m.oldValue = func(context.Context) (*PackageRecord, error) {
 			return node, nil
 		}
 		m.id = &node.ID
@@ -113,7 +113,7 @@ func withInformationPackage(node *InformationPackage) informationpackageOption {
 
 // Client returns a new `ent.Client` from the mutation. If the mutation was
 // executed in a transaction (ent.Tx), a transactional client is returned.
-func (m InformationPackageMutation) Client() *Client {
+func (m PackageRecordMutation) Client() *Client {
 	client := &Client{config: m.config}
 	client.init()
 	return client
@@ -121,7 +121,7 @@ func (m InformationPackageMutation) Client() *Client {
 
 // Tx returns an `ent.Tx` for mutations that were executed in transactions;
 // it returns an error otherwise.
-func (m InformationPackageMutation) Tx() (*Tx, error) {
+func (m PackageRecordMutation) Tx() (*Tx, error) {
 	if _, ok := m.driver.(*txDriver); !ok {
 		return nil, errors.New("db: mutation is not running in a transaction")
 	}
@@ -132,7 +132,7 @@ func (m InformationPackageMutation) Tx() (*Tx, error) {
 
 // ID returns the ID value in the mutation. Note that the ID is only available
 // if it was provided to the builder or after it was returned from the database.
-func (m *InformationPackageMutation) ID() (id int, exists bool) {
+func (m *PackageRecordMutation) ID() (id int, exists bool) {
 	if m.id == nil {
 		return
 	}
@@ -143,7 +143,7 @@ func (m *InformationPackageMutation) ID() (id int, exists bool) {
 // That means, if the mutation is applied within a transaction with an isolation level such
 // as sql.LevelSerializable, the returned ids match the ids of the rows that will be updated
 // or updated by the mutation.
-func (m *InformationPackageMutation) IDs(ctx context.Context) ([]int, error) {
+func (m *PackageRecordMutation) IDs(ctx context.Context) ([]int, error) {
 	switch {
 	case m.op.Is(OpUpdateOne | OpDeleteOne):
 		id, exists := m.ID()
@@ -152,19 +152,19 @@ func (m *InformationPackageMutation) IDs(ctx context.Context) ([]int, error) {
 		}
 		fallthrough
 	case m.op.Is(OpUpdate | OpDelete):
-		return m.Client().InformationPackage.Query().Where(m.predicates...).IDs(ctx)
+		return m.Client().PackageRecord.Query().Where(m.predicates...).IDs(ctx)
 	default:
 		return nil, fmt.Errorf("IDs is not allowed on %s operations", m.op)
 	}
 }
 
 // SetUUID sets the "uuid" field.
-func (m *InformationPackageMutation) SetUUID(u uuid.UUID) {
+func (m *PackageRecordMutation) SetUUID(u uuid.UUID) {
 	m.uuid = &u
 }
 
 // UUID returns the value of the "uuid" field in the mutation.
-func (m *InformationPackageMutation) UUID() (r uuid.UUID, exists bool) {
+func (m *PackageRecordMutation) UUID() (r uuid.UUID, exists bool) {
 	v := m.uuid
 	if v == nil {
 		return
@@ -172,10 +172,10 @@ func (m *InformationPackageMutation) UUID() (r uuid.UUID, exists bool) {
 	return *v, true
 }
 
-// OldUUID returns the old "uuid" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldUUID returns the old "uuid" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldUUID(ctx context.Context) (v uuid.UUID, err error) {
+func (m *PackageRecordMutation) OldUUID(ctx context.Context) (v uuid.UUID, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldUUID is only allowed on UpdateOne operations")
 	}
@@ -190,17 +190,17 @@ func (m *InformationPackageMutation) OldUUID(ctx context.Context) (v uuid.UUID, 
 }
 
 // ResetUUID resets all changes to the "uuid" field.
-func (m *InformationPackageMutation) ResetUUID() {
+func (m *PackageRecordMutation) ResetUUID() {
 	m.uuid = nil
 }
 
 // SetName sets the "name" field.
-func (m *InformationPackageMutation) SetName(s string) {
+func (m *PackageRecordMutation) SetName(s string) {
 	m.name = &s
 }
 
 // Name returns the value of the "name" field in the mutation.
-func (m *InformationPackageMutation) Name() (r string, exists bool) {
+func (m *PackageRecordMutation) Name() (r string, exists bool) {
 	v := m.name
 	if v == nil {
 		return
@@ -208,10 +208,10 @@ func (m *InformationPackageMutation) Name() (r string, exists bool) {
 	return *v, true
 }
 
-// OldName returns the old "name" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldName returns the old "name" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldName(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldName(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldName is only allowed on UpdateOne operations")
 	}
@@ -226,17 +226,17 @@ func (m *InformationPackageMutation) OldName(ctx context.Context) (v string, err
 }
 
 // ResetName resets all changes to the "name" field.
-func (m *InformationPackageMutation) ResetName() {
+func (m *PackageRecordMutation) ResetName() {
 	m.name = nil
 }
 
 // SetStatus sets the "status" field.
-func (m *InformationPackageMutation) SetStatus(e enums.Status) {
+func (m *PackageRecordMutation) SetStatus(e enums.Status) {
 	m.status = &e
 }
 
 // Status returns the value of the "status" field in the mutation.
-func (m *InformationPackageMutation) Status() (r enums.Status, exists bool) {
+func (m *PackageRecordMutation) Status() (r enums.Status, exists bool) {
 	v := m.status
 	if v == nil {
 		return
@@ -244,10 +244,10 @@ func (m *InformationPackageMutation) Status() (r enums.Status, exists bool) {
 	return *v, true
 }
 
-// OldStatus returns the old "status" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldStatus returns the old "status" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldStatus(ctx context.Context) (v enums.Status, err error) {
+func (m *PackageRecordMutation) OldStatus(ctx context.Context) (v enums.Status, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldStatus is only allowed on UpdateOne operations")
 	}
@@ -262,17 +262,17 @@ func (m *InformationPackageMutation) OldStatus(ctx context.Context) (v enums.Sta
 }
 
 // ResetStatus resets all changes to the "status" field.
-func (m *InformationPackageMutation) ResetStatus() {
+func (m *PackageRecordMutation) ResetStatus() {
 	m.status = nil
 }
 
 // SetCreatedAt sets the "created_at" field.
-func (m *InformationPackageMutation) SetCreatedAt(t time.Time) {
+func (m *PackageRecordMutation) SetCreatedAt(t time.Time) {
 	m.created_at = &t
 }
 
 // CreatedAt returns the value of the "created_at" field in the mutation.
-func (m *InformationPackageMutation) CreatedAt() (r time.Time, exists bool) {
+func (m *PackageRecordMutation) CreatedAt() (r time.Time, exists bool) {
 	v := m.created_at
 	if v == nil {
 		return
@@ -280,10 +280,10 @@ func (m *InformationPackageMutation) CreatedAt() (r time.Time, exists bool) {
 	return *v, true
 }
 
-// OldCreatedAt returns the old "created_at" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldCreatedAt returns the old "created_at" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldCreatedAt(ctx context.Context) (v time.Time, err error) {
+func (m *PackageRecordMutation) OldCreatedAt(ctx context.Context) (v time.Time, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldCreatedAt is only allowed on UpdateOne operations")
 	}
@@ -298,17 +298,17 @@ func (m *InformationPackageMutation) OldCreatedAt(ctx context.Context) (v time.T
 }
 
 // ResetCreatedAt resets all changes to the "created_at" field.
-func (m *InformationPackageMutation) ResetCreatedAt() {
+func (m *PackageRecordMutation) ResetCreatedAt() {
 	m.created_at = nil
 }
 
 // SetUpdatedAt sets the "updated_at" field.
-func (m *InformationPackageMutation) SetUpdatedAt(t time.Time) {
+func (m *PackageRecordMutation) SetUpdatedAt(t time.Time) {
 	m.updated_at = &t
 }
 
 // UpdatedAt returns the value of the "updated_at" field in the mutation.
-func (m *InformationPackageMutation) UpdatedAt() (r time.Time, exists bool) {
+func (m *PackageRecordMutation) UpdatedAt() (r time.Time, exists bool) {
 	v := m.updated_at
 	if v == nil {
 		return
@@ -316,10 +316,10 @@ func (m *InformationPackageMutation) UpdatedAt() (r time.Time, exists bool) {
 	return *v, true
 }
 
-// OldUpdatedAt returns the old "updated_at" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldUpdatedAt returns the old "updated_at" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldUpdatedAt(ctx context.Context) (v time.Time, err error) {
+func (m *PackageRecordMutation) OldUpdatedAt(ctx context.Context) (v time.Time, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldUpdatedAt is only allowed on UpdateOne operations")
 	}
@@ -334,17 +334,17 @@ func (m *InformationPackageMutation) OldUpdatedAt(ctx context.Context) (v time.T
 }
 
 // ResetUpdatedAt resets all changes to the "updated_at" field.
-func (m *InformationPackageMutation) ResetUpdatedAt() {
+func (m *PackageRecordMutation) ResetUpdatedAt() {
 	m.updated_at = nil
 }
 
 // SetSourceKey sets the "source_key" field.
-func (m *InformationPackageMutation) SetSourceKey(s string) {
+func (m *PackageRecordMutation) SetSourceKey(s string) {
 	m.source_key = &s
 }
 
 // SourceKey returns the value of the "source_key" field in the mutation.
-func (m *InformationPackageMutation) SourceKey() (r string, exists bool) {
+func (m *PackageRecordMutation) SourceKey() (r string, exists bool) {
 	v := m.source_key
 	if v == nil {
 		return
@@ -352,10 +352,10 @@ func (m *InformationPackageMutation) SourceKey() (r string, exists bool) {
 	return *v, true
 }
 
-// OldSourceKey returns the old "source_key" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldSourceKey returns the old "source_key" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldSourceKey(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldSourceKey(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldSourceKey is only allowed on UpdateOne operations")
 	}
@@ -370,18 +370,18 @@ func (m *InformationPackageMutation) OldSourceKey(ctx context.Context) (v string
 }
 
 // ResetSourceKey resets all changes to the "source_key" field.
-func (m *InformationPackageMutation) ResetSourceKey() {
+func (m *PackageRecordMutation) ResetSourceKey() {
 	m.source_key = nil
 }
 
 // SetSourceSize sets the "source_size" field.
-func (m *InformationPackageMutation) SetSourceSize(i int64) {
+func (m *PackageRecordMutation) SetSourceSize(i int64) {
 	m.source_size = &i
 	m.addsource_size = nil
 }
 
 // SourceSize returns the value of the "source_size" field in the mutation.
-func (m *InformationPackageMutation) SourceSize() (r int64, exists bool) {
+func (m *PackageRecordMutation) SourceSize() (r int64, exists bool) {
 	v := m.source_size
 	if v == nil {
 		return
@@ -389,10 +389,10 @@ func (m *InformationPackageMutation) SourceSize() (r int64, exists bool) {
 	return *v, true
 }
 
-// OldSourceSize returns the old "source_size" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldSourceSize returns the old "source_size" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldSourceSize(ctx context.Context) (v int64, err error) {
+func (m *PackageRecordMutation) OldSourceSize(ctx context.Context) (v int64, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldSourceSize is only allowed on UpdateOne operations")
 	}
@@ -407,7 +407,7 @@ func (m *InformationPackageMutation) OldSourceSize(ctx context.Context) (v int64
 }
 
 // AddSourceSize adds i to the "source_size" field.
-func (m *InformationPackageMutation) AddSourceSize(i int64) {
+func (m *PackageRecordMutation) AddSourceSize(i int64) {
 	if m.addsource_size != nil {
 		*m.addsource_size += i
 	} else {
@@ -416,7 +416,7 @@ func (m *InformationPackageMutation) AddSourceSize(i int64) {
 }
 
 // AddedSourceSize returns the value that was added to the "source_size" field in this mutation.
-func (m *InformationPackageMutation) AddedSourceSize() (r int64, exists bool) {
+func (m *PackageRecordMutation) AddedSourceSize() (r int64, exists bool) {
 	v := m.addsource_size
 	if v == nil {
 		return
@@ -425,18 +425,18 @@ func (m *InformationPackageMutation) AddedSourceSize() (r int64, exists bool) {
 }
 
 // ResetSourceSize resets all changes to the "source_size" field.
-func (m *InformationPackageMutation) ResetSourceSize() {
+func (m *PackageRecordMutation) ResetSourceSize() {
 	m.source_size = nil
 	m.addsource_size = nil
 }
 
 // SetSourceSha256 sets the "source_sha256" field.
-func (m *InformationPackageMutation) SetSourceSha256(s string) {
+func (m *PackageRecordMutation) SetSourceSha256(s string) {
 	m.source_sha256 = &s
 }
 
 // SourceSha256 returns the value of the "source_sha256" field in the mutation.
-func (m *InformationPackageMutation) SourceSha256() (r string, exists bool) {
+func (m *PackageRecordMutation) SourceSha256() (r string, exists bool) {
 	v := m.source_sha256
 	if v == nil {
 		return
@@ -444,10 +444,10 @@ func (m *InformationPackageMutation) SourceSha256() (r string, exists bool) {
 	return *v, true
 }
 
-// OldSourceSha256 returns the old "source_sha256" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldSourceSha256 returns the old "source_sha256" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldSourceSha256(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldSourceSha256(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldSourceSha256 is only allowed on UpdateOne operations")
 	}
@@ -462,17 +462,17 @@ func (m *InformationPackageMutation) OldSourceSha256(ctx context.Context) (v str
 }
 
 // ResetSourceSha256 resets all changes to the "source_sha256" field.
-func (m *InformationPackageMutation) ResetSourceSha256() {
+func (m *PackageRecordMutation) ResetSourceSha256() {
 	m.source_sha256 = nil
 }
 
 // SetObjectID sets the "object_id" field.
-func (m *InformationPackageMutation) SetObjectID(s string) {
+func (m *PackageRecordMutation) SetObjectID(s string) {
 	m.object_id = &s
 }
 
 // ObjectID returns the value of the "object_id" field in the mutation.
-func (m *InformationPackageMutation) ObjectID() (r string, exists bool) {
+func (m *PackageRecordMutation) ObjectID() (r string, exists bool) {
 	v := m.object_id
 	if v == nil {
 		return
@@ -480,10 +480,10 @@ func (m *InformationPackageMutation) ObjectID() (r string, exists bool) {
 	return *v, true
 }
 
-// OldObjectID returns the old "object_id" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldObjectID returns the old "object_id" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldObjectID(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldObjectID(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldObjectID is only allowed on UpdateOne operations")
 	}
@@ -498,17 +498,17 @@ func (m *InformationPackageMutation) OldObjectID(ctx context.Context) (v string,
 }
 
 // ResetObjectID resets all changes to the "object_id" field.
-func (m *InformationPackageMutation) ResetObjectID() {
+func (m *PackageRecordMutation) ResetObjectID() {
 	m.object_id = nil
 }
 
 // SetObjectPath sets the "object_path" field.
-func (m *InformationPackageMutation) SetObjectPath(s string) {
+func (m *PackageRecordMutation) SetObjectPath(s string) {
 	m.object_path = &s
 }
 
 // ObjectPath returns the value of the "object_path" field in the mutation.
-func (m *InformationPackageMutation) ObjectPath() (r string, exists bool) {
+func (m *PackageRecordMutation) ObjectPath() (r string, exists bool) {
 	v := m.object_path
 	if v == nil {
 		return
@@ -516,10 +516,10 @@ func (m *InformationPackageMutation) ObjectPath() (r string, exists bool) {
 	return *v, true
 }
 
-// OldObjectPath returns the old "object_path" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldObjectPath returns the old "object_path" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldObjectPath(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldObjectPath(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldObjectPath is only allowed on UpdateOne operations")
 	}
@@ -534,17 +534,17 @@ func (m *InformationPackageMutation) OldObjectPath(ctx context.Context) (v strin
 }
 
 // ResetObjectPath resets all changes to the "object_path" field.
-func (m *InformationPackageMutation) ResetObjectPath() {
+func (m *PackageRecordMutation) ResetObjectPath() {
 	m.object_path = nil
 }
 
 // SetExpectedDigest sets the "expected_digest" field.
-func (m *InformationPackageMutation) SetExpectedDigest(s string) {
+func (m *PackageRecordMutation) SetExpectedDigest(s string) {
 	m.expected_digest = &s
 }
 
 // ExpectedDigest returns the value of the "expected_digest" field in the mutation.
-func (m *InformationPackageMutation) ExpectedDigest() (r string, exists bool) {
+func (m *PackageRecordMutation) ExpectedDigest() (r string, exists bool) {
 	v := m.expected_digest
 	if v == nil {
 		return
@@ -552,10 +552,10 @@ func (m *InformationPackageMutation) ExpectedDigest() (r string, exists bool) {
 	return *v, true
 }
 
-// OldExpectedDigest returns the old "expected_digest" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldExpectedDigest returns the old "expected_digest" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldExpectedDigest(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldExpectedDigest(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldExpectedDigest is only allowed on UpdateOne operations")
 	}
@@ -570,17 +570,17 @@ func (m *InformationPackageMutation) OldExpectedDigest(ctx context.Context) (v s
 }
 
 // ResetExpectedDigest resets all changes to the "expected_digest" field.
-func (m *InformationPackageMutation) ResetExpectedDigest() {
+func (m *PackageRecordMutation) ResetExpectedDigest() {
 	m.expected_digest = nil
 }
 
 // SetInventoryDigest sets the "inventory_digest" field.
-func (m *InformationPackageMutation) SetInventoryDigest(s string) {
+func (m *PackageRecordMutation) SetInventoryDigest(s string) {
 	m.inventory_digest = &s
 }
 
 // InventoryDigest returns the value of the "inventory_digest" field in the mutation.
-func (m *InformationPackageMutation) InventoryDigest() (r string, exists bool) {
+func (m *PackageRecordMutation) InventoryDigest() (r string, exists bool) {
 	v := m.inventory_digest
 	if v == nil {
 		return
@@ -588,10 +588,10 @@ func (m *InformationPackageMutation) InventoryDigest() (r string, exists bool) {
 	return *v, true
 }
 
-// OldInventoryDigest returns the old "inventory_digest" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldInventoryDigest returns the old "inventory_digest" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldInventoryDigest(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldInventoryDigest(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldInventoryDigest is only allowed on UpdateOne operations")
 	}
@@ -606,17 +606,17 @@ func (m *InformationPackageMutation) OldInventoryDigest(ctx context.Context) (v 
 }
 
 // ResetInventoryDigest resets all changes to the "inventory_digest" field.
-func (m *InformationPackageMutation) ResetInventoryDigest() {
+func (m *PackageRecordMutation) ResetInventoryDigest() {
 	m.inventory_digest = nil
 }
 
 // SetVersion sets the "version" field.
-func (m *InformationPackageMutation) SetVersion(s string) {
+func (m *PackageRecordMutation) SetVersion(s string) {
 	m.version = &s
 }
 
 // Version returns the value of the "version" field in the mutation.
-func (m *InformationPackageMutation) Version() (r string, exists bool) {
+func (m *PackageRecordMutation) Version() (r string, exists bool) {
 	v := m.version
 	if v == nil {
 		return
@@ -624,10 +624,10 @@ func (m *InformationPackageMutation) Version() (r string, exists bool) {
 	return *v, true
 }
 
-// OldVersion returns the old "version" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldVersion returns the old "version" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldVersion(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldVersion(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldVersion is only allowed on UpdateOne operations")
 	}
@@ -642,17 +642,17 @@ func (m *InformationPackageMutation) OldVersion(ctx context.Context) (v string, 
 }
 
 // ResetVersion resets all changes to the "version" field.
-func (m *InformationPackageMutation) ResetVersion() {
+func (m *PackageRecordMutation) ResetVersion() {
 	m.version = nil
 }
 
 // SetFailure sets the "failure" field.
-func (m *InformationPackageMutation) SetFailure(s string) {
+func (m *PackageRecordMutation) SetFailure(s string) {
 	m.failure = &s
 }
 
 // Failure returns the value of the "failure" field in the mutation.
-func (m *InformationPackageMutation) Failure() (r string, exists bool) {
+func (m *PackageRecordMutation) Failure() (r string, exists bool) {
 	v := m.failure
 	if v == nil {
 		return
@@ -660,10 +660,10 @@ func (m *InformationPackageMutation) Failure() (r string, exists bool) {
 	return *v, true
 }
 
-// OldFailure returns the old "failure" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldFailure returns the old "failure" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldFailure(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldFailure(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldFailure is only allowed on UpdateOne operations")
 	}
@@ -678,17 +678,17 @@ func (m *InformationPackageMutation) OldFailure(ctx context.Context) (v string, 
 }
 
 // ResetFailure resets all changes to the "failure" field.
-func (m *InformationPackageMutation) ResetFailure() {
+func (m *PackageRecordMutation) ResetFailure() {
 	m.failure = nil
 }
 
 // SetCleanupWarning sets the "cleanup_warning" field.
-func (m *InformationPackageMutation) SetCleanupWarning(s string) {
+func (m *PackageRecordMutation) SetCleanupWarning(s string) {
 	m.cleanup_warning = &s
 }
 
 // CleanupWarning returns the value of the "cleanup_warning" field in the mutation.
-func (m *InformationPackageMutation) CleanupWarning() (r string, exists bool) {
+func (m *PackageRecordMutation) CleanupWarning() (r string, exists bool) {
 	v := m.cleanup_warning
 	if v == nil {
 		return
@@ -696,10 +696,10 @@ func (m *InformationPackageMutation) CleanupWarning() (r string, exists bool) {
 	return *v, true
 }
 
-// OldCleanupWarning returns the old "cleanup_warning" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldCleanupWarning returns the old "cleanup_warning" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldCleanupWarning(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldCleanupWarning(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldCleanupWarning is only allowed on UpdateOne operations")
 	}
@@ -714,17 +714,17 @@ func (m *InformationPackageMutation) OldCleanupWarning(ctx context.Context) (v s
 }
 
 // ResetCleanupWarning resets all changes to the "cleanup_warning" field.
-func (m *InformationPackageMutation) ResetCleanupWarning() {
+func (m *PackageRecordMutation) ResetCleanupWarning() {
 	m.cleanup_warning = nil
 }
 
 // SetUpdateID sets the "update_id" field.
-func (m *InformationPackageMutation) SetUpdateID(s string) {
+func (m *PackageRecordMutation) SetUpdateID(s string) {
 	m.update_id = &s
 }
 
 // UpdateID returns the value of the "update_id" field in the mutation.
-func (m *InformationPackageMutation) UpdateID() (r string, exists bool) {
+func (m *PackageRecordMutation) UpdateID() (r string, exists bool) {
 	v := m.update_id
 	if v == nil {
 		return
@@ -732,10 +732,10 @@ func (m *InformationPackageMutation) UpdateID() (r string, exists bool) {
 	return *v, true
 }
 
-// OldUpdateID returns the old "update_id" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldUpdateID returns the old "update_id" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldUpdateID(ctx context.Context) (v string, err error) {
+func (m *PackageRecordMutation) OldUpdateID(ctx context.Context) (v string, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldUpdateID is only allowed on UpdateOne operations")
 	}
@@ -750,17 +750,17 @@ func (m *InformationPackageMutation) OldUpdateID(ctx context.Context) (v string,
 }
 
 // ResetUpdateID resets all changes to the "update_id" field.
-func (m *InformationPackageMutation) ResetUpdateID() {
+func (m *PackageRecordMutation) ResetUpdateID() {
 	m.update_id = nil
 }
 
 // SetUpdateRequest sets the "update_request" field.
-func (m *InformationPackageMutation) SetUpdateRequest(pu *persistence.ObjectUpdate) {
+func (m *PackageRecordMutation) SetUpdateRequest(pu *persistence.ObjectUpdate) {
 	m.update_request = &pu
 }
 
 // UpdateRequest returns the value of the "update_request" field in the mutation.
-func (m *InformationPackageMutation) UpdateRequest() (r *persistence.ObjectUpdate, exists bool) {
+func (m *PackageRecordMutation) UpdateRequest() (r *persistence.ObjectUpdate, exists bool) {
 	v := m.update_request
 	if v == nil {
 		return
@@ -768,10 +768,10 @@ func (m *InformationPackageMutation) UpdateRequest() (r *persistence.ObjectUpdat
 	return *v, true
 }
 
-// OldUpdateRequest returns the old "update_request" field's value of the InformationPackage entity.
-// If the InformationPackage object wasn't provided to the builder, the object is fetched from the database.
+// OldUpdateRequest returns the old "update_request" field's value of the PackageRecord entity.
+// If the PackageRecord object wasn't provided to the builder, the object is fetched from the database.
 // An error is returned if the mutation operation is not UpdateOne, or the database query fails.
-func (m *InformationPackageMutation) OldUpdateRequest(ctx context.Context) (v *persistence.ObjectUpdate, err error) {
+func (m *PackageRecordMutation) OldUpdateRequest(ctx context.Context) (v *persistence.ObjectUpdate, err error) {
 	if !m.op.Is(OpUpdateOne) {
 		return v, errors.New("OldUpdateRequest is only allowed on UpdateOne operations")
 	}
@@ -786,32 +786,32 @@ func (m *InformationPackageMutation) OldUpdateRequest(ctx context.Context) (v *p
 }
 
 // ClearUpdateRequest clears the value of the "update_request" field.
-func (m *InformationPackageMutation) ClearUpdateRequest() {
+func (m *PackageRecordMutation) ClearUpdateRequest() {
 	m.update_request = nil
-	m.clearedFields[informationpackage.FieldUpdateRequest] = struct{}{}
+	m.clearedFields[packagerecord.FieldUpdateRequest] = struct{}{}
 }
 
 // UpdateRequestCleared returns if the "update_request" field was cleared in this mutation.
-func (m *InformationPackageMutation) UpdateRequestCleared() bool {
-	_, ok := m.clearedFields[informationpackage.FieldUpdateRequest]
+func (m *PackageRecordMutation) UpdateRequestCleared() bool {
+	_, ok := m.clearedFields[packagerecord.FieldUpdateRequest]
 	return ok
 }
 
 // ResetUpdateRequest resets all changes to the "update_request" field.
-func (m *InformationPackageMutation) ResetUpdateRequest() {
+func (m *PackageRecordMutation) ResetUpdateRequest() {
 	m.update_request = nil
-	delete(m.clearedFields, informationpackage.FieldUpdateRequest)
+	delete(m.clearedFields, packagerecord.FieldUpdateRequest)
 }
 
-// Where appends a list predicates to the InformationPackageMutation builder.
-func (m *InformationPackageMutation) Where(ps ...predicate.InformationPackage) {
+// Where appends a list predicates to the PackageRecordMutation builder.
+func (m *PackageRecordMutation) Where(ps ...predicate.PackageRecord) {
 	m.predicates = append(m.predicates, ps...)
 }
 
-// WhereP appends storage-level predicates to the InformationPackageMutation builder. Using this method,
+// WhereP appends storage-level predicates to the PackageRecordMutation builder. Using this method,
 // users can use type-assertion to append predicates that do not depend on any generated package.
-func (m *InformationPackageMutation) WhereP(ps ...func(*sql.Selector)) {
-	p := make([]predicate.InformationPackage, len(ps))
+func (m *PackageRecordMutation) WhereP(ps ...func(*sql.Selector)) {
+	p := make([]predicate.PackageRecord, len(ps))
 	for i := range ps {
 		p[i] = ps[i]
 	}
@@ -819,75 +819,75 @@ func (m *InformationPackageMutation) WhereP(ps ...func(*sql.Selector)) {
 }
 
 // Op returns the operation name.
-func (m *InformationPackageMutation) Op() Op {
+func (m *PackageRecordMutation) Op() Op {
 	return m.op
 }
 
 // SetOp allows setting the mutation operation.
-func (m *InformationPackageMutation) SetOp(op Op) {
+func (m *PackageRecordMutation) SetOp(op Op) {
 	m.op = op
 }
 
-// Type returns the node type of this mutation (InformationPackage).
-func (m *InformationPackageMutation) Type() string {
+// Type returns the node type of this mutation (PackageRecord).
+func (m *PackageRecordMutation) Type() string {
 	return m.typ
 }
 
 // Fields returns all fields that were changed during this mutation. Note that in
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
-func (m *InformationPackageMutation) Fields() []string {
+func (m *PackageRecordMutation) Fields() []string {
 	fields := make([]string, 0, 17)
 	if m.uuid != nil {
-		fields = append(fields, informationpackage.FieldUUID)
+		fields = append(fields, packagerecord.FieldUUID)
 	}
 	if m.name != nil {
-		fields = append(fields, informationpackage.FieldName)
+		fields = append(fields, packagerecord.FieldName)
 	}
 	if m.status != nil {
-		fields = append(fields, informationpackage.FieldStatus)
+		fields = append(fields, packagerecord.FieldStatus)
 	}
 	if m.created_at != nil {
-		fields = append(fields, informationpackage.FieldCreatedAt)
+		fields = append(fields, packagerecord.FieldCreatedAt)
 	}
 	if m.updated_at != nil {
-		fields = append(fields, informationpackage.FieldUpdatedAt)
+		fields = append(fields, packagerecord.FieldUpdatedAt)
 	}
 	if m.source_key != nil {
-		fields = append(fields, informationpackage.FieldSourceKey)
+		fields = append(fields, packagerecord.FieldSourceKey)
 	}
 	if m.source_size != nil {
-		fields = append(fields, informationpackage.FieldSourceSize)
+		fields = append(fields, packagerecord.FieldSourceSize)
 	}
 	if m.source_sha256 != nil {
-		fields = append(fields, informationpackage.FieldSourceSha256)
+		fields = append(fields, packagerecord.FieldSourceSha256)
 	}
 	if m.object_id != nil {
-		fields = append(fields, informationpackage.FieldObjectID)
+		fields = append(fields, packagerecord.FieldObjectID)
 	}
 	if m.object_path != nil {
-		fields = append(fields, informationpackage.FieldObjectPath)
+		fields = append(fields, packagerecord.FieldObjectPath)
 	}
 	if m.expected_digest != nil {
-		fields = append(fields, informationpackage.FieldExpectedDigest)
+		fields = append(fields, packagerecord.FieldExpectedDigest)
 	}
 	if m.inventory_digest != nil {
-		fields = append(fields, informationpackage.FieldInventoryDigest)
+		fields = append(fields, packagerecord.FieldInventoryDigest)
 	}
 	if m.version != nil {
-		fields = append(fields, informationpackage.FieldVersion)
+		fields = append(fields, packagerecord.FieldVersion)
 	}
 	if m.failure != nil {
-		fields = append(fields, informationpackage.FieldFailure)
+		fields = append(fields, packagerecord.FieldFailure)
 	}
 	if m.cleanup_warning != nil {
-		fields = append(fields, informationpackage.FieldCleanupWarning)
+		fields = append(fields, packagerecord.FieldCleanupWarning)
 	}
 	if m.update_id != nil {
-		fields = append(fields, informationpackage.FieldUpdateID)
+		fields = append(fields, packagerecord.FieldUpdateID)
 	}
 	if m.update_request != nil {
-		fields = append(fields, informationpackage.FieldUpdateRequest)
+		fields = append(fields, packagerecord.FieldUpdateRequest)
 	}
 	return fields
 }
@@ -895,41 +895,41 @@ func (m *InformationPackageMutation) Fields() []string {
 // Field returns the value of a field with the given name. The second boolean
 // return value indicates that this field was not set, or was not defined in the
 // schema.
-func (m *InformationPackageMutation) Field(name string) (ent.Value, bool) {
+func (m *PackageRecordMutation) Field(name string) (ent.Value, bool) {
 	switch name {
-	case informationpackage.FieldUUID:
+	case packagerecord.FieldUUID:
 		return m.UUID()
-	case informationpackage.FieldName:
+	case packagerecord.FieldName:
 		return m.Name()
-	case informationpackage.FieldStatus:
+	case packagerecord.FieldStatus:
 		return m.Status()
-	case informationpackage.FieldCreatedAt:
+	case packagerecord.FieldCreatedAt:
 		return m.CreatedAt()
-	case informationpackage.FieldUpdatedAt:
+	case packagerecord.FieldUpdatedAt:
 		return m.UpdatedAt()
-	case informationpackage.FieldSourceKey:
+	case packagerecord.FieldSourceKey:
 		return m.SourceKey()
-	case informationpackage.FieldSourceSize:
+	case packagerecord.FieldSourceSize:
 		return m.SourceSize()
-	case informationpackage.FieldSourceSha256:
+	case packagerecord.FieldSourceSha256:
 		return m.SourceSha256()
-	case informationpackage.FieldObjectID:
+	case packagerecord.FieldObjectID:
 		return m.ObjectID()
-	case informationpackage.FieldObjectPath:
+	case packagerecord.FieldObjectPath:
 		return m.ObjectPath()
-	case informationpackage.FieldExpectedDigest:
+	case packagerecord.FieldExpectedDigest:
 		return m.ExpectedDigest()
-	case informationpackage.FieldInventoryDigest:
+	case packagerecord.FieldInventoryDigest:
 		return m.InventoryDigest()
-	case informationpackage.FieldVersion:
+	case packagerecord.FieldVersion:
 		return m.Version()
-	case informationpackage.FieldFailure:
+	case packagerecord.FieldFailure:
 		return m.Failure()
-	case informationpackage.FieldCleanupWarning:
+	case packagerecord.FieldCleanupWarning:
 		return m.CleanupWarning()
-	case informationpackage.FieldUpdateID:
+	case packagerecord.FieldUpdateID:
 		return m.UpdateID()
-	case informationpackage.FieldUpdateRequest:
+	case packagerecord.FieldUpdateRequest:
 		return m.UpdateRequest()
 	}
 	return nil, false
@@ -938,164 +938,164 @@ func (m *InformationPackageMutation) Field(name string) (ent.Value, bool) {
 // OldField returns the old value of the field from the database. An error is
 // returned if the mutation operation is not UpdateOne, or the query to the
 // database failed.
-func (m *InformationPackageMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
+func (m *PackageRecordMutation) OldField(ctx context.Context, name string) (ent.Value, error) {
 	switch name {
-	case informationpackage.FieldUUID:
+	case packagerecord.FieldUUID:
 		return m.OldUUID(ctx)
-	case informationpackage.FieldName:
+	case packagerecord.FieldName:
 		return m.OldName(ctx)
-	case informationpackage.FieldStatus:
+	case packagerecord.FieldStatus:
 		return m.OldStatus(ctx)
-	case informationpackage.FieldCreatedAt:
+	case packagerecord.FieldCreatedAt:
 		return m.OldCreatedAt(ctx)
-	case informationpackage.FieldUpdatedAt:
+	case packagerecord.FieldUpdatedAt:
 		return m.OldUpdatedAt(ctx)
-	case informationpackage.FieldSourceKey:
+	case packagerecord.FieldSourceKey:
 		return m.OldSourceKey(ctx)
-	case informationpackage.FieldSourceSize:
+	case packagerecord.FieldSourceSize:
 		return m.OldSourceSize(ctx)
-	case informationpackage.FieldSourceSha256:
+	case packagerecord.FieldSourceSha256:
 		return m.OldSourceSha256(ctx)
-	case informationpackage.FieldObjectID:
+	case packagerecord.FieldObjectID:
 		return m.OldObjectID(ctx)
-	case informationpackage.FieldObjectPath:
+	case packagerecord.FieldObjectPath:
 		return m.OldObjectPath(ctx)
-	case informationpackage.FieldExpectedDigest:
+	case packagerecord.FieldExpectedDigest:
 		return m.OldExpectedDigest(ctx)
-	case informationpackage.FieldInventoryDigest:
+	case packagerecord.FieldInventoryDigest:
 		return m.OldInventoryDigest(ctx)
-	case informationpackage.FieldVersion:
+	case packagerecord.FieldVersion:
 		return m.OldVersion(ctx)
-	case informationpackage.FieldFailure:
+	case packagerecord.FieldFailure:
 		return m.OldFailure(ctx)
-	case informationpackage.FieldCleanupWarning:
+	case packagerecord.FieldCleanupWarning:
 		return m.OldCleanupWarning(ctx)
-	case informationpackage.FieldUpdateID:
+	case packagerecord.FieldUpdateID:
 		return m.OldUpdateID(ctx)
-	case informationpackage.FieldUpdateRequest:
+	case packagerecord.FieldUpdateRequest:
 		return m.OldUpdateRequest(ctx)
 	}
-	return nil, fmt.Errorf("unknown InformationPackage field %s", name)
+	return nil, fmt.Errorf("unknown PackageRecord field %s", name)
 }
 
 // SetField sets the value of a field with the given name. It returns an error if
 // the field is not defined in the schema, or if the type mismatched the field
 // type.
-func (m *InformationPackageMutation) SetField(name string, value ent.Value) error {
+func (m *PackageRecordMutation) SetField(name string, value ent.Value) error {
 	switch name {
-	case informationpackage.FieldUUID:
+	case packagerecord.FieldUUID:
 		v, ok := value.(uuid.UUID)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetUUID(v)
 		return nil
-	case informationpackage.FieldName:
+	case packagerecord.FieldName:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetName(v)
 		return nil
-	case informationpackage.FieldStatus:
+	case packagerecord.FieldStatus:
 		v, ok := value.(enums.Status)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetStatus(v)
 		return nil
-	case informationpackage.FieldCreatedAt:
+	case packagerecord.FieldCreatedAt:
 		v, ok := value.(time.Time)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetCreatedAt(v)
 		return nil
-	case informationpackage.FieldUpdatedAt:
+	case packagerecord.FieldUpdatedAt:
 		v, ok := value.(time.Time)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetUpdatedAt(v)
 		return nil
-	case informationpackage.FieldSourceKey:
+	case packagerecord.FieldSourceKey:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetSourceKey(v)
 		return nil
-	case informationpackage.FieldSourceSize:
+	case packagerecord.FieldSourceSize:
 		v, ok := value.(int64)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetSourceSize(v)
 		return nil
-	case informationpackage.FieldSourceSha256:
+	case packagerecord.FieldSourceSha256:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetSourceSha256(v)
 		return nil
-	case informationpackage.FieldObjectID:
+	case packagerecord.FieldObjectID:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetObjectID(v)
 		return nil
-	case informationpackage.FieldObjectPath:
+	case packagerecord.FieldObjectPath:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetObjectPath(v)
 		return nil
-	case informationpackage.FieldExpectedDigest:
+	case packagerecord.FieldExpectedDigest:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetExpectedDigest(v)
 		return nil
-	case informationpackage.FieldInventoryDigest:
+	case packagerecord.FieldInventoryDigest:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetInventoryDigest(v)
 		return nil
-	case informationpackage.FieldVersion:
+	case packagerecord.FieldVersion:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetVersion(v)
 		return nil
-	case informationpackage.FieldFailure:
+	case packagerecord.FieldFailure:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetFailure(v)
 		return nil
-	case informationpackage.FieldCleanupWarning:
+	case packagerecord.FieldCleanupWarning:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetCleanupWarning(v)
 		return nil
-	case informationpackage.FieldUpdateID:
+	case packagerecord.FieldUpdateID:
 		v, ok := value.(string)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
 		}
 		m.SetUpdateID(v)
 		return nil
-	case informationpackage.FieldUpdateRequest:
+	case packagerecord.FieldUpdateRequest:
 		v, ok := value.(*persistence.ObjectUpdate)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
@@ -1103,15 +1103,15 @@ func (m *InformationPackageMutation) SetField(name string, value ent.Value) erro
 		m.SetUpdateRequest(v)
 		return nil
 	}
-	return fmt.Errorf("unknown InformationPackage field %s", name)
+	return fmt.Errorf("unknown PackageRecord field %s", name)
 }
 
 // AddedFields returns all numeric fields that were incremented/decremented during
 // this mutation.
-func (m *InformationPackageMutation) AddedFields() []string {
+func (m *PackageRecordMutation) AddedFields() []string {
 	var fields []string
 	if m.addsource_size != nil {
-		fields = append(fields, informationpackage.FieldSourceSize)
+		fields = append(fields, packagerecord.FieldSourceSize)
 	}
 	return fields
 }
@@ -1119,9 +1119,9 @@ func (m *InformationPackageMutation) AddedFields() []string {
 // AddedField returns the numeric value that was incremented/decremented on a field
 // with the given name. The second boolean return value indicates that this field
 // was not set, or was not defined in the schema.
-func (m *InformationPackageMutation) AddedField(name string) (ent.Value, bool) {
+func (m *PackageRecordMutation) AddedField(name string) (ent.Value, bool) {
 	switch name {
-	case informationpackage.FieldSourceSize:
+	case packagerecord.FieldSourceSize:
 		return m.AddedSourceSize()
 	}
 	return nil, false
@@ -1130,9 +1130,9 @@ func (m *InformationPackageMutation) AddedField(name string) (ent.Value, bool) {
 // AddField adds the value to the field with the given name. It returns an error if
 // the field is not defined in the schema, or if the type mismatched the field
 // type.
-func (m *InformationPackageMutation) AddField(name string, value ent.Value) error {
+func (m *PackageRecordMutation) AddField(name string, value ent.Value) error {
 	switch name {
-	case informationpackage.FieldSourceSize:
+	case packagerecord.FieldSourceSize:
 		v, ok := value.(int64)
 		if !ok {
 			return fmt.Errorf("unexpected type %T for field %s", value, name)
@@ -1140,140 +1140,140 @@ func (m *InformationPackageMutation) AddField(name string, value ent.Value) erro
 		m.AddSourceSize(v)
 		return nil
 	}
-	return fmt.Errorf("unknown InformationPackage numeric field %s", name)
+	return fmt.Errorf("unknown PackageRecord numeric field %s", name)
 }
 
 // ClearedFields returns all nullable fields that were cleared during this
 // mutation.
-func (m *InformationPackageMutation) ClearedFields() []string {
+func (m *PackageRecordMutation) ClearedFields() []string {
 	var fields []string
-	if m.FieldCleared(informationpackage.FieldUpdateRequest) {
-		fields = append(fields, informationpackage.FieldUpdateRequest)
+	if m.FieldCleared(packagerecord.FieldUpdateRequest) {
+		fields = append(fields, packagerecord.FieldUpdateRequest)
 	}
 	return fields
 }
 
 // FieldCleared returns a boolean indicating if a field with the given name was
 // cleared in this mutation.
-func (m *InformationPackageMutation) FieldCleared(name string) bool {
+func (m *PackageRecordMutation) FieldCleared(name string) bool {
 	_, ok := m.clearedFields[name]
 	return ok
 }
 
 // ClearField clears the value of the field with the given name. It returns an
 // error if the field is not defined in the schema.
-func (m *InformationPackageMutation) ClearField(name string) error {
+func (m *PackageRecordMutation) ClearField(name string) error {
 	switch name {
-	case informationpackage.FieldUpdateRequest:
+	case packagerecord.FieldUpdateRequest:
 		m.ClearUpdateRequest()
 		return nil
 	}
-	return fmt.Errorf("unknown InformationPackage nullable field %s", name)
+	return fmt.Errorf("unknown PackageRecord nullable field %s", name)
 }
 
 // ResetField resets all changes in the mutation for the field with the given name.
 // It returns an error if the field is not defined in the schema.
-func (m *InformationPackageMutation) ResetField(name string) error {
+func (m *PackageRecordMutation) ResetField(name string) error {
 	switch name {
-	case informationpackage.FieldUUID:
+	case packagerecord.FieldUUID:
 		m.ResetUUID()
 		return nil
-	case informationpackage.FieldName:
+	case packagerecord.FieldName:
 		m.ResetName()
 		return nil
-	case informationpackage.FieldStatus:
+	case packagerecord.FieldStatus:
 		m.ResetStatus()
 		return nil
-	case informationpackage.FieldCreatedAt:
+	case packagerecord.FieldCreatedAt:
 		m.ResetCreatedAt()
 		return nil
-	case informationpackage.FieldUpdatedAt:
+	case packagerecord.FieldUpdatedAt:
 		m.ResetUpdatedAt()
 		return nil
-	case informationpackage.FieldSourceKey:
+	case packagerecord.FieldSourceKey:
 		m.ResetSourceKey()
 		return nil
-	case informationpackage.FieldSourceSize:
+	case packagerecord.FieldSourceSize:
 		m.ResetSourceSize()
 		return nil
-	case informationpackage.FieldSourceSha256:
+	case packagerecord.FieldSourceSha256:
 		m.ResetSourceSha256()
 		return nil
-	case informationpackage.FieldObjectID:
+	case packagerecord.FieldObjectID:
 		m.ResetObjectID()
 		return nil
-	case informationpackage.FieldObjectPath:
+	case packagerecord.FieldObjectPath:
 		m.ResetObjectPath()
 		return nil
-	case informationpackage.FieldExpectedDigest:
+	case packagerecord.FieldExpectedDigest:
 		m.ResetExpectedDigest()
 		return nil
-	case informationpackage.FieldInventoryDigest:
+	case packagerecord.FieldInventoryDigest:
 		m.ResetInventoryDigest()
 		return nil
-	case informationpackage.FieldVersion:
+	case packagerecord.FieldVersion:
 		m.ResetVersion()
 		return nil
-	case informationpackage.FieldFailure:
+	case packagerecord.FieldFailure:
 		m.ResetFailure()
 		return nil
-	case informationpackage.FieldCleanupWarning:
+	case packagerecord.FieldCleanupWarning:
 		m.ResetCleanupWarning()
 		return nil
-	case informationpackage.FieldUpdateID:
+	case packagerecord.FieldUpdateID:
 		m.ResetUpdateID()
 		return nil
-	case informationpackage.FieldUpdateRequest:
+	case packagerecord.FieldUpdateRequest:
 		m.ResetUpdateRequest()
 		return nil
 	}
-	return fmt.Errorf("unknown InformationPackage field %s", name)
+	return fmt.Errorf("unknown PackageRecord field %s", name)
 }
 
 // AddedEdges returns all edge names that were set/added in this mutation.
-func (m *InformationPackageMutation) AddedEdges() []string {
+func (m *PackageRecordMutation) AddedEdges() []string {
 	edges := make([]string, 0, 0)
 	return edges
 }
 
 // AddedIDs returns all IDs (to other nodes) that were added for the given edge
 // name in this mutation.
-func (m *InformationPackageMutation) AddedIDs(name string) []ent.Value {
+func (m *PackageRecordMutation) AddedIDs(name string) []ent.Value {
 	return nil
 }
 
 // RemovedEdges returns all edge names that were removed in this mutation.
-func (m *InformationPackageMutation) RemovedEdges() []string {
+func (m *PackageRecordMutation) RemovedEdges() []string {
 	edges := make([]string, 0, 0)
 	return edges
 }
 
 // RemovedIDs returns all IDs (to other nodes) that were removed for the edge with
 // the given name in this mutation.
-func (m *InformationPackageMutation) RemovedIDs(name string) []ent.Value {
+func (m *PackageRecordMutation) RemovedIDs(name string) []ent.Value {
 	return nil
 }
 
 // ClearedEdges returns all edge names that were cleared in this mutation.
-func (m *InformationPackageMutation) ClearedEdges() []string {
+func (m *PackageRecordMutation) ClearedEdges() []string {
 	edges := make([]string, 0, 0)
 	return edges
 }
 
 // EdgeCleared returns a boolean which indicates if the edge with the given name
 // was cleared in this mutation.
-func (m *InformationPackageMutation) EdgeCleared(name string) bool {
+func (m *PackageRecordMutation) EdgeCleared(name string) bool {
 	return false
 }
 
 // ClearEdge clears the value of the edge with the given name. It returns an error
 // if that edge is not defined in the schema.
-func (m *InformationPackageMutation) ClearEdge(name string) error {
-	return fmt.Errorf("unknown InformationPackage unique edge %s", name)
+func (m *PackageRecordMutation) ClearEdge(name string) error {
+	return fmt.Errorf("unknown PackageRecord unique edge %s", name)
 }
 
 // ResetEdge resets all changes to the edge with the given name in this mutation.
 // It returns an error if the edge is not defined in the schema.
-func (m *InformationPackageMutation) ResetEdge(name string) error {
-	return fmt.Errorf("unknown InformationPackage edge %s", name)
+func (m *PackageRecordMutation) ResetEdge(name string) error {
+	return fmt.Errorf("unknown PackageRecord edge %s", name)
 }

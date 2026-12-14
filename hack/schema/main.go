@@ -17,7 +17,7 @@ import (
 
 func main() {
 	url := flag.String("url", "", "disposable MySQL development URL")
-	name := flag.String("name", "information_package", "migration name")
+	name := flag.String("name", "package", "migration name")
 	flag.Parse()
 	if *url == "" {
 		log.Fatal("supply a disposable MySQL URL")

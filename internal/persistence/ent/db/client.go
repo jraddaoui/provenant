@@ -14,7 +14,7 @@ import (
 	"entgo.io/ent"
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
-	"github.com/jraddaoui/provenant/internal/persistence/ent/db/informationpackage"
+	"github.com/jraddaoui/provenant/internal/persistence/ent/db/packagerecord"
 )
 
 // Client is the client that holds all ent builders.
@@ -22,8 +22,8 @@ type Client struct {
 	config
 	// Schema is the client for creating, migrating and dropping schema.
 	Schema *migrate.Schema
-	// InformationPackage is the client for interacting with the InformationPackage builders.
-	InformationPackage *InformationPackageClient
+	// PackageRecord is the client for interacting with the PackageRecord builders.
+	PackageRecord *PackageRecordClient
 }
 
 // NewClient creates a new client configured with the given options.
@@ -35,7 +35,7 @@ func NewClient(opts ...Option) *Client {
 
 func (c *Client) init() {
 	c.Schema = migrate.NewSchema(c.driver)
-	c.InformationPackage = NewInformationPackageClient(c.config)
+	c.PackageRecord = NewPackageRecordClient(c.config)
 }
 
 type (
@@ -126,9 +126,9 @@ func (c *Client) Tx(ctx context.Context) (*Tx, error) {
 	cfg := c.config
 	cfg.driver = tx
 	return &Tx{
-		ctx:                ctx,
-		config:             cfg,
-		InformationPackage: NewInformationPackageClient(cfg),
+		ctx:           ctx,
+		config:        cfg,
+		PackageRecord: NewPackageRecordClient(cfg),
 	}, nil
 }
 
@@ -146,16 +146,16 @@ func (c *Client) BeginTx(ctx context.Context, opts *sql.TxOptions) (*Tx, error) 
 	cfg := c.config
 	cfg.driver = &txDriver{tx: tx, drv: c.driver}
 	return &Tx{
-		ctx:                ctx,
-		config:             cfg,
-		InformationPackage: NewInformationPackageClient(cfg),
+		ctx:           ctx,
+		config:        cfg,
+		PackageRecord: NewPackageRecordClient(cfg),
 	}, nil
 }
 
 // Debug returns a new debug-client. It's used to get verbose logging on specific operations.
 //
 //	client.Debug().
-//		InformationPackage.
+//		PackageRecord.
 //		Query().
 //		Count(ctx)
 func (c *Client) Debug() *Client {
@@ -177,126 +177,126 @@ func (c *Client) Close() error {
 // Use adds the mutation hooks to all the entity clients.
 // In order to add hooks to a specific client, call: `client.Node.Use(...)`.
 func (c *Client) Use(hooks ...Hook) {
-	c.InformationPackage.Use(hooks...)
+	c.PackageRecord.Use(hooks...)
 }
 
 // Intercept adds the query interceptors to all the entity clients.
 // In order to add interceptors to a specific client, call: `client.Node.Intercept(...)`.
 func (c *Client) Intercept(interceptors ...Interceptor) {
-	c.InformationPackage.Intercept(interceptors...)
+	c.PackageRecord.Intercept(interceptors...)
 }
 
 // Mutate implements the ent.Mutator interface.
 func (c *Client) Mutate(ctx context.Context, m Mutation) (Value, error) {
 	switch m := m.(type) {
-	case *InformationPackageMutation:
-		return c.InformationPackage.mutate(ctx, m)
+	case *PackageRecordMutation:
+		return c.PackageRecord.mutate(ctx, m)
 	default:
 		return nil, fmt.Errorf("db: unknown mutation type %T", m)
 	}
 }
 
-// InformationPackageClient is a client for the InformationPackage schema.
-type InformationPackageClient struct {
+// PackageRecordClient is a client for the PackageRecord schema.
+type PackageRecordClient struct {
 	config
 }
 
-// NewInformationPackageClient returns a client for the InformationPackage from the given config.
-func NewInformationPackageClient(c config) *InformationPackageClient {
-	return &InformationPackageClient{config: c}
+// NewPackageRecordClient returns a client for the PackageRecord from the given config.
+func NewPackageRecordClient(c config) *PackageRecordClient {
+	return &PackageRecordClient{config: c}
 }
 
 // Use adds a list of mutation hooks to the hooks stack.
-// A call to `Use(f, g, h)` equals to `informationpackage.Hooks(f(g(h())))`.
-func (c *InformationPackageClient) Use(hooks ...Hook) {
-	c.hooks.InformationPackage = append(c.hooks.InformationPackage, hooks...)
+// A call to `Use(f, g, h)` equals to `packagerecord.Hooks(f(g(h())))`.
+func (c *PackageRecordClient) Use(hooks ...Hook) {
+	c.hooks.PackageRecord = append(c.hooks.PackageRecord, hooks...)
 }
 
 // Intercept adds a list of query interceptors to the interceptors stack.
-// A call to `Intercept(f, g, h)` equals to `informationpackage.Intercept(f(g(h())))`.
-func (c *InformationPackageClient) Intercept(interceptors ...Interceptor) {
-	c.inters.InformationPackage = append(c.inters.InformationPackage, interceptors...)
+// A call to `Intercept(f, g, h)` equals to `packagerecord.Intercept(f(g(h())))`.
+func (c *PackageRecordClient) Intercept(interceptors ...Interceptor) {
+	c.inters.PackageRecord = append(c.inters.PackageRecord, interceptors...)
 }
 
-// Create returns a builder for creating a InformationPackage entity.
-func (c *InformationPackageClient) Create() *InformationPackageCreate {
-	mutation := newInformationPackageMutation(c.config, OpCreate)
-	return &InformationPackageCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+// Create returns a builder for creating a PackageRecord entity.
+func (c *PackageRecordClient) Create() *PackageRecordCreate {
+	mutation := newPackageRecordMutation(c.config, OpCreate)
+	return &PackageRecordCreate{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
-// CreateBulk returns a builder for creating a bulk of InformationPackage entities.
-func (c *InformationPackageClient) CreateBulk(builders ...*InformationPackageCreate) *InformationPackageCreateBulk {
-	return &InformationPackageCreateBulk{config: c.config, builders: builders}
+// CreateBulk returns a builder for creating a bulk of PackageRecord entities.
+func (c *PackageRecordClient) CreateBulk(builders ...*PackageRecordCreate) *PackageRecordCreateBulk {
+	return &PackageRecordCreateBulk{config: c.config, builders: builders}
 }
 
 // MapCreateBulk creates a bulk creation builder from the given slice. For each item in the slice, the function creates
 // a builder and applies setFunc on it.
-func (c *InformationPackageClient) MapCreateBulk(slice any, setFunc func(*InformationPackageCreate, int)) *InformationPackageCreateBulk {
+func (c *PackageRecordClient) MapCreateBulk(slice any, setFunc func(*PackageRecordCreate, int)) *PackageRecordCreateBulk {
 	rv := reflect.ValueOf(slice)
 	if rv.Kind() != reflect.Slice {
-		return &InformationPackageCreateBulk{err: fmt.Errorf("calling to InformationPackageClient.MapCreateBulk with wrong type %T, need slice", slice)}
+		return &PackageRecordCreateBulk{err: fmt.Errorf("calling to PackageRecordClient.MapCreateBulk with wrong type %T, need slice", slice)}
 	}
-	builders := make([]*InformationPackageCreate, rv.Len())
+	builders := make([]*PackageRecordCreate, rv.Len())
 	for i := 0; i < rv.Len(); i++ {
 		builders[i] = c.Create()
 		setFunc(builders[i], i)
 	}
-	return &InformationPackageCreateBulk{config: c.config, builders: builders}
+	return &PackageRecordCreateBulk{config: c.config, builders: builders}
 }
 
-// Update returns an update builder for InformationPackage.
-func (c *InformationPackageClient) Update() *InformationPackageUpdate {
-	mutation := newInformationPackageMutation(c.config, OpUpdate)
-	return &InformationPackageUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
+// Update returns an update builder for PackageRecord.
+func (c *PackageRecordClient) Update() *PackageRecordUpdate {
+	mutation := newPackageRecordMutation(c.config, OpUpdate)
+	return &PackageRecordUpdate{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
 // UpdateOne returns an update builder for the given entity.
-func (c *InformationPackageClient) UpdateOne(_m *InformationPackage) *InformationPackageUpdateOne {
-	mutation := newInformationPackageMutation(c.config, OpUpdateOne, withInformationPackage(_m))
-	return &InformationPackageUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+func (c *PackageRecordClient) UpdateOne(_m *PackageRecord) *PackageRecordUpdateOne {
+	mutation := newPackageRecordMutation(c.config, OpUpdateOne, withPackageRecord(_m))
+	return &PackageRecordUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
 // UpdateOneID returns an update builder for the given id.
-func (c *InformationPackageClient) UpdateOneID(id int) *InformationPackageUpdateOne {
-	mutation := newInformationPackageMutation(c.config, OpUpdateOne, withInformationPackageID(id))
-	return &InformationPackageUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
+func (c *PackageRecordClient) UpdateOneID(id int) *PackageRecordUpdateOne {
+	mutation := newPackageRecordMutation(c.config, OpUpdateOne, withPackageRecordID(id))
+	return &PackageRecordUpdateOne{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
-// Delete returns a delete builder for InformationPackage.
-func (c *InformationPackageClient) Delete() *InformationPackageDelete {
-	mutation := newInformationPackageMutation(c.config, OpDelete)
-	return &InformationPackageDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
+// Delete returns a delete builder for PackageRecord.
+func (c *PackageRecordClient) Delete() *PackageRecordDelete {
+	mutation := newPackageRecordMutation(c.config, OpDelete)
+	return &PackageRecordDelete{config: c.config, hooks: c.Hooks(), mutation: mutation}
 }
 
 // DeleteOne returns a builder for deleting the given entity.
-func (c *InformationPackageClient) DeleteOne(_m *InformationPackage) *InformationPackageDeleteOne {
+func (c *PackageRecordClient) DeleteOne(_m *PackageRecord) *PackageRecordDeleteOne {
 	return c.DeleteOneID(_m.ID)
 }
 
 // DeleteOneID returns a builder for deleting the given entity by its id.
-func (c *InformationPackageClient) DeleteOneID(id int) *InformationPackageDeleteOne {
-	builder := c.Delete().Where(informationpackage.ID(id))
+func (c *PackageRecordClient) DeleteOneID(id int) *PackageRecordDeleteOne {
+	builder := c.Delete().Where(packagerecord.ID(id))
 	builder.mutation.id = &id
 	builder.mutation.op = OpDeleteOne
-	return &InformationPackageDeleteOne{builder}
+	return &PackageRecordDeleteOne{builder}
 }
 
-// Query returns a query builder for InformationPackage.
-func (c *InformationPackageClient) Query() *InformationPackageQuery {
-	return &InformationPackageQuery{
+// Query returns a query builder for PackageRecord.
+func (c *PackageRecordClient) Query() *PackageRecordQuery {
+	return &PackageRecordQuery{
 		config: c.config,
-		ctx:    &QueryContext{Type: TypeInformationPackage},
+		ctx:    &QueryContext{Type: TypePackageRecord},
 		inters: c.Interceptors(),
 	}
 }
 
-// Get returns a InformationPackage entity by its id.
-func (c *InformationPackageClient) Get(ctx context.Context, id int) (*InformationPackage, error) {
-	return c.Query().Where(informationpackage.ID(id)).Only(ctx)
+// Get returns a PackageRecord entity by its id.
+func (c *PackageRecordClient) Get(ctx context.Context, id int) (*PackageRecord, error) {
+	return c.Query().Where(packagerecord.ID(id)).Only(ctx)
 }
 
 // GetX is like Get, but panics if an error occurs.
-func (c *InformationPackageClient) GetX(ctx context.Context, id int) *InformationPackage {
+func (c *PackageRecordClient) GetX(ctx context.Context, id int) *PackageRecord {
 	obj, err := c.Get(ctx, id)
 	if err != nil {
 		panic(err)
@@ -305,36 +305,36 @@ func (c *InformationPackageClient) GetX(ctx context.Context, id int) *Informatio
 }
 
 // Hooks returns the client hooks.
-func (c *InformationPackageClient) Hooks() []Hook {
-	return c.hooks.InformationPackage
+func (c *PackageRecordClient) Hooks() []Hook {
+	return c.hooks.PackageRecord
 }
 
 // Interceptors returns the client interceptors.
-func (c *InformationPackageClient) Interceptors() []Interceptor {
-	return c.inters.InformationPackage
+func (c *PackageRecordClient) Interceptors() []Interceptor {
+	return c.inters.PackageRecord
 }
 
-func (c *InformationPackageClient) mutate(ctx context.Context, m *InformationPackageMutation) (Value, error) {
+func (c *PackageRecordClient) mutate(ctx context.Context, m *PackageRecordMutation) (Value, error) {
 	switch m.Op() {
 	case OpCreate:
-		return (&InformationPackageCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+		return (&PackageRecordCreate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
 	case OpUpdate:
-		return (&InformationPackageUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+		return (&PackageRecordUpdate{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
 	case OpUpdateOne:
-		return (&InformationPackageUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
+		return (&PackageRecordUpdateOne{config: c.config, hooks: c.Hooks(), mutation: m}).Save(ctx)
 	case OpDelete, OpDeleteOne:
-		return (&InformationPackageDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
+		return (&PackageRecordDelete{config: c.config, hooks: c.Hooks(), mutation: m}).Exec(ctx)
 	default:
-		return nil, fmt.Errorf("db: unknown InformationPackage mutation op: %q", m.Op())
+		return nil, fmt.Errorf("db: unknown PackageRecord mutation op: %q", m.Op())
 	}
 }
 
 // hooks and interceptors per client, for fast access.
 type (
 	hooks struct {
-		InformationPackage []ent.Hook
+		PackageRecord []ent.Hook
 	}
 	inters struct {
-		InformationPackage []ent.Interceptor
+		PackageRecord []ent.Interceptor
 	}
 )

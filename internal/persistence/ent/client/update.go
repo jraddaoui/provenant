@@ -11,22 +11,22 @@ import (
 	"github.com/jraddaoui/provenant/internal/enums"
 	"github.com/jraddaoui/provenant/internal/ocfl"
 	"github.com/jraddaoui/provenant/internal/persistence"
-	"github.com/jraddaoui/provenant/internal/persistence/ent/db/informationpackage"
+	"github.com/jraddaoui/provenant/internal/persistence/ent/db/packagerecord"
 )
 
 func (c *client) ReserveUpdate(
 	ctx context.Context,
 	id uuid.UUID,
 	r *persistence.ObjectUpdate,
-) (*persistence.InformationPackage, error) {
+) (*persistence.Package, error) {
 	if r == nil || r.ID == uuid.Nil || len(r.BaseDigest) != 128 || r.CreatedAt.IsZero() {
 		return nil, persistence.ErrNotValid
 	}
 	if _, err := ocfl.NextVersion(r.BaseVersion); err != nil {
 		return nil, persistence.ErrNotValid
 	}
-	n, err := c.ent.InformationPackage.Update().
-		Where(informationpackage.UUID(id), informationpackage.StatusEQ(enums.StatusCompleted), informationpackage.InventoryDigestEQ(r.BaseDigest), informationpackage.VersionEQ(r.BaseVersion)).
+	n, err := c.ent.PackageRecord.Update().
+		Where(packagerecord.UUID(id), packagerecord.StatusEQ(enums.StatusCompleted), packagerecord.InventoryDigestEQ(r.BaseDigest), packagerecord.VersionEQ(r.BaseVersion)).
 		SetStatus(enums.StatusQueued).
 		SetUpdateID(r.ID.String()).
 		SetUpdateRequest(r).
@@ -49,8 +49,8 @@ func (c *client) ReserveUpdate(
 func (c *client) LockedUpdate(
 	ctx context.Context,
 	id, updateID uuid.UUID,
-	fn func(*persistence.InformationPackage) error,
-) (*persistence.InformationPackage, error) {
+	fn func(*persistence.Package) error,
+) (*persistence.Package, error) {
 	if updateID == uuid.Nil {
 		return nil, persistence.ErrNotValid
 	}
@@ -59,14 +59,14 @@ func (c *client) LockedUpdate(
 		return nil, err
 	}
 	defer func() { _ = tx.Rollback() }()
-	_, err = tx.InformationPackage.Update().
-		Where(informationpackage.UUID(id), informationpackage.UpdateIDEQ(updateID.String())).
+	_, err = tx.PackageRecord.Update().
+		Where(packagerecord.UUID(id), packagerecord.UpdateIDEQ(updateID.String())).
 		SetUpdateID(updateID.String()).
 		Save(ctx)
 	if err != nil {
 		return nil, dbError(err)
 	}
-	row, err := tx.InformationPackage.Query().Where(informationpackage.UUID(id)).Only(ctx)
+	row, err := tx.PackageRecord.Query().Where(packagerecord.UUID(id)).Only(ctx)
 	if err != nil {
 		return nil, dbError(err)
 	}
@@ -77,7 +77,7 @@ func (c *client) LockedUpdate(
 	if err := fn(a); err != nil {
 		return nil, err
 	}
-	_, err = tx.InformationPackage.UpdateOneID(row.ID).
+	_, err = tx.PackageRecord.UpdateOneID(row.ID).
 		SetStatus(a.Status).
 		SetExpectedDigest(a.ExpectedDigest).
 		SetInventoryDigest(a.InventoryDigest).

@@ -21,7 +21,7 @@ activityTimeout = "1h"
 heartbeatTimeout = "20s"
 [event]
 redisAddress = "redis://redis.provenant:6379"
-redisChannel = "provenant-information-package-events"
+redisChannel = "provenant-package-events"
 [log]
 level = "info"
 format = "json"

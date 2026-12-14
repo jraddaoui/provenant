@@ -31,14 +31,14 @@ func main() {
 	}
 }
 func run() error {
-	stage := flag.String("stage", "extract-information-package", "activity at which to kill the owning pod")
+	stage := flag.String("stage", "extract-package", "activity at which to kill the owning pod")
 	confirm := flag.Bool("confirm-worker-loss", false, "allow killing local provenant-server pods")
 	flag.Parse()
 	if !*confirm {
 		return errors.New("requires --confirm-worker-loss")
 	}
 	switch *stage {
-	case "extract-information-package", "create-ocfl-object", "publish-ocfl-object":
+	case "extract-package", "create-ocfl-object", "publish-ocfl-object":
 	default:
 		return errors.New("unsupported stage")
 	}
@@ -98,7 +98,7 @@ func run() error {
 		}
 		pw.CloseWithError(err)
 	}()
-	req, err := http.NewRequestWithContext(ctx, "POST", "http://127.0.0.1:8080/api/information-packages/upload", pr)
+	req, err := http.NewRequestWithContext(ctx, "POST", "http://127.0.0.1:8080/api/packages/upload", pr)
 	if err != nil {
 		return err
 	}
@@ -146,7 +146,7 @@ func run() error {
 	if !killed {
 		return errors.New("target activity not observed")
 	}
-	endpoint := "http://127.0.0.1:8080/api/information-packages/" + accepted.UUID
+	endpoint := "http://127.0.0.1:8080/api/packages/" + accepted.UUID
 	for time.Now().Before(deadline) {
 		req, _ := http.NewRequestWithContext(ctx, "GET", endpoint, nil)
 		res, e := http.DefaultClient.Do(req)

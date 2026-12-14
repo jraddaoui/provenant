@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface UploadResponseBody {
     /**
-     * Information package UUID
+     * Package UUID
      * @type {string}
      * @memberof UploadResponseBody
      */
