@@ -73,11 +73,18 @@ func (e Engine) Update(ctx context.Context, r ocfl.UpdateRequest) (ocfl.Created,
 			return result, err
 		}
 	}
+	if update.NewState().Eq(update.BaseState()) {
+		// Staging hashes the uploaded bytes. Return the verified base reference
+		// without finalizing an inventory or creating a version directory.
+		return ocfl.Created{
+			Directory: r.Directory, ObjectPath: r.ObjectPath, ID: r.ID,
+			Version: r.BaseVersion, InventoryDigest: r.BaseDigest,
+		}, nil
+	}
 	err = update.Finalize(
 		r.Change.Kind.Message(),
 		lib.User{Name: r.Agent, Address: "https://github.com/jraddaoui/provenant"},
 		lib.FinalizeWithVersionCreated(r.Created),
-		lib.FinalizeWithUnchangedVersionState(),
 		lib.FinalizeWithOCFLSpec(lib.Spec("1.1")),
 		lib.FinalizeWithContentPathFunc(originalContentPaths),
 	)

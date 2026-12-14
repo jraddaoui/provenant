@@ -219,7 +219,7 @@ func informationPackagesUsage() {
 	fmt.Fprintln(os.Stderr, `    list: List implements list.`)
 	fmt.Fprintln(os.Stderr, `    show: Show implements show.`)
 	fmt.Fprintln(os.Stderr, `    upload: Upload implements upload.`)
-	fmt.Fprintln(os.Stderr, `    update: Upload exactly one file to update an information package. Additions select an existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current.`)
+	fmt.Fprintln(os.Stderr, `    update: Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.`)
 	fmt.Fprintln(os.Stderr, `    download: Download a ZIP, or one file when path is supplied. Paths are relative to the selected logical version or full OCFL object, without the ZIP root directory.`)
 	fmt.Fprintln(os.Stderr, `    versions: Versions implements versions.`)
 	fmt.Fprintln(os.Stderr, `    files: List file paths relative to the download root. Omit version for the full stored OCFL object; select vN for its logical files. This is a structure listing, not content fixity verification.`)
@@ -299,7 +299,7 @@ func informationPackagesUpdateUsage() {
 
 	// Description
 	fmt.Fprintln(os.Stderr)
-	fmt.Fprintln(os.Stderr, `Upload exactly one file to update an information package. Additions select an existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current.`)
+	fmt.Fprintln(os.Stderr, `Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.`)
 
 	// Flags list
 	fmt.Fprintln(os.Stderr, `    -uuid STRING: Information package UUID`)

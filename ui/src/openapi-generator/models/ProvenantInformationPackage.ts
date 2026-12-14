@@ -68,6 +68,12 @@ export interface ProvenantInformationPackage {
      */
     updateKind?: string;
     /**
+     * The latest completed replacement matched the current content; no version was created
+     * @type {boolean}
+     * @memberof ProvenantInformationPackage
+     */
+    updateUnchanged?: boolean;
+    /**
      * Creation time of the latest successfully published version; initially the package creation time
      * @type {Date}
      * @memberof ProvenantInformationPackage
@@ -132,6 +138,7 @@ export function ProvenantInformationPackageFromJSONTyped(json: any, ignoreDiscri
         'sourceSize': json['source_size'],
         'status': json['status'],
         'updateKind': json['update_kind'] == null ? undefined : json['update_kind'],
+        'updateUnchanged': json['update_unchanged'] == null ? undefined : json['update_unchanged'],
         'updatedAt': (new Date(json['updated_at'])),
         'uuid': json['uuid'],
         'version': json['version'] == null ? undefined : json['version'],
@@ -157,6 +164,7 @@ export function ProvenantInformationPackageToJSONTyped(value?: ProvenantInformat
         'source_size': value['sourceSize'],
         'status': value['status'],
         'update_kind': value['updateKind'],
+        'update_unchanged': value['updateUnchanged'],
         'updated_at': value['updatedAt'].toISOString(),
         'uuid': value['uuid'],
         'version': value['version'],

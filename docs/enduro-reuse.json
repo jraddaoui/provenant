@@ -452,7 +452,7 @@
       "path": "internal/aips/service.go",
       "sha256": "b168e99d2c29279cab3055f1579426c058138f67ecbd1545a3007742707f3a05"
     },
-    "adaptations": "Adapted upload compensation and ambiguous-start/reconciliation tests to immutable source evidence, one bucket and native OCFL finalization.",
+    "adaptations": "Adapted upload compensation and ambiguous-start/reconciliation tests to immutable source evidence, one bucket and native OCFL finalization. Exposes a persisted no-change result for completed identical replacements.",
     "license": "Apache-2.0"
   },
   {
@@ -1194,7 +1194,7 @@
       "path": "ui/src/pages/aips/[id].vue",
       "sha256": "fce24ed9a582d7c4cde5aac96f91ac7774ef5614fedaaf1d8c8a96cc82b7abb1"
     },
-    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Detail-only update entry point and update-aware processing status; moved to an index route to support the sibling update wizard.",
+    "adaptations": "Retained Vue/theme/navigation/pagination scaffolding; information-package API/routes, one-file uploads, prototype branding and detail-only version exports replace AIP/profile/report behavior. Original layered-object SVG is separately authored. Detail-only update entry point and update-aware processing status; moved to an index route to support the sibling update wizard. Completed identical replacements show a warning instead of a new-version success message.",
     "license": "Apache-2.0"
   },
   {

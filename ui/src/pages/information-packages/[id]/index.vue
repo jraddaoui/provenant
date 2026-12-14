@@ -106,6 +106,13 @@ onBeforeUnmount(() => {
       }}
       This page updates automatically.
     </div>
+    <div
+      v-else-if="store.detail.updateUnchanged"
+      class="alert alert-warning"
+      role="alert"
+    >
+      No changes detected, a new version was not created
+    </div>
     <div v-else class="alert alert-success" role="status">
       {{
         store.detail.updateKind

@@ -136,12 +136,19 @@ func (a *Activities) CleanupWarning(ctx context.Context, p StatusParams) error {
 func (a *Activities) Expect(ctx context.Context, p ObjectParams) error {
 	if p.UpdateID != uuid.Nil {
 		_, err := a.Persistence.LockedUpdate(ctx, p.UUID, p.UpdateID, func(item *persistence.InformationPackage) error {
+			r := item.UpdateRequest
+			next, err := ocfl.NextVersion(r.BaseVersion)
+			if err != nil || (!r.Unchanged(p.Object.Version, p.Object.InventoryDigest) && p.Object.Version != next) ||
+				item.ObjectID != p.Object.ID {
+				return persistence.ErrConflict
+			}
 			if (item.Status != enums.StatusProcessing && item.Status != enums.StatusCompleted) ||
 				(item.ExpectedDigest != "" && item.ExpectedDigest != p.Object.InventoryDigest) ||
 				len(p.Object.InventoryDigest) != 128 ||
 				item.ObjectPath != p.Object.ObjectPath {
 				return persistence.ErrConflict
 			}
+			// The base digest records a verified no-change result for recovery.
 			item.ExpectedDigest = p.Object.InventoryDigest
 			return nil
 		})

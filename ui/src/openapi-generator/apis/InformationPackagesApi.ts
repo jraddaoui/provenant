@@ -216,20 +216,20 @@ export interface InformationPackagesApiInterface {
      * @param {string} version Current OCFL version
      * @param {string} uuid Information package UUID
      * @param {string} contentType Multipart content type with boundary
-     * @param {string} [path] Existing logical directory or file; empty for the logical root
+     * @param {string} [path] Logical directory for an addition or existing file for a replacement; empty for the logical root
      * @throws {RequiredError}
      * @memberof InformationPackagesApiInterface
      */
     informationPackagesUpdateRequestOpts(requestParameters: InformationPackagesUpdateRequest): Promise<runtime.RequestOpts>;
 
     /**
-     * Upload exactly one file to update an information package. Additions select an existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current.
+     * Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.
      * @summary update information_packages
      * @param {'add-object' | 'add-metadata' | 'edit-metadata' | 'modify-object'} kind Update type
      * @param {string} version Current OCFL version
      * @param {string} uuid Information package UUID
      * @param {string} contentType Multipart content type with boundary
-     * @param {string} [path] Existing logical directory or file; empty for the logical root
+     * @param {string} [path] Logical directory for an addition or existing file for a replacement; empty for the logical root
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof InformationPackagesApiInterface
@@ -237,7 +237,7 @@ export interface InformationPackagesApiInterface {
     informationPackagesUpdateRaw(requestParameters: InformationPackagesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UploadResponseBody>>;
 
     /**
-     * Upload exactly one file to update an information package. Additions select an existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current.
+     * Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.
      * update information_packages
      */
     informationPackagesUpdate(requestParameters: InformationPackagesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UploadResponseBody>;
@@ -593,7 +593,7 @@ export class InformationPackagesApi extends runtime.BaseAPI implements Informati
     }
 
     /**
-     * Upload exactly one file to update an information package. Additions select an existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current.
+     * Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.
      * update information_packages
      */
     async informationPackagesUpdateRaw(requestParameters: InformationPackagesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UploadResponseBody>> {
@@ -604,7 +604,7 @@ export class InformationPackagesApi extends runtime.BaseAPI implements Informati
     }
 
     /**
-     * Upload exactly one file to update an information package. Additions select an existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current.
+     * Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.
      * update information_packages
      */
     async informationPackagesUpdate(requestParameters: InformationPackagesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UploadResponseBody> {

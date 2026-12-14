@@ -114,6 +114,10 @@ func (a *Activities) publishUpdate(ctx context.Context, p ObjectParams) error {
 	item, err := a.Persistence.LockedUpdate(ctx, p.UUID, p.UpdateID, func(item *persistence.InformationPackage) error {
 		r := item.UpdateRequest
 		next, e := ocfl.NextVersion(r.BaseVersion)
+		unchanged := r.Unchanged(p.Object.Version, p.Object.InventoryDigest)
+		if unchanged {
+			next = r.BaseVersion
+		}
 		if e != nil || next != p.Object.Version || item.ExpectedDigest != p.Object.InventoryDigest ||
 			item.ObjectPath != p.Object.ObjectPath ||
 			item.ObjectID != p.Object.ID {
@@ -125,15 +129,28 @@ func (a *Activities) publishUpdate(ctx context.Context, p ObjectParams) error {
 			}
 			return nil
 		}
-		if item.Status != enums.StatusProcessing {
+		if item.Status != enums.StatusProcessing || item.Version != r.BaseVersion ||
+			item.InventoryDigest != r.BaseDigest {
 			return persistence.ErrConflict
 		}
-		if err := a.Storage.PublishUpdate(ctx, p.Object, r.BaseVersion, r.BaseDigest); err != nil {
-			return err
+		if unchanged {
+			// The session verified base and source bytes. Recheck the committed
+			// reference under the operation lock; this path writes no OCFL files.
+			src, err := a.Storage.Object(item.ObjectPath)
+			if err != nil {
+				return err
+			}
+			if _, err := a.Updates.Read(ctx, src, r.BaseDigest, item.ObjectID); err != nil {
+				return err
+			}
+		} else {
+			if err := a.Storage.PublishUpdate(ctx, p.Object, r.BaseVersion, r.BaseDigest); err != nil {
+				return err
+			}
+			item.UpdatedAt = r.CreatedAt
 		}
 		item.InventoryDigest = p.Object.InventoryDigest
 		item.Version = next
-		item.UpdatedAt = r.CreatedAt
 		item.Status = enums.StatusCompleted
 		item.Failure = ""
 		return nil

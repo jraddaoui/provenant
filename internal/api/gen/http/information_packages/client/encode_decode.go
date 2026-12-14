@@ -1278,17 +1278,18 @@ func DecodeMonitorResponse(decoder func(*http.Response) goahttp.Decoder, restore
 // a value of type *ProvenantInformationPackageResponseBody.
 func unmarshalProvenantInformationPackageResponseBodyToInformationpackagesProvenantInformationPackage(v *ProvenantInformationPackageResponseBody) *informationpackages.ProvenantInformationPackage {
 	res := &informationpackages.ProvenantInformationPackage{
-		UUID:           *v.UUID,
-		Name:           *v.Name,
-		Status:         *v.Status,
-		CreatedAt:      *v.CreatedAt,
-		UpdatedAt:      *v.UpdatedAt,
-		ObjectID:       v.ObjectID,
-		Version:        v.Version,
-		Failure:        v.Failure,
-		CleanupWarning: v.CleanupWarning,
-		UpdateKind:     v.UpdateKind,
-		SourceSize:     *v.SourceSize,
+		UUID:            *v.UUID,
+		Name:            *v.Name,
+		Status:          *v.Status,
+		CreatedAt:       *v.CreatedAt,
+		UpdatedAt:       *v.UpdatedAt,
+		ObjectID:        v.ObjectID,
+		Version:         v.Version,
+		Failure:         v.Failure,
+		CleanupWarning:  v.CleanupWarning,
+		UpdateKind:      v.UpdateKind,
+		UpdateUnchanged: v.UpdateUnchanged,
+		SourceSize:      *v.SourceSize,
 	}
 
 	return res

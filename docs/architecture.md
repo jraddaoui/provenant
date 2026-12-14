@@ -85,17 +85,30 @@ create another update. Original source identity and size remain unchanged.
 `created_at` remains the package creation time. Persisted `updated_at` starts at
 that value and advances to the new version's stable creation time only when
 publication or verified recovery completes. It is saved with the current version
-and inventory reference. Status changes, failed updates, cleanup and idempotent
-retries do not advance it. The API exposes both dates in UTC.
+and inventory reference. Status changes, failed updates, cleanup, identical
+replacements and idempotent retries do not advance it. The API exposes both dates
+in UTC.
 
 A session downloads the immutable base version's inventory and all retained files,
 verifies content digests, and downloads the new file with its SHA-256/size check.
 It can reconstruct the base even after an interrupted root-inventory switch.
 Every activity retry builds in fresh scratch. The ocfl-go adapter checks the base
 inventory and head, stages the change, and creates the next version using stable
-persisted time and the same original-content-path policy as ingest. Identical
-replacement bytes still create a version. The expected new inventory digest is
-persisted before writing.
+persisted time and the same original-content-path policy as ingest. After staging
+hashes the uploaded bytes, the adapter compares the complete new and base logical
+states. An identical replacement returns the base reference without finalizing
+an inventory or creating a version directory. Adding another logical name or
+changing a file to bytes stored elsewhere still changes state and creates a
+version. Detection runs in the worker; the web upload request remains asynchronous.
+
+The expected inventory digest is persisted before completion. For an unchanged
+replacement, it equals the base digest and acts as a durable no-change marker.
+The completion activity rechecks that reference under the existing operation
+lock, writes no OCFL files and preserves the version and dates. The API derives
+`update_unchanged` from the completed operation and pinned base; the view renders
+the warning after events or reload. A subsequent reservation clears it while
+processing, and a changed update completes normally. Upload sources remain
+retained under the existing policy.
 
 Publication and finalization hold the package's MySQL row lock and check its
 update UUID. Delayed attempts from older updates cannot mutate a newly reserved
@@ -112,7 +125,9 @@ access to a potentially partial object. A failure before an expected digest is
 recorded becomes error. Once publication may have begun, failed attempts retain
 processing status, expected evidence and diagnostic text. Reconciliation checks
 stopped workflows and can finalize only the exact expected complete object,
-including content and base inventory verification. Missing or conflicting evidence
+including content and base inventory verification. An expected base digest can
+recover an unchanged replacement without advancing the version or date; it is
+not a valid completion marker for additions. Missing or conflicting evidence
 leaves the package unavailable for operator review; it is not automatically deleted
 or rolled back. Canceled executions remain canceled. The latest update request is
 stored on the package; this is operational recovery data, not a provenance ledger.

@@ -26,9 +26,11 @@ type Service interface {
 	Show(context.Context, *ShowPayload) (res *ProvenantInformationPackage, err error)
 	// Upload implements upload.
 	Upload(context.Context, *UploadPayload, io.ReadCloser) (res *UploadResult, err error)
-	// Upload exactly one file to update an information package. Additions select
-	// an existing logical directory; replacements select an existing logical file
-	// and preserve its filename. The selected version must still be current.
+	// Upload exactly one file to update an information package. Additions select a
+	// new or existing logical directory; replacements select an existing logical
+	// file and preserve its filename. The selected version must still be current.
+	// The asynchronous workflow completes identical replacements without creating
+	// a version.
 	Update(context.Context, *UpdatePayload, io.ReadCloser) (res *UpdateResult, err error)
 	// Download a ZIP, or one file when path is supplied. Paths are relative to the
 	// selected logical version or full OCFL object, without the ZIP root directory.
@@ -180,6 +182,9 @@ type ProvenantInformationPackage struct {
 	CleanupWarning *string
 	// Most recently submitted OCFL update type
 	UpdateKind *string
+	// The latest completed replacement matched the current content; no version was
+	// created
+	UpdateUnchanged *bool
 	// Original uploaded archive size in bytes
 	SourceSize int64
 }
@@ -206,7 +211,8 @@ type UpdatePayload struct {
 	UUID string
 	// Update type
 	Kind string
-	// Existing logical directory or file; empty for the logical root
+	// Logical directory for an addition or existing file for a replacement; empty
+	// for the logical root
 	Path string
 	// Current OCFL version
 	Version string
@@ -508,11 +514,12 @@ func newProvenantInformationPackageCollectionView(res ProvenantInformationPackag
 // ProvenantInformationPackage to service type ProvenantInformationPackage.
 func newProvenantInformationPackage(vres *informationpackagesviews.ProvenantInformationPackageView) *ProvenantInformationPackage {
 	res := &ProvenantInformationPackage{
-		ObjectID:       vres.ObjectID,
-		Version:        vres.Version,
-		Failure:        vres.Failure,
-		CleanupWarning: vres.CleanupWarning,
-		UpdateKind:     vres.UpdateKind,
+		ObjectID:        vres.ObjectID,
+		Version:         vres.Version,
+		Failure:         vres.Failure,
+		CleanupWarning:  vres.CleanupWarning,
+		UpdateKind:      vres.UpdateKind,
+		UpdateUnchanged: vres.UpdateUnchanged,
 	}
 	if vres.UUID != nil {
 		res.UUID = *vres.UUID
@@ -540,17 +547,18 @@ func newProvenantInformationPackage(vres *informationpackagesviews.ProvenantInfo
 // ProvenantInformationPackageView using the "default" view.
 func newProvenantInformationPackageView(res *ProvenantInformationPackage) *informationpackagesviews.ProvenantInformationPackageView {
 	vres := &informationpackagesviews.ProvenantInformationPackageView{
-		UUID:           &res.UUID,
-		Name:           &res.Name,
-		Status:         &res.Status,
-		CreatedAt:      &res.CreatedAt,
-		UpdatedAt:      &res.UpdatedAt,
-		ObjectID:       res.ObjectID,
-		Version:        res.Version,
-		Failure:        res.Failure,
-		CleanupWarning: res.CleanupWarning,
-		UpdateKind:     res.UpdateKind,
-		SourceSize:     &res.SourceSize,
+		UUID:            &res.UUID,
+		Name:            &res.Name,
+		Status:          &res.Status,
+		CreatedAt:       &res.CreatedAt,
+		UpdatedAt:       &res.UpdatedAt,
+		ObjectID:        res.ObjectID,
+		Version:         res.Version,
+		Failure:         res.Failure,
+		CleanupWarning:  res.CleanupWarning,
+		UpdateKind:      res.UpdateKind,
+		UpdateUnchanged: res.UpdateUnchanged,
+		SourceSize:      &res.SourceSize,
 	}
 	return vres
 }

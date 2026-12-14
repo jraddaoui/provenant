@@ -124,6 +124,44 @@ func TestLiveOCFLUpdates(t *testing.T) {
 		query := url.Values{"kind": {kind}, "path": {target}, "version": {version}}
 		request(ctx, t, "POST", endpoint+"/update?"+query.Encode(), content, bytes.NewReader(body), status)
 	}
+	unchanged := func(kind, target, name, version, value string) {
+		t.Helper()
+		var before, after struct {
+			Version   string
+			UpdatedAt time.Time `json:"updated_at"`
+			Unchanged bool      `json:"update_unchanged"`
+		}
+		if err := json.Unmarshal(request(ctx, t, "GET", endpoint, "", nil, 200), &before); err != nil {
+			t.Fatal(err)
+		}
+		files := unpack(t, request(ctx, t, "GET", endpoint+"/download", "", nil, 200))
+		post(kind, target, version, []string{name}, value, 202)
+		wait(ctx, t, base, id, "completed")
+		if err := json.Unmarshal(request(ctx, t, "GET", endpoint, "", nil, 200), &after); err != nil {
+			t.Fatal(err)
+		}
+		if !after.Unchanged || after.Version != before.Version || !after.UpdatedAt.Equal(before.UpdatedAt) {
+			t.Fatalf(
+				"identical %s changed the version/date or lost its outcome: before %+v, after %+v",
+				kind,
+				before,
+				after,
+			)
+		}
+		if got := unpack(
+			t,
+			request(ctx, t, "GET", endpoint+"/download", "", nil, 200),
+		); !maps.EqualFunc(
+			files,
+			got,
+			bytes.Equal,
+		) {
+			t.Fatalf("identical %s changed stored OCFL files", kind)
+		}
+		checkDates()
+	}
+	unchanged("edit-metadata", "metadata/description.md", "description.md", "v1", "original metadata")
+	unchanged("modify-object", "chapters/one.txt", "one.txt", "v1", "original chapter")
 	post("add-object", "", "v1", []string{"first.bin", "second.bin"}, "two", 400)
 	for _, target := range []string{"../..", "new/../../outside", "/absolute", "new//nested", `new\nested`, "plain.bin/nested"} {
 		post("add-object", target, "v1", []string{"new.bin"}, "new", 400)
@@ -149,12 +187,13 @@ func TestLiveOCFLUpdates(t *testing.T) {
 		var current struct {
 			Version, Name string
 			SourceSize    int64 `json:"source_size"`
+			Unchanged     bool  `json:"update_unchanged"`
 		}
 		if err := json.Unmarshal(request(ctx, t, "GET", endpoint, "", nil, 200), &current); err != nil {
 			t.Fatal(err)
 		}
 		if current.Version != fmt.Sprintf("v%d", i+2) || current.Name != "ocfl-update-acceptance.zip" ||
-			current.SourceSize != int64(archive.Len()) {
+			current.SourceSize != int64(archive.Len()) || current.Unchanged {
 			t.Fatalf("wrong object identity/version: %+v", current)
 		}
 		snapshot := maps.Clone(versions[len(versions)-1])
@@ -177,6 +216,8 @@ func TestLiveOCFLUpdates(t *testing.T) {
 			firstUpdateID = row.UpdateRequest.ID
 		}
 	}
+	unchanged("edit-metadata", "metadata/description.md", "description.md", "v5", "edited metadata")
+	unchanged("modify-object", "chapters/one.txt", "one.txt", "v5", "updated chapter")
 	for i, snapshot := range versions {
 		got := unpack(t, request(ctx, t, "GET", endpoint+fmt.Sprintf("/download?version=v%d", i+1), "", nil, 200))
 		if len(got) != len(snapshot) {
@@ -275,7 +316,7 @@ func TestLiveOCFLUpdates(t *testing.T) {
 		t.Fatalf("independent validation: %v: %s", err, output)
 	}
 	t.Logf(
-		"%s: all four update types, single-file/path/stale guards, v1-v5 history, concurrent v6 reservation and rocfl validation passed",
+		"%s: all four update types, unchanged replacements, single-file/path/stale guards, v1-v5 history, concurrent v6 reservation and rocfl validation passed",
 		id,
 	)
 }

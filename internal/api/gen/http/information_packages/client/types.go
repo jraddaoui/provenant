@@ -41,6 +41,9 @@ type ShowResponseBody struct {
 	CleanupWarning *string `form:"cleanup_warning,omitempty" json:"cleanup_warning,omitempty" xml:"cleanup_warning,omitempty"`
 	// Most recently submitted OCFL update type
 	UpdateKind *string `form:"update_kind,omitempty" json:"update_kind,omitempty" xml:"update_kind,omitempty"`
+	// The latest completed replacement matched the current content; no version was
+	// created
+	UpdateUnchanged *bool `form:"update_unchanged,omitempty" json:"update_unchanged,omitempty" xml:"update_unchanged,omitempty"`
 	// Original uploaded archive size in bytes
 	SourceSize *int64 `form:"source_size,omitempty" json:"source_size,omitempty" xml:"source_size,omitempty"`
 }
@@ -820,6 +823,9 @@ type ProvenantInformationPackageResponseBody struct {
 	CleanupWarning *string `form:"cleanup_warning,omitempty" json:"cleanup_warning,omitempty" xml:"cleanup_warning,omitempty"`
 	// Most recently submitted OCFL update type
 	UpdateKind *string `form:"update_kind,omitempty" json:"update_kind,omitempty" xml:"update_kind,omitempty"`
+	// The latest completed replacement matched the current content; no version was
+	// created
+	UpdateUnchanged *bool `form:"update_unchanged,omitempty" json:"update_unchanged,omitempty" xml:"update_unchanged,omitempty"`
 	// Original uploaded archive size in bytes
 	SourceSize *int64 `form:"source_size,omitempty" json:"source_size,omitempty" xml:"source_size,omitempty"`
 }
@@ -1155,17 +1161,18 @@ func NewListInternalError(body *ListInternalErrorResponseBody) *goa.ServiceError
 // "show" endpoint result from a HTTP "OK" response.
 func NewShowProvenantInformationPackageOK(body *ShowResponseBody) *informationpackagesviews.ProvenantInformationPackageView {
 	v := &informationpackagesviews.ProvenantInformationPackageView{
-		UUID:           body.UUID,
-		Name:           body.Name,
-		Status:         body.Status,
-		CreatedAt:      body.CreatedAt,
-		UpdatedAt:      body.UpdatedAt,
-		ObjectID:       body.ObjectID,
-		Version:        body.Version,
-		Failure:        body.Failure,
-		CleanupWarning: body.CleanupWarning,
-		UpdateKind:     body.UpdateKind,
-		SourceSize:     body.SourceSize,
+		UUID:            body.UUID,
+		Name:            body.Name,
+		Status:          body.Status,
+		CreatedAt:       body.CreatedAt,
+		UpdatedAt:       body.UpdatedAt,
+		ObjectID:        body.ObjectID,
+		Version:         body.Version,
+		Failure:         body.Failure,
+		CleanupWarning:  body.CleanupWarning,
+		UpdateKind:      body.UpdateKind,
+		UpdateUnchanged: body.UpdateUnchanged,
+		SourceSize:      body.SourceSize,
 	}
 
 	return v

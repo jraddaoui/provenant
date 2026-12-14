@@ -43,6 +43,14 @@ type ObjectUpdate struct {
 	Change                  ocfl.Change
 	Files                   []UpdateFile
 }
+
+// Unchanged identifies a replacement result that retains the pinned base.
+// Additions change logical state even when their bytes are already stored.
+func (r *ObjectUpdate) Unchanged(version, digest string) bool {
+	return (r.Change.Kind == ocfl.EditMetadata || r.Change.Kind == ocfl.ModifyObject) &&
+		version == r.BaseVersion && len(digest) == 128 && digest == r.BaseDigest
+}
+
 type PageResult struct{ Limit, Offset, Total int }
 
 //go:generate go tool mockgen -typed -destination=fake/mock_persistence.go -package=fake . Service

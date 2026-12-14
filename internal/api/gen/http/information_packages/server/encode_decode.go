@@ -982,17 +982,18 @@ func EncodeMonitorError(encoder func(context.Context, http.ResponseWriter) goaht
 // of type *informationpackages.ProvenantInformationPackage.
 func marshalInformationpackagesProvenantInformationPackageToProvenantInformationPackageResponseBody(v *informationpackages.ProvenantInformationPackage) *ProvenantInformationPackageResponseBody {
 	res := &ProvenantInformationPackageResponseBody{
-		UUID:           v.UUID,
-		Name:           v.Name,
-		Status:         v.Status,
-		CreatedAt:      v.CreatedAt,
-		UpdatedAt:      v.UpdatedAt,
-		ObjectID:       v.ObjectID,
-		Version:        v.Version,
-		Failure:        v.Failure,
-		CleanupWarning: v.CleanupWarning,
-		UpdateKind:     v.UpdateKind,
-		SourceSize:     v.SourceSize,
+		UUID:            v.UUID,
+		Name:            v.Name,
+		Status:          v.Status,
+		CreatedAt:       v.CreatedAt,
+		UpdatedAt:       v.UpdatedAt,
+		ObjectID:        v.ObjectID,
+		Version:         v.Version,
+		Failure:         v.Failure,
+		CleanupWarning:  v.CleanupWarning,
+		UpdateKind:      v.UpdateKind,
+		UpdateUnchanged: v.UpdateUnchanged,
+		SourceSize:      v.SourceSize,
 	}
 
 	return res

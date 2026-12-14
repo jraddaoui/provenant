@@ -5,6 +5,7 @@ package informationpackage
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"github.com/go-logr/logr"
@@ -19,6 +20,41 @@ import (
 	"github.com/jraddaoui/provenant/internal/storage"
 	"github.com/jraddaoui/provenant/internal/testfixture"
 )
+
+func TestUnchangedUpdateIsPublicOnlyAfterVerifiedCompletion(t *testing.T) {
+	digest := strings.Repeat("a", 128)
+	for _, scenario := range []string{"unchanged", "processing", "error", "unverified", "new version", "addition"} {
+		t.Run(scenario, func(t *testing.T) {
+			item := &persistence.InformationPackage{
+				Status:          enums.StatusCompleted,
+				Version:         "v2",
+				InventoryDigest: digest,
+				ExpectedDigest:  digest,
+				UpdateRequest: &persistence.ObjectUpdate{
+					BaseVersion: "v2",
+					BaseDigest:  digest,
+					Change:      ocfl.Change{Kind: ocfl.EditMetadata},
+				},
+			}
+			switch scenario {
+			case "processing":
+				item.Status = enums.StatusProcessing
+			case "error":
+				item.Status = enums.StatusError
+			case "unverified":
+				item.ExpectedDigest = ""
+			case "new version":
+				item.Version = "v3"
+			case "addition":
+				item.UpdateRequest.Change.Kind = ocfl.AddMetadata
+			}
+			result := Public(item)
+			if result.UpdateUnchanged == nil || *result.UpdateUnchanged != (scenario == "unchanged") {
+				t.Fatalf("incorrect no-change outcome: %+v", result)
+			}
+		})
+	}
+}
 
 func (s *testPersistence) ReserveUpdate(
 	ctx context.Context,

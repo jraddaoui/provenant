@@ -45,6 +45,7 @@ paths:
                                       source_size: 1
                                       status: processing
                                       update_kind: abc123
+                                      update_unchanged: false
                                       updated_at: "1970-01-01T00:00:01Z"
                                       uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                                       version: abc123
@@ -115,6 +116,7 @@ paths:
                                 source_size: 1
                                 status: processing
                                 update_kind: abc123
+                                update_unchanged: false
                                 updated_at: "1970-01-01T00:00:01Z"
                                 uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                                 version: abc123
@@ -305,7 +307,7 @@ paths:
             tags:
                 - information_packages
             summary: update information_packages
-            description: Upload exactly one file to update an information package. Additions select an existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current.
+            description: Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.
             operationId: information_packages#update
             parameters:
                 - name: kind
@@ -325,11 +327,11 @@ paths:
                   example: add-metadata
                 - name: path
                   in: query
-                  description: Existing logical directory or file; empty for the logical root
+                  description: Logical directory for an addition or existing file for a replacement; empty for the logical root
                   allowEmptyValue: true
                   schema:
                     type: string
-                    description: Existing logical directory or file; empty for the logical root
+                    description: Logical directory for an addition or existing file for a replacement; empty for the logical root
                     default: ""
                     example: abc123
                   example: abc123
@@ -489,6 +491,7 @@ paths:
                                             source_size: 1
                                             status: processing
                                             update_kind: abc123
+                                            update_unchanged: false
                                             updated_at: "1970-01-01T00:00:01Z"
                                             uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                                             version: abc123
@@ -673,6 +676,7 @@ components:
                     source_size: 1
                     status: processing
                     update_kind: abc123
+                    update_unchanged: false
                     updated_at: "1970-01-01T00:00:01Z"
                     uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                     version: abc123
@@ -697,6 +701,7 @@ components:
                                 source_size: 1
                                 status: processing
                                 update_kind: abc123
+                                update_unchanged: false
                                 updated_at: "1970-01-01T00:00:01Z"
                                 uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                                 version: abc123
@@ -748,6 +753,7 @@ components:
                             source_size: 1
                             status: processing
                             update_kind: abc123
+                            update_unchanged: false
                             updated_at: "1970-01-01T00:00:01Z"
                             uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                             version: abc123
@@ -772,6 +778,7 @@ components:
                     source_size: 1
                     status: processing
                     update_kind: abc123
+                    update_unchanged: false
                     updated_at: "1970-01-01T00:00:01Z"
                     uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                     version: abc123
@@ -796,6 +803,7 @@ components:
                       source_size: 1
                       status: processing
                       update_kind: abc123
+                      update_unchanged: false
                       updated_at: "1970-01-01T00:00:01Z"
                       uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                       version: abc123
@@ -867,6 +875,10 @@ components:
                     type: string
                     description: Most recently submitted OCFL update type
                     example: abc123
+                update_unchanged:
+                    type: boolean
+                    description: The latest completed replacement matched the current content; no version was created
+                    example: false
                 updated_at:
                     type: string
                     description: Creation time of the latest successfully published version; initially the package creation time
@@ -889,6 +901,7 @@ components:
                 source_size: 1
                 status: processing
                 update_kind: abc123
+                update_unchanged: false
                 updated_at: "1970-01-01T00:00:01Z"
                 uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                 version: abc123
@@ -912,6 +925,7 @@ components:
                   source_size: 1
                   status: processing
                   update_kind: abc123
+                  update_unchanged: false
                   updated_at: "1970-01-01T00:00:01Z"
                   uuid: d1845cb6-a5ea-474a-9ab8-26f9bcd919f5
                   version: abc123

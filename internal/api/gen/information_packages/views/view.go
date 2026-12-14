@@ -45,6 +45,9 @@ type ProvenantInformationPackageView struct {
 	CleanupWarning *string
 	// Most recently submitted OCFL update type
 	UpdateKind *string
+	// The latest completed replacement matched the current content; no version was
+	// created
+	UpdateUnchanged *bool
 	// Original uploaded archive size in bytes
 	SourceSize *int64
 }
@@ -299,6 +302,7 @@ var (
 			"failure",
 			"cleanup_warning",
 			"update_kind",
+			"update_unchanged",
 			"source_size",
 		},
 	}
@@ -316,6 +320,7 @@ var (
 			"failure",
 			"cleanup_warning",
 			"update_kind",
+			"update_unchanged",
 			"source_size",
 		},
 	}

@@ -36,6 +36,11 @@ var InformationPackage = ResultType("application/vnd.provenant.information-packa
 	Attribute("failure", String)
 	Attribute("cleanup_warning", String)
 	Attribute("update_kind", String, "Most recently submitted OCFL update type")
+	Attribute(
+		"update_unchanged",
+		Boolean,
+		"The latest completed replacement matched the current content; no version was created",
+	)
 	Attribute("source_size", Int64, "Original uploaded archive size in bytes")
 	Required("uuid", "name", "status", "created_at", "updated_at", "source_size")
 })
@@ -114,7 +119,7 @@ var _ = Service("information_packages", func() {
 	})
 	Method("update", func() {
 		Description(
-			"Upload exactly one file to update an information package. Additions select an existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current.",
+			"Upload exactly one file to update an information package. Additions select a new or existing logical directory; replacements select an existing logical file and preserve its filename. The selected version must still be current. The asynchronous workflow completes identical replacements without creating a version.",
 		)
 		Payload(func() {
 			AttributeUUID("uuid", "Information package UUID")
@@ -127,7 +132,7 @@ var _ = Service("information_packages", func() {
 			Attribute(
 				"path",
 				String,
-				"Existing logical directory or file; empty for the logical root",
+				"Logical directory for an addition or existing file for a replacement; empty for the logical root",
 				func() { Default("") },
 			)
 			Attribute("version", String, "Current OCFL version")

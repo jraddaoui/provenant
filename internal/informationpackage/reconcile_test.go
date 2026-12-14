@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -50,7 +51,7 @@ func (p *recoveryPersistence) LockedUpdate(
 }
 
 func TestReconcileUpdateRequiresCompleteExpectedHistory(t *testing.T) {
-	for _, scenario := range []string{"complete", "missing content", "changed base", "database failure", "canceled"} {
+	for _, scenario := range []string{"complete", "missing content", "changed base", "database failure", "canceled", "unchanged", "unchanged missing content", "unchanged addition"} {
 		t.Run(scenario, func(t *testing.T) {
 			ctx := t.Context()
 			b := memblob.OpenBucket(nil)
@@ -74,6 +75,15 @@ func TestReconcileUpdateRequiresCompleteExpectedHistory(t *testing.T) {
 				UpdateRequest:   &persistence.ObjectUpdate{ID: uuid.New(), BaseVersion: "v1", BaseDigest: base},
 			}
 			previousDate := time.Date(2026, 12, 10, 12, 0, 0, 0, time.UTC)
+			if strings.HasPrefix(scenario, "unchanged") {
+				row.Version, row.InventoryDigest = "v2", digest
+				row.UpdateRequest.BaseVersion, row.UpdateRequest.BaseDigest = "v2", digest
+				row.UpdateRequest.Change.Kind = ocfl.EditMetadata
+				if scenario == "unchanged addition" {
+					row.UpdateRequest.Change.Kind = ocfl.AddMetadata
+				}
+			}
+			originalVersion := row.Version
 			row.CreatedAt, row.UpdatedAt = previousDate, previousDate
 			row.UpdateRequest.CreatedAt = previousDate.Add(time.Hour)
 			p := &recoveryPersistence{item: row, fail: scenario == "database failure"}
@@ -81,7 +91,7 @@ func TestReconcileUpdateRequiresCompleteExpectedHistory(t *testing.T) {
 			if scenario == "canceled" {
 				state = ExecutionCanceled
 			}
-			if scenario == "missing content" {
+			if scenario == "missing content" || scenario == "unchanged missing content" {
 				obj, err := (ocflgo.Engine{}).Read(ctx, mustObject(t, store), digest, testfixture.ObjectID)
 				if err != nil {
 					t.Fatal(err)
@@ -109,11 +119,16 @@ func TestReconcileUpdateRequiresCompleteExpectedHistory(t *testing.T) {
 					row.InventoryDigest != digest || !row.UpdatedAt.Equal(row.UpdateRequest.CreatedAt) {
 					t.Fatalf("did not finalize expected update: %+v %v", row, err)
 				}
+			} else if scenario == "unchanged" {
+				if err != nil || row.Status != enums.StatusCompleted || row.Version != "v2" ||
+					row.InventoryDigest != digest {
+					t.Fatalf("did not recover unchanged update: %+v %v", row, err)
+				}
 			} else if scenario == "canceled" {
 				if err != nil || row.Status != enums.StatusCanceled {
 					t.Fatal("canceled update reported completed", err)
 				}
-			} else if err == nil || row.Status != enums.StatusProcessing || row.Version != "v1" {
+			} else if err == nil || row.Status != enums.StatusProcessing || row.Version != originalVersion {
 				t.Fatal("unverified update finalized", err)
 			}
 			if !row.CreatedAt.Equal(previousDate) || (scenario != "complete" && !row.UpdatedAt.Equal(previousDate)) {

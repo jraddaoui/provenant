@@ -53,9 +53,13 @@ func (s *Service) reconcileUpdate(
 			if err != nil {
 				return err
 			}
+			if a.UpdateRequest.Unchanged(a.Version, a.ExpectedDigest) {
+				next = a.UpdateRequest.BaseVersion
+			} else {
+				a.UpdatedAt = a.UpdateRequest.CreatedAt
+			}
 			a.InventoryDigest = a.ExpectedDigest
 			a.Version = next
-			a.UpdatedAt = a.UpdateRequest.CreatedAt
 			a.Status = enums.StatusCompleted
 			a.Failure = ""
 			return nil
@@ -81,6 +85,9 @@ func (s *Service) verifyUpdated(ctx context.Context, a *persistence.InformationP
 		return err
 	}
 	next, err := ocfl.NextVersion(a.UpdateRequest.BaseVersion)
+	if a.UpdateRequest.Unchanged(a.Version, a.ExpectedDigest) && a.InventoryDigest == a.UpdateRequest.BaseDigest {
+		next = a.UpdateRequest.BaseVersion
+	}
 	if err != nil || obj.Versions()[0].ID != next {
 		return ocfl.ErrConflict
 	}

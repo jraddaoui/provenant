@@ -41,6 +41,9 @@ type ShowResponseBody struct {
 	CleanupWarning *string `form:"cleanup_warning,omitempty" json:"cleanup_warning,omitempty" xml:"cleanup_warning,omitempty"`
 	// Most recently submitted OCFL update type
 	UpdateKind *string `form:"update_kind,omitempty" json:"update_kind,omitempty" xml:"update_kind,omitempty"`
+	// The latest completed replacement matched the current content; no version was
+	// created
+	UpdateUnchanged *bool `form:"update_unchanged,omitempty" json:"update_unchanged,omitempty" xml:"update_unchanged,omitempty"`
 	// Original uploaded archive size in bytes
 	SourceSize int64 `form:"source_size" json:"source_size" xml:"source_size"`
 }
@@ -824,6 +827,9 @@ type ProvenantInformationPackageResponseBody struct {
 	CleanupWarning *string `form:"cleanup_warning,omitempty" json:"cleanup_warning,omitempty" xml:"cleanup_warning,omitempty"`
 	// Most recently submitted OCFL update type
 	UpdateKind *string `form:"update_kind,omitempty" json:"update_kind,omitempty" xml:"update_kind,omitempty"`
+	// The latest completed replacement matched the current content; no version was
+	// created
+	UpdateUnchanged *bool `form:"update_unchanged,omitempty" json:"update_unchanged,omitempty" xml:"update_unchanged,omitempty"`
 	// Original uploaded archive size in bytes
 	SourceSize int64 `form:"source_size" json:"source_size" xml:"source_size"`
 }
@@ -1089,17 +1095,18 @@ func NewListResponseBody(res *informationpackages.ListResult) *ListResponseBody 
 // "show" endpoint of the "information_packages" service.
 func NewShowResponseBody(res *informationpackagesviews.ProvenantInformationPackageView) *ShowResponseBody {
 	body := &ShowResponseBody{
-		UUID:           *res.UUID,
-		Name:           *res.Name,
-		Status:         *res.Status,
-		CreatedAt:      *res.CreatedAt,
-		UpdatedAt:      *res.UpdatedAt,
-		ObjectID:       res.ObjectID,
-		Version:        res.Version,
-		Failure:        res.Failure,
-		CleanupWarning: res.CleanupWarning,
-		UpdateKind:     res.UpdateKind,
-		SourceSize:     *res.SourceSize,
+		UUID:            *res.UUID,
+		Name:            *res.Name,
+		Status:          *res.Status,
+		CreatedAt:       *res.CreatedAt,
+		UpdatedAt:       *res.UpdatedAt,
+		ObjectID:        res.ObjectID,
+		Version:         res.Version,
+		Failure:         res.Failure,
+		CleanupWarning:  res.CleanupWarning,
+		UpdateKind:      res.UpdateKind,
+		UpdateUnchanged: res.UpdateUnchanged,
+		SourceSize:      *res.SourceSize,
 	}
 	return body
 }

@@ -13,6 +13,7 @@ import (
 	"github.com/google/uuid"
 
 	api "github.com/jraddaoui/provenant/internal/api/gen/information_packages"
+	"github.com/jraddaoui/provenant/internal/enums"
 	"github.com/jraddaoui/provenant/internal/event"
 	"github.com/jraddaoui/provenant/internal/ocfl"
 	"github.com/jraddaoui/provenant/internal/persistence"
@@ -48,6 +49,9 @@ func Public(a *persistence.InformationPackage) *api.ProvenantInformationPackage 
 	if a.UpdateRequest != nil {
 		kind := string(a.UpdateRequest.Change.Kind)
 		item.UpdateKind = &kind
+		unchanged := a.Status == enums.StatusCompleted && a.ExpectedDigest == a.InventoryDigest &&
+			a.UpdateRequest.Unchanged(a.Version, a.InventoryDigest)
+		item.UpdateUnchanged = &unchanged
 	}
 	return item
 }

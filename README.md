@@ -113,8 +113,11 @@ directory path with empty, `.` or `..` components, backslashes, colons, control
 characters or a component over 255 bytes is rejected, as is a directory path
 that conflicts with an existing file. Absolute paths are rejected. A stale
 version or concurrent update returns HTTP 409. All types run the same
-`update-ocfl` Temporal workflow and create the next OCFL version, retaining earlier
-versions and the original package identity. The update source is retained in S3.
+`update-ocfl` Temporal workflow. Changed logical content creates the next OCFL
+version, retaining earlier versions and the original package identity. Identical
+replacements finish without creating a version or changing Last updated. The
+view page shows "No changes detected, a new version was not created" and retains
+that warning after reload. The update source is retained in S3.
 
 The detail page follows processing automatically. Browsing and downloading are
 unavailable during the update and resume after verified publication. Storage must
