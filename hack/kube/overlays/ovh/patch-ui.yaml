@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Artefactual Systems Limited
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: provenant-ui
+spec:
+  selector:
+    matchLabels:
+      app: jraddaoui-provenant-ui
+  template:
+    metadata:
+      labels:
+        app: jraddaoui-provenant-ui
+    spec:
+      serviceAccountName: default
+      automountServiceAccountToken: false
+      containers:
+        - name: provenant-ui
+          env:
+            - name: PROVENANT_API_ADDRESS
+              value: jraddaoui-provenant-server.provenant:9000
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi

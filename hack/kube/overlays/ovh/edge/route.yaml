@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Artefactual Systems Limited
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: jraddaoui-provenant
+  namespace: provenant
+  annotations:
+    kubernetes.io/ingress.class: passage-edge
+spec:
+  entryPoints: [native]
+  routes:
+    - match: PathPrefix(`/`)
+      kind: Rule
+      middlewares:
+        - name: demo-auth
+      services:
+        - name: jraddaoui-provenant-ui
+          port: 80
+  # Uses passage-edge's default TLSStore and existing passage-ip-tls certificate.
+  tls: {}

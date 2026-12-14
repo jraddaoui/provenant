@@ -9,9 +9,9 @@ export GOLANGCI_LINT_CACHE ?= /tmp/provenant-lint-cache
 BINE_PATH = $(shell GOTOOLCHAIN=go1.27.4 GOFLAGS=-buildvcs=false GOCACHE=/tmp/provenant-go-cache go tool bine path)
 export PATH := $(BINE_PATH):$(PATH)
 
-.PHONY: help tools build fmt lint test test-race vet workflowcheck gen-enums gen-ent gen-goa gen-ui-client gen-mock atlas-hash mod-tidy check-generated check-reuse
+.PHONY: help tools build fmt lint test test-race test-ovh vet workflowcheck gen-enums gen-ent gen-goa gen-ui-client gen-mock atlas-hash mod-tidy check-generated check-reuse
 help:
-	@echo 'tools build fmt lint test test-race vet workflowcheck gen-enums gen-ent gen-goa gen-ui-client gen-mock atlas-hash mod-tidy check-generated check-reuse'
+	@echo 'tools build fmt lint test test-race test-ovh vet workflowcheck gen-enums gen-ent gen-goa gen-ui-client gen-mock atlas-hash mod-tidy check-generated check-reuse'
 tools:
 	go tool bine sync
 tool-%:
@@ -28,6 +28,8 @@ test:
 	go test ./cmd/... ./internal/...
 test-race:
 	go test -race ./cmd/... ./internal/...
+test-ovh:
+	python3 -B -m unittest discover -s hack -p test_ovh.py
 vet:
 	go vet ./cmd/... ./internal/...
 workflowcheck: tool-workflowcheck

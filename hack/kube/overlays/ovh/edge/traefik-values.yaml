@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Artefactual Systems Limited
+# SPDX-License-Identifier: Apache-2.0
+# Additive fragment for passage-edge, using its current chart and --reuse-values.
+# Include this fragment in later shared edge upgrades to preserve port 7443.
+ports:
+  native:
+    port: 7443
+    exposedPort: 7443
+    expose:
+      default: true
+    protocol: TCP
+    asDefault: false
+    transport:
+      respondingTimeouts:
+        readTimeout: 3600s
+        writeTimeout: 0s
+        idleTimeout: 3600s

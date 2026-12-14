@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Artefactual Systems Limited
+# SPDX-License-Identifier: Apache-2.0
+# Credentials are mandatory Secret-backed environment variables.
+scratchDir = "/tmp/provenant"
+healthListen = "0.0.0.0:9001"
+[api]
+listen = "0.0.0.0:9000"
+[database]
+dsn = ""
+[storage]
+url = "s3://jraddaoui-provenant?region=us-east-1&endpoint=http://seaweedfs.provenant:8333&use_path_style=true&disable_https=true&awssdk=v2"
+prefix = "jraddaoui-provenant/"
+[temporal]
+address = "temporal-frontend.provenant:7233"
+namespace = "jraddaoui-provenant"
+workflowQueue = "jraddaoui-provenant-create-ocfl"
+activityQueue = "jraddaoui-provenant-create-ocfl-sessions"
+sessionCapacity = 1
+sessionCreationTimeout = "10m"
+sessionExecutionTimeout = "6h"
+activityTimeout = "1h"
+heartbeatTimeout = "20s"
+[event]
+redisAddress = ""
+redisChannel = "jraddaoui-provenant-events"
+[log]
+level = "info"
+format = "json"

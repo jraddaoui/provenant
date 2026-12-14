@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Artefactual Systems Limited
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: provenant-server
+spec:
+  selector:
+    matchLabels:
+      app: jraddaoui-provenant-server
+  template:
+    metadata:
+      labels:
+        app: jraddaoui-provenant-server
+    spec:
+      serviceAccountName: default
+      automountServiceAccountToken: false
+      containers:
+        - name: provenant-server
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+              ephemeral-storage: 2Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+              ephemeral-storage: 25Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          env:
+            - name: PROVENANT_DATABASE_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: jraddaoui-provenant-runtime
+                  key: PROVENANT_DATABASE_DSN
+            - name: PROVENANT_EVENT_REDISADDRESS
+              valueFrom:
+                secretKeyRef:
+                  name: provenant-runtime
+                  key: PROVENANT_EVENT_REDISADDRESS
+      volumes:
+        - name: config
+          secret: null
+          configMap:
+            name: provenant-config
+        - name: scratch
+          emptyDir:
+            sizeLimit: 20Gi

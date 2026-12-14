@@ -48,6 +48,11 @@ or `provenant-ui` after edits. Docker pruning is disabled.
 
 ## Configuration
 
+For a human-operated deployment alongside Passage on the existing OVH cluster,
+use the [OVH deployment guide](docs/ovh-deployment.md). Its application-only
+overlay keeps database, Temporal, events, storage, Services and selectors separate
+while sharing the existing infrastructure and HTTPS edge.
+
 `provenant.toml` contains local development placeholders. Copy it to ignored
 `provenant.local.toml` for overrides. Never commit real credentials. One physical
 Go Cloud S3 bucket is shared by uploads and OCFL, under a required, nonempty

@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 Artefactual Systems Limited
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: provenant
+namePrefix: jraddaoui-
+# Application only: Passage owns the shared infrastructure and namespace.
+resources:
+  - ../../base/application
+  - network.yaml
+images:
+  - name: provenant-server
+    newName: ghcr.io/jraddaoui/provenant-server
+    newTag: 0.2.0
+  - name: provenant-ui
+    newName: ghcr.io/jraddaoui/provenant-ui
+    newTag: 0.2.0
+configMapGenerator:
+  - name: provenant-config
+    files:
+      - provenant.toml
+patches:
+  - path: patch-server.yaml
+  - path: patch-ui.yaml
+  - target:
+      kind: Service
+      name: provenant-server
+    patch: |-
+      - op: replace
+        path: /spec/selector/app
+        value: jraddaoui-provenant-server
+  - target:
+      kind: Service
+      name: provenant-ui
+    patch: |-
+      - op: replace
+        path: /spec/selector/app
+        value: jraddaoui-provenant-ui
